@@ -1,0 +1,673 @@
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all -p=all 
+-vvrp=all  -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+-vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all -vvrp=all 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--recursive --recursive --recursive --recursive --recursive --recursive --recursive 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve=permissions 
+--preserve=permissions --preserve=permissions --preserve=permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+--preserve permissions --preserve permissions --preserve permissions --preserve permissions 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 
+-p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all -p all 

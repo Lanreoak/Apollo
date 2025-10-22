@@ -1,0 +1,53 @@
+APOLLO
+======
+
+apollo is a fully featured, C99 compatible, zero dependency, zero allocation command-line
+argument parsing library with support for subcommands.
+
+BUILD INSTRUCTIONS
+==================
+
+To build apollo, you need to have git and gcc installed.
+
+First, clone this repo with git.
+
+	git clone --recurse-submodules https://codeberg.org/lanre/apollo.git --depth 1
+
+Change the current working directory to that of the cloned repo.
+
+	cd apollo
+
+To build apollo in release mode i.e., with -DNDEBUG declared. The resulting libapollo.o file
+will be stored in the build/ directory.
+
+	TOOLCHAIN="/path/to/c/compiler <extra compiler options>" ./build.sh --release
+		Example: "TOOLCHAIN="cc -O3 -march=native" ./build.sh --release"
+
+To build apollo in debug mode. Same as above, the resulting libapollo.o file will be stored
+in the build/ directory.
+
+	TOOLCHAIN="/path/to/c/compiler <extra compiler options>" ./build.sh --debug
+
+REPORTING BUGS
+==============
+
+To report bugs, file a new issue, describe the reproduction steps clearly and attach the relevant
+error logs / messages.
+
+CONTRIBUTING
+============
+
+To contribute to apollo, create a pull request. Ensure you follow the existing code style / format.
+Use <TAB> characters for indenting instead of spaces and be sure to include a detailed description
+the change(s) made, annotating git commit messages with:
+
+	PROGRAM NAME: CHANGE CATEGORY: DESCRIPTION
+		Example: "apollo: feat: Added support for config file parsing."
+
+LICENSE
+=======
+
+apollo and all its components are licensed under GPL-3.0-or-later. See the LICENSE file for more
+information.
+
+Copyright (C) 2025 Kolade Ayomide.
