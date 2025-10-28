@@ -5,6 +5,13 @@
 apollo is a fully featured, C99 compatible, zero dependency, zero allocation command-line argument parsing library
 with optional support for subcommands.
 
+See include/apollo.h or example/src/{basic, subcommand}/main.c for a quick overview of how to use this library. You
+can also check out the artemis or heimdall project repositories, for examples of real world programs built using this
+library.
+
+	artemis:  `https://codeberg.org/lanre/artemis'
+	heimdall: `https://codeberg.org/lanre/heimdall'
+
 +====================+
 | BUILD INSTRUCTIONS |
 +====================+
