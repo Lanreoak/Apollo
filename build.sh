@@ -105,7 +105,7 @@ fi
 #| Build apollo as a static library.                                                                            |
 #+--------------------------------------------------------------------------------------------------------------+
 build_lib() {
-	mkdir -p "build" 2>/dev/null || print_error "failed to create directory 'build'";
+	mkdir -p "build" 2>/dev/null || print_error "failed to create 'build' directory";
 
 	if [ "$DEBUG" -eq 0 ]; then
 		CFLAGS="$CFLAGS -DNDEBUG";
@@ -118,7 +118,7 @@ build_lib() {
 #| Build the example program or build and run tests.                                                            |
 #+--------------------------------------------------------------------------------------------------------------+
 build_extras() {
-	mkdir -p "bin" 2>/dev/null || print_error "failed to create directory 'bin'";
+	mkdir -p "bin" 2>/dev/null || print_error "failed to create 'bin' directory";
 	build_lib;
 
 	if [ "$TEST" -eq 0 ]; then
@@ -129,6 +129,27 @@ build_extras() {
 			$TOOLCHAIN $CFLAGS -I include example/src/subcommand/main.c -o bin/example_subcommand build/libapollo.o || exit 1;
 			return 0;
 		fi
+	fi
+
+	BIFROST_FILE="bifrost.v1.0.1.zip";
+
+	# Download and extract libbifrost if needed.
+	if [ ! -f test/lib/bifrost/build.sh ]; then
+		mkdir -p archive test/lib 2>/dev/null || print_error "failed to create 'archive' directory";
+
+		if [ ! -f "archive/$BIFROST_FILE" ]; then
+			if [ ! "$(which "wget")" ]; then
+				print_error "Cannot proceed: Missing dependency 'wget'"
+			fi
+
+			wget "https://codeberg.org/lanre/bifrost/archive/v1.0.1.zip" -O "archive/$BIFROST_FILE" || print_error "failed to download '$BIFROST_FILE'";
+		fi
+
+		if [ ! "$(which "unzip")" ]; then
+			print_error "Cannot proceed: Missing dependency 'unzip'"
+		fi
+
+		unzip "archive/$BIFROST_FILE" -d test/lib || print_error "failed to extract 'archive/$BIFROST_FILE'";
 	fi
 
 	# Build and run the test binary.
