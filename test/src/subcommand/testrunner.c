@@ -21,8 +21,8 @@
 #include "bifrost.h"
 
 #ifdef BIFROST_VERSION
-	#if (BIFROST_VERSION_MAJOR != 1 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
-		#error "Only libbifrost version 1.0.0 is currently supported"
+	#if (BIFROST_VERSION_MAJOR != 1 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 1)
+		#error "Only libbifrost version 1.0.1 is currently supported"
 	#endif
 #endif
 
