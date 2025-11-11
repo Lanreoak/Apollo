@@ -1,11 +1,10 @@
  ████╗ ██████╗██████╗██╗    ██╗    ██████╗
 ██╔═██╗██╔═██║██╔═██║██║    ██║    ██╔═██║
 ██████║██████║██║ ██║██║    ██║    ██║ ██║
-██║ ██║██╔═══╝██║ ██║██║    ██║    ██║ ██║
+██╔═██║██╔═══╝██║ ██║██║    ██║    ██║ ██║
 ██║ ██║██║    ██████║██████╗██████╗██████║
 ╚═╝ ╚═╝╚═╝    ╚═════╝╚═════╝╚═════╝╚═════╝
                                     v1.0.0
-
 +========+
 | APOLLO |
 +========+
@@ -28,13 +27,13 @@ To build apollo, you need to have git and gcc installed.
 
 Clone this repo and change the current working directory to that of the cloned repo.
 
-	git clone --recurse-submodules https://codeberg.org/lanre/apollo.git --depth 1 && cd apollo
+	git clone https://codeberg.org/lanre/apollo.git --depth 1 && cd apollo
 
 To build apollo in release mode i.e., with -DNDEBUG declared. The resulting libapollo.o file will be stored in
 the build directory.
 
 	TOOLCHAIN="/path/to/c/compiler <extra compiler options>" ./build.sh --release
-		Example: "TOOLCHAIN="cc -O3 -march=native" ./build.sh --release"
+		Example: TOOLCHAIN="cc -O3 -march=native" ./build.sh --release
 
 To build apollo in debug mode. Same as above, the resulting libapollo.o file will be stored in the build directory.
 
@@ -44,7 +43,7 @@ To build apollo in debug mode. Same as above, the resulting libapollo.o file wil
 | REPORTING BUGS |
 +================+
 
-To report bugs, file a new issue, describe the reproduction steps clearly and attach the relevant error messages.
+To report bugs, file a new issue, describe the reproduction steps clearly and attach the relevant error message(s).
 
 +==============+
 | CONTRIBUTING |
@@ -54,8 +53,8 @@ To contribute to apollo, create a pull request. Ensure you follow the existing c
 characters for indenting instead of spaces and be sure to include a detailed description the change(s) made,
 annotating git commit messages with:
 
-PROGRAM NAME: CHANGE CATEGORY: DESCRIPTION
-	Example: "apollo: feat: Added support for config file parsing."
+	PROGRAM NAME: CHANGE CATEGORY: DESCRIPTION
+		Example: "apollo: feat: Added support for parsing configuration files"
 
 +=========+
 | LICENSE |
