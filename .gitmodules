@@ -1,3 +1,0 @@
-[submodule "test/lib/bifrost"]
-	path = test/lib/bifrost
-	url = https://codeberg.org/lanre/bifrost.git
