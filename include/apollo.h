@@ -21,43 +21,54 @@
 //+-------------------------------------------------------------------------------------------------------------+
 //| libapollo version info.                                                                                     |
 //+-------------------------------------------------------------------------------------------------------------+
-#define APOLLO_VERSION "1.0.0"
-#define APOLLO_VERSION_MAJOR 1
+#define APOLLO_VERSION "2.0.0"
+#define APOLLO_VERSION_MAJOR 2
 #define APOLLO_VERSION_MINOR 0
 #define APOLLO_VERSION_PATCH 0
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| apollo() error code used to indicate an error was detected while parsing the command line.                  |
+//| FLAGS.                                                                                                      |
 //+-------------------------------------------------------------------------------------------------------------+
-#define APOLLO_ERROR_CODE 2
-
-//+-------------------------------------------------------------------------------------------------------------+
-//| apollo_optlist flag to specify that an option does not accept any argument.                                 |
+//| ApolloOptList flag to specify that an option does not accept any argument.                                  |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_ARG_FALSE 10
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| apollo_optlist flag to specify that an option accepts an optional argument.                                 |
+//| ApolloOptList flag to specify that an option accepts an optional argument.                                  |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_ARG_OPTIONAL 20
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| apollo_optlist flag to specify that an option requires a mandatory argument.                                |
+//| ApolloOptList flag to specify that an option requires a mandatory argument.                                 |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_ARG_TRUE 30
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| `--' was detected in the command line.                                                                      |
+//| Apollo() flag to enable subcommand parsing mode.                                                            |
+//+-------------------------------------------------------------------------------------------------------------+
+#define APOLLO_SUBCOMMAND_MODE 0x1200
+
+//+-------------------------------------------------------------------------------------------------------------+
+//| ERROR CODES.                                                                                                |
+//+-------------------------------------------------------------------------------------------------------------+
+//| Error code to indicate an error was detected while parsing the command line.                                |
+//+-------------------------------------------------------------------------------------------------------------+
+#define APOLLO_ERROR_CODE 2
+
+//+-------------------------------------------------------------------------------------------------------------+
+//| PARSER STATUS.                                                                                              |
+//+-------------------------------------------------------------------------------------------------------------+
+//| '--' was detected in the command line, indicating the end of user options.                                  |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_OPTION_END 0x100
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| All the options and arguments in the command line have been parsed.                                         |
+//| All the options and arguments in the command line have been parsed successfully.                            |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_PARSE_COMPLETE 0x200
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| No command line input was provided in argv[].                                                               |
+//| Argv[] is either empty, NULL or Argc == 0.                                                                  |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_MISSING_COMMANDLINE 0x300
 
@@ -72,147 +83,160 @@
 #define APOLLO_INVALID_OPTION 0x500
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| No command line argument was provided for a APOLLO_ARG_TRUE / APOLLO_ARG_OPTIONAL option.                   |
+//| No argument was provided for an APOLLO_ARG_TRUE / APOLLO_ARG_OPTIONAL option.                               |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_MISSING_ARGUMENT 0x600
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| A command line argument was provided for a APOLLO_ARG_FALSE option.                                         |
+//| An argument was provided for an APOLLO_ARG_FALSE option.                                                    |
 //+-------------------------------------------------------------------------------------------------------------+
 #define APOLLO_UNEXPECTED_ARGUMENT 0x700
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| apollo() flag to prevent argv modification while parsing the command line.                                  |
+//| One or more of the declared options in the ApolloOptList structure violated its invariants.                 |
 //+-------------------------------------------------------------------------------------------------------------+
-#define APOLLO_PRESERVE_ARGV 0x800
+#define APOLLO_INVALID_API_USAGE 0x800
 
 //+-------------------------------------------------------------------------------------------------------------+
 //| Macro for retrieving the size (number of elements) of a specified array.                                    |
-//+-------------------------------------------------------------------------------------------------------------+
-//| PARAMETERS:                                                                                                 |
-//| * array_ is the array to return the size of.                                                                |
-//+-------------------------------------------------------------------------------------------------------------+
-//| INVARIANTS:                                                                                                 |
-//| * array_ must have at least one element i.e., array_[0] and must be valid and non-NULL.                     |
-//+-------------------------------------------------------------------------------------------------------------+
-//| RETURN VALUE:                                                                                               |
+//+--------------+----------------------------------------------------------------------------------------------+
+//|  PARAMETERS  |                                                                                              |
+//+--------------+----------------------------------------------------------------------------------------------+
+//| > Array__ is the array to return the size of.                                                               |
+//+--------------+----------------------------------------------------------------------------------------------+
+//|  INVARIANTS  |                                                                                              |
+//+--------------+----------------------------------------------------------------------------------------------+
+//| > Array__ must have at least one element. i.e., Array__[0] and must be valid and non-NULL.                  |
+//+--------------+----------------------------------------------------------------------------------------------+
+//| RETURN VALUE |                                                                                              |
+//+--------------+----------------------------------------------------------------------------------------------+
 //| This macro will return a size_t containing the number of elements in the specified array.                   |
 //+-------------------------------------------------------------------------------------------------------------+
-#define APOLLO_ARRAY_SIZE(array_) (sizeof(array_) / sizeof(array_[0]))
+#define APOLLO_ARRAY_SIZE(Array__) (sizeof(Array__) / sizeof(Array__[0]))
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| The return type of apollo(). It contains the parsed option, its corresponding argument and non-option       |
+//| The return type of Apollo(). It contains the parsed option, its corresponding argument and non-option       |
 //| or freestanding arguments.                                                                                  |
 //+-------------------------------------------------------------------------------------------------------------+
-struct apollo_parsedopt {
+struct ApolloParsedOpt {
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Readonly string containing the parsed long or short option.                                         |
+	//| The parsed long / short option.                                                                     |
 	//+-----------------------------------------------------------------------------------------------------+
-	const char *option;
+	const char *Option;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Readonly string containing the corresponding argument of the parsed long or short option.           |
+	//| The corresponding argument of the parsed long / short option.                                       |
 	//+-----------------------------------------------------------------------------------------------------+
-	const char *optarg;
+	const char *OptArg;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Pointer array containing parsed freestanding or positional arguments.                               |
+	//| Pointer array containing parsed freestanding (non-option) or positional arguments.                  |
 	//+-----------------------------------------------------------------------------------------------------+
-	const char **posarg;
+	const char **PosArg;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Internal use variable for tracking the length of the currently parsed short option.                 |
+	//| Internal variable for tracking the length of the short option currently being parsed.               |
 	//+-----------------------------------------------------------------------------------------------------+
-	size_t shortlen_;
+	size_t ShortLen__;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Internal use variable for tracking the character index of the currently parsed short option.        |
+	//| Internal variable for tracking the character index of the short option currently being parsed.      |
 	//+-----------------------------------------------------------------------------------------------------+
-	size_t shortidx_;
+	size_t ShortIdx__;
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| The total number of parsed freestanding or positional arguments.                                    |
 	//+-----------------------------------------------------------------------------------------------------+
-	unsigned int poslen;
+	unsigned int PosLen;
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| The total number of parsed long and short options.                                                  |
 	//+-----------------------------------------------------------------------------------------------------+
-	unsigned int optlen;
+	unsigned int OptLen;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Internal use variable for tracking the current index of argv[].                                     |
+	//| Internal variable for tracking the current index of Argv[].                                         |
 	//+-----------------------------------------------------------------------------------------------------+
-	unsigned int optidx_;
+	unsigned int OptIdx__;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Track the current state of the parser.                                                              |
+	//| The current status of the parser.                                                                   |
 	//+-----------------------------------------------------------------------------------------------------+
-	unsigned int parse_status;
+	unsigned int ParserStatus;
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Internal use error buffer for invalid short options.                                                |
+	//| Internal buffer for storing options.                                                                |
 	//+-----------------------------------------------------------------------------------------------------+
-	char error_string_[(sizeof(size_t) > 6) ? sizeof(size_t) : 6];
+	char OptionBuffer__[(sizeof(size_t) > 6) ? sizeof(size_t) : 6];
 };
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| Structure for declaring program supported long and short options.                                           |
-//+-------------------------------------------------------------------------------------------------------------+
-//| EXAMPLE:                                                                                                    |
-//| const struct apollo_optlist options[] = {                                                                   |
-//|         { "--help",    "-h", APOLLO_ARG_FALSE    },                                                         |
+//| Structure for declaring the supported long and short options of a program using this library.               |
+//+---------+---------------------------------------------------------------------------------------------------+
+//| EXAMPLE |                                                                                                   |
+//+---------+---------------------------------------------------------------------------------------------------+
+//| const struct ApolloOptList DecOpt[] = {                                                                     |
 //|         { "--color",   "-c", APOLLO_ARG_OPTIONAL },                                                         |
+//|         { "--help",    "-h", APOLLO_ARG_FALSE    },                                                         |
 //|         { "--suffix",  "-S", APOLLO_ARG_TRUE     },                                                         |
 //|         { "--version", "-V", APOLLO_ARG_FALSE    },                                                         |
 //| };                                                                                                          |
 //+-------------------------------------------------------------------------------------------------------------+
-struct apollo_optlist {
+struct ApolloOptList {
 	//+-----------------------------------------------------------------------------------------------------+
 	//| Supported long options, can be empty if a short option has no corresponding long option.            |
+	//+------------+----------------------------------------------------------------------------------------+
+	//| INVARIANTS |                                                                                        |
+	//+------------+----------------------------------------------------------------------------------------+
+	//| > LongOpt must be non-NULL and must be non-empty if the corresponding ShortOpt is empty.            |
 	//+-----------------------------------------------------------------------------------------------------+
-	//| INVARIANTS:                                                                                         |
-	//| * longopt must be non-NULL and must be non-empty if the corresponding shortopt is empty.            |
-	//+-----------------------------------------------------------------------------------------------------+
-	const char *longopt;
+	const char *LongOpt;
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| Supported short options, can be empty if a long option has no corresponding short option.           |
+	//+------------+----------------------------------------------------------------------------------------+
+	//| INVARIANTS |                                                                                        |
+	//+------------+----------------------------------------------------------------------------------------+
+	//| > ShortOpt must be non-NULL and must be non-empty if the corresponding LongOpt is empty.            |
 	//+-----------------------------------------------------------------------------------------------------+
-	//| INVARIANTS:                                                                                         |
-	//| * shortopt must be non-NULL and must be non-empty if the corresponding longopt is empty.            |
-	//+-----------------------------------------------------------------------------------------------------+
-	const char *shortopt;
+	const char *ShortOpt;
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| Track if the declared long / short option requires an argument.                                     |
 	//+-----------------------------------------------------------------------------------------------------+
-	size_t hasarg;
+	//| INVARIANTS |                                                                                        |
+	//+------------+----------------------------------------------------------------------------------------+
+	//| > HasArg must be either of APOLLO_ARG_FALSE, APOLLO_ARG_OPTIONAL or APOLLO_ARG_TRUE.                |
+	//+-----------------------------------------------------------------------------------------------------+
+	size_t HasArg;
 };
 
 //+-------------------------------------------------------------------------------------------------------------+
-//| Checks if an encountered long / short option matches a declared one.                                        |
+//| Checks if the parsed long / short option matches a declared one.                                            |
+//+---------------+---------------------------------------------------------------------------------------------+
+//| DOCUMENTATION |                                                                                             |
+//+---------------+---------------------------------------------------------------------------------------------+
+//| Refer to src/apollo.c for the complete documentation.                                                       |
 //+-------------------------------------------------------------------------------------------------------------+
-//| DOCUMENTATION:                                                                                              |
-//| Refer to src/apollo.c for complete documentation.                                                           |
-//+-------------------------------------------------------------------------------------------------------------+
-int apollo_optcheck(const char *option, const char *longopt, const char *shortopt);
+int ApolloOptCheck(const struct ApolloParsedOpt *Parsed, const char *LongOpt, const char *ShortOpt);
 
 //+-------------------------------------------------------------------------------------------------------------+
 //| Returns a pointer to a string containing the error detected while parsing the command line.                 |
-//+-------------------------------------------------------------------------------------------------------------+
-//| DOCUMENTATION:                                                                                              |
+//+---------------+---------------------------------------------------------------------------------------------+
+//| DOCUMENTATION |                                                                                             |
+//+---------------+---------------------------------------------------------------------------------------------+
 //| Refer to src/apollo.c for complete documentation.                                                           |
 //+-------------------------------------------------------------------------------------------------------------+
-const char *apollo_strerror(const struct apollo_parsedopt *parsed);
+const char *ApolloStrError(const struct ApolloParsedOpt *Parsed);
 
 //+-------------------------------------------------------------------------------------------------------------+
 //| A fast and simple, zero dependency, zero dynamic allocation command line argument parser.                   |
-//+-------------------------------------------------------------------------------------------------------------+
-//| DOCUMENTATION:                                                                                              |
+//+---------------+---------------------------------------------------------------------------------------------+
+//| DOCUMENTATION |                                                                                             |
+//+---------------+---------------------------------------------------------------------------------------------+
 //| Refer to src/apollo.c for complete documentation.                                                           |
 //+-------------------------------------------------------------------------------------------------------------+
-int apollo(int argc, char **argv, struct apollo_parsedopt *parsed, const struct apollo_optlist *decopt, size_t declen, int flag);
+int Apollo(int Argc, char **Argv, struct ApolloParsedOpt *Parsed, const struct ApolloOptList *DecOpt, size_t DecOptLen, int Flag);
 
 //+-------------------------------------------------------------------------------------------------------------+
 //| APOLLO_H.                                                                                                   |

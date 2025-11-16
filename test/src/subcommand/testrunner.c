@@ -21,8 +21,8 @@
 #include "bifrost.h"
 
 #ifdef BIFROST_VERSION
-	#if (BIFROST_VERSION_MAJOR != 1 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 1)
-		#error "Only libbifrost version 1.0.1 is currently supported"
+	#if (BIFROST_VERSION_MAJOR != 2 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
+		#error "Only libbifrost version 2.0.0 is currently supported"
 	#endif
 #endif
 
@@ -35,148 +35,290 @@
 #endif
 
 int main(void) {
-	const char *error = NULL;
-	const char *success = NULL;
-
-	struct bifrost_string outstr = { .strbuf = NULL, .strlen = 0, .strcap = 0 };
-	struct bifrost_string errstr = { .strbuf = NULL, .strlen = 0, .strcap = 0 };
-	int exitcode = -1;
+	struct BifrostString StdOut = { .StrBuf = NULL, .StrLen = 0, .StrCap = 0 };
+	struct BifrostString StdErr = { .StrBuf = NULL, .StrLen = 0, .StrCap = 0 };
+	int ExitCode = -1;
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --tower=sd.                                                                          |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: failed to parse option `--tower': Unrecognized option" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --tower=sd", NULL, NULL, error, 2);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --tower=sd",
+		NULL,
+		NULL,
+		"apollo_testbin: failed to parse option `--tower': Unrecognized option" TAIL,
+		2
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --heling=s.                                                                          |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: failed to parse option `--heling': Unrecognized option" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --heling=s", NULL, NULL, error, 2);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --heling=s",
+		NULL,
+		NULL,
+		"apollo_testbin: failed to parse option `--heling': Unrecognized option" TAIL,
+		2
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -𘚟.                                                                                 |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: failed to parse option `-𘚟': Unrecognized option" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -𘚟", NULL, NULL, error, 2);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -𘚟",
+		NULL,
+		NULL,
+		"apollo_testbin: failed to parse option `-𘚟': Unrecognized option" TAIL,
+		2
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --■.                                                                                 |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: failed to parse option `--■': Unrecognized option" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --■", NULL, NULL, error, 2);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --■",
+		NULL,
+		NULL,
+		"apollo_testbin: failed to parse option `--■': Unrecognized option" TAIL,
+		2
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin test_string --help -kppow -p12 -p 1445 -r=56675 -y=-23 --help peeking \              |
 	//| --testing=1212 -kdp23 -- broken_symlink_copy.                                                       |
 	//+-----------------------------------------------------------------------------------------------------+
-	success =
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --help -kppow -p12 -p 1445 -p=56675 -y=-23 --help --testing=1212 -kdp23",
+		NULL,
 		"apollo_testbin: Option: `--help' Argument: ''" TAIL
-		"apollo_testbin: Option: `-k' Argument: ''" TAIL
-		"apollo_testbin: Option: `-p' Argument: 'pow'" TAIL
-		"apollo_testbin: Option: `-p' Argument: '12'" TAIL
-		"apollo_testbin: Option: `-p' Argument: '1445'" TAIL
-		"apollo_testbin: Option: `-p' Argument: '56675'" TAIL
-		"apollo_testbin: Option: `-y' Argument: '-23'" TAIL
-		"apollo_testbin: Option: `--help' Argument: ''" TAIL
-		"apollo_testbin: Option: `--testing' Argument: '1212'" TAIL
-		"apollo_testbin: Option: `-k' Argument: ''" TAIL
-		"apollo_testbin: Option: `-d' Argument: ''" TAIL
-		"apollo_testbin: Option: `-p' Argument: '23'" TAIL;
-	error = "apollo_testbin: missing arguments" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --help -kppow -p12 -p 1445 -p=56675 -y=-23 --help --testing=1212 -kdp23", NULL, success, error, 1);
+			"apollo_testbin: Option: `-k' Argument: ''" TAIL
+			"apollo_testbin: Option: `-p' Argument: 'pow'" TAIL
+			"apollo_testbin: Option: `-p' Argument: '12'" TAIL
+			"apollo_testbin: Option: `-p' Argument: '1445'" TAIL
+			"apollo_testbin: Option: `-p' Argument: '56675'" TAIL
+			"apollo_testbin: Option: `-y' Argument: '-23'" TAIL
+			"apollo_testbin: Option: `--help' Argument: ''" TAIL
+			"apollo_testbin: Option: `--testing' Argument: '1212'" TAIL
+			"apollo_testbin: Option: `-k' Argument: ''" TAIL
+			"apollo_testbin: Option: `-d' Argument: ''" TAIL
+			"apollo_testbin: Option: `-p' Argument: '23'" TAIL,
+		"apollo_testbin: missing arguments" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- --■.                                                                              |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: `--■' is not a built in program" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- --■", NULL, NULL, error, 1);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- --■",
+		NULL,
+		NULL,
+		"apollo_testbin: `--■' is not a built in program" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- --.                                                                               |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: `--' is not a built in program" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- --", NULL, NULL, error, 1);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- --",
+		NULL,
+		NULL,
+		"apollo_testbin: `--' is not a built in program" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin commit --help.                                                                       |
 	//+-----------------------------------------------------------------------------------------------------+
-	success =
-		"apollo_testbin: Option: `--help' Argument: ''" TAIL
-		"commit: Option: `--help' Argument: ''" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " commit --help", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " commit --help",
+		NULL,
+		"commit: Option: `--help' Argument: ''" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- commit --help.                                                                    |
 	//+-----------------------------------------------------------------------------------------------------+
-	success = "commit: Option: `--help' Argument: ''" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- commit --help", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- commit --help",
+		NULL,
+		"commit: Option: `--help' Argument: ''" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --help commit.                                                                       |
 	//+-----------------------------------------------------------------------------------------------------+
-	success = "apollo_testbin: Option: `--help' Argument: ''" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --help commit", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --help commit",
+		NULL,
+		"apollo_testbin: Option: `--help' Argument: ''" TAIL,
+		"commit: missing command line arguments" TAIL,
+		1
+	);
+
+	//+-----------------------------------------------------------------------------------------------------+
+	//| apollo_testbin --help -- commit.                                                                    |
+	//+-----------------------------------------------------------------------------------------------------+
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --help -- commit",
+		NULL,
+		"apollo_testbin: Option: `--help' Argument: ''" TAIL,
+		"commit: missing command line arguments" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --help commit --something.                                                           |
 	//+-----------------------------------------------------------------------------------------------------+
-	success = "apollo_testbin: Option: `--help' Argument: ''" TAIL;
-	error = "apollo_testbin: failed to parse option `--something': Unrecognized option" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --help commit --something", NULL, success, error, 2);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --help commit --something",
+		NULL,
+		"apollo_testbin: Option: `--help' Argument: ''" TAIL "commit: Option: `--something' Argument: ''" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin --help -- commit --something.                                                        |
 	//+-----------------------------------------------------------------------------------------------------+
-	success =
-		"apollo_testbin: Option: `--help' Argument: ''" TAIL
-		"commit: Option: `--something' Argument: ''" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " --help -- commit --something", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " --help -- commit --something",
+		NULL,
+		"apollo_testbin: Option: `--help' Argument: ''" TAIL "commit: Option: `--something' Argument: ''" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- --help -- commit --something.                                                     |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: `--help' is not a built in program" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- --help -- commit --something", NULL, NULL, error, 1);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- --help -- commit --something",
+		NULL,
+		NULL,
+		"apollo_testbin: `--help' is not a built in program" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- commit -- --help --something.                                                     |
 	//+-----------------------------------------------------------------------------------------------------+
-	success =
-		"commit: Argument 0: --help" TAIL
-		"commit: Argument 1: --something" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- commit -- --help --something", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- commit -- --help --something",
+		NULL,
+		"commit: Argument 0: --help" TAIL "commit: Argument 1: --something" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- commit -sh -- --help --something.                                                 |
 	//+-----------------------------------------------------------------------------------------------------+
-	success =
-		"commit: Option: `-s' Argument: ''" TAIL
-		"commit: Option: `-h' Argument: ''" TAIL
-		"commit: Argument 0: --help" TAIL
-		"commit: Argument 1: --something" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- commit -sh -- --help --something", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- commit -sh -- --help --something",
+		NULL,
+		"commit: Option: `-s' Argument: ''" TAIL "commit: Option: `-h' Argument: ''" TAIL "commit: Argument 0: --help" TAIL "commit: Argument 1: --something" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin.                                                                                     |
 	//+-----------------------------------------------------------------------------------------------------+
-	error = "apollo_testbin: missing arguments" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN, NULL, NULL, error, 1);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN,
+		NULL,
+		NULL,
+		"apollo_testbin: missing arguments" TAIL,
+		1
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin commit sd.                                                                           |
 	//+-----------------------------------------------------------------------------------------------------+
-	success = "commit: Argument 0: sd" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " commit sd", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " commit sd",
+		NULL,
+		"commit: Argument 0: sd" TAIL,
+		NULL,
+		0
+	);
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| apollo_testbin -- commit sd.                                                                        |
 	//+-----------------------------------------------------------------------------------------------------+
-	success = "commit: Argument 0: sd" TAIL;
-	(void)bifrost_runtest(&outstr, &errstr, &exitcode, BIN " -- commit sd", NULL, success, NULL, 0);
+	(void)BifrostRunTest(
+		&StdOut,
+		&StdErr,
+		&ExitCode,
+		BIN " -- commit sd",
+		NULL,
+		"commit: Argument 0: sd" TAIL,
+		NULL,
+		0
+	);
 
-	free(errstr.strbuf);
-	free(outstr.strbuf);
+	free(StdErr.StrBuf);
+	free(StdOut.StrBuf);
 
 	return EXIT_SUCCESS;
 }

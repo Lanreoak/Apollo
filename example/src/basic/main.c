@@ -25,32 +25,34 @@
 //| (Optionally) include this to guard against apollo() version mismatches.                                     |
 //+-------------------------------------------------------------------------------------------------------------+
 #ifdef APOLLO_VERSION
-	#if (APOLLO_VERSION_MAJOR != 1 || APOLLO_VERSION_MINOR != 0 || APOLLO_VERSION_PATCH != 0)
-		#error "Only libapollo version 1.0.0 is currently supported"
+	#if (APOLLO_VERSION_MAJOR != 2 || APOLLO_VERSION_MINOR != 0 || APOLLO_VERSION_PATCH != 0)
+		#error "Only libapollo version 2.0.0 is currently supported"
 	#endif
 #endif
 
-int main(int argc, char *argv[]) {
+int main(int Argc, char *Argv[]) {
 	//+-----------------------------------------------------------------------------------------------------+
 	//| (Optionally) declare the name of this program.                                                      |
 	//+-----------------------------------------------------------------------------------------------------+
-	const char *program = "example";
+	const char *Program = "example";
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| Declare supported program options -- longopt, shortopt, hasarg.                                     |
+	//| Declare supported program options -- LongOpt, ShortOpt, HasArg.                                     |
 	//|                                                                                                     |
-	//| Either longopt or shortopt can be empty for options that do not have corresponding long option      |
+	//| Either LongOpt or ShortOpt can be empty for options that do not have corresponding long option      |
 	//| or short option respectively, but both cannot be empty and neither can be NULL.                     |
 	//|                                                                                                     |
-	//| hasarg can only be either of APOLLO_ARG_FALSE, APOLLO_ARG_TRUE or APOLLO_ARG_OPTIONAL.              |
-	//+-----------------------------------------------------------------------------------------------------+
-	//| EXAMPLE:                                                                                            |
+	//| HasArg can only be either of APOLLO_ARG_FALSE, APOLLO_ARG_TRUE or APOLLO_ARG_OPTIONAL.              |
+	//+---------+-------------------------------------------------------------------------------------------+
+	//| EXAMPLE |                                                                                           |
+	//+---------+-------------------------------------------------------------------------------------------+
 	//| { "",       "-h", APOLLO_ARG_FALSE }, -- Valid.                                                     |
 	//| { "--help", "",   APOLLO_ARG_FALSE }, -- Valid.                                                     |
+	//| { "--help", "-h", APOLLO_ARG_FALSE }, -- Valid.                                                     |
 	//| { "",       "",   APOLLO_ARG_FALSE }, -- Invalid.                                                   |
 	//| { "--help", NULL, APOLLO_ARG_FALSE }, -- Invalid.                                                   |
 	//+-----------------------------------------------------------------------------------------------------+
-	const struct apollo_optlist options[] = {
+	const struct ApolloOptList DecOpt[] = {
 		{ "--help",      "-h", APOLLO_ARG_FALSE    },
 		{ "--preserve",  "-p", APOLLO_ARG_TRUE     },
 		{ "--recursive", "-R", APOLLO_ARG_FALSE    },
@@ -61,57 +63,51 @@ int main(int argc, char *argv[]) {
 	};
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| apollo_parsedopt must be zero initialized before calling apollo().                                  |
+	//| ApolloParsedOpt must be zero initialized before calling Apollo().                                   |
 	//+-----------------------------------------------------------------------------------------------------+
-	struct apollo_parsedopt parsed = { 0 };
+	struct ApolloParsedOpt Parsed = { 0 };
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| To ensure efficiency, parsed.(option, optarg, posarg) contain pointers into argv[], so argv[]       |
-	//| must not be modified after passing it to apollo().                                                  |
+	//| To ensure efficiency, Parsed.(Option, OptArg, PosArg) contain pointers into Argv[], so Argv[]       |
+	//| must not be modified after passing it to Apollo().                                                  |
 	//+-----------------------------------------------------------------------------------------------------+
-	while (apollo(argc, argv, &parsed, options, APOLLO_ARRAY_SIZE(options), 0) != -1) {
-		//+---------------------------------------------------------------------------------------------+
-		//| apollo() guarantees that neither option nor optarg will be a NULL pointer, both will        |
-		//| point to readonly strings and that option will always be atleast 3 characters i.e -a\0.     |
-		//|                                                                                             |
-		//| apollo() also guarantees that for all APOLLO_ARG_TRUE, optarg will never be an empty        |
-		//| string, for all APOLLO_ARG_OPTIONAL, optarg may be optionally empty, and for all            |
-		//| APOLLO_ARG_FALSE optarg will always be empty.                                               |
-		//+---------------------------------------------------------------------------------------------+
-		const char *option = parsed.option;
-		const char *optarg = parsed.optarg;
-
-		//+---------------------------------------------------------------------------------------------+
-		//| For matching options without shortopt:                                                      |
-		//| apollo_optcheck(option, "--cpu-governor", "") == 0                                          |
-		//+---------------------------------------------------------------------------------------------+
-		//| For matching options without longopt:                                                       |
-		//| apollo_optcheck(option, "", "-c") == 0                                                      |
-		//+---------------------------------------------------------------------------------------------+
-
-		if (apollo_optcheck(option, "--help", "-h") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+	//| Apollo() guarantees that neither Option nor OptArg will be a NULL pointer, both will point to       |
+	//| readonly strings and that Option will always be atleast 3 characters i.e -a\0.                      |
+	//|                                                                                                     |
+	//| Apollo() also guarantees that for all APOLLO_ARG_TRUE, OptArg will never be an empty string, for    |
+	//| all APOLLO_ARG_OPTIONAL, OptArg may be optionally empty, and for all APOLLO_ARG_FALSE OptArg will   |
+	//| always be empty.                                                                                    |
+	//+-----------------------------------------------------------------------------------------------------+
+	//| For matching options without ShortOpt:                                                              |
+	//| ApolloOptCheck(&Parsed, "--cpu-governor", "") == 0                                                  |
+	//+-----------------------------------------------------------------------------------------------------+
+	//| For matching options without LongOpt:                                                               |
+	//| ApolloOptCheck(&Parsed, "", "-c") == 0                                                              |
+	//+-----------------------------------------------------------------------------------------------------+
+	while (Apollo(Argc, Argv, &Parsed, DecOpt, APOLLO_ARRAY_SIZE(DecOpt), 0) != -1) {
+		if (ApolloOptCheck(&Parsed, "--help", "-h") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--preserve", "-p") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--preserve", "-p") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--recursive", "-r") == 0 || apollo_optcheck(option, "", "-R") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--recursive", "-r") == 0 || ApolloOptCheck(&Parsed, "", "-R") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--suffix", "-S") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--suffix", "-S") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--verbose", "-v") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--verbose", "-v") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--version", "-V") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--version", "-V") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
 		else {
 			//+-------------------------------------------------------------------------------------+
 			//| Unreachable, since all declared options have been handled above.                    |
 			//+-------------------------------------------------------------------------------------+
-			(void)fprintf(stderr, "%s: fatal error: Unhandled option `%s'\n", program, option);
+			(void)fprintf(stderr, "%s: fatal error: Unhandled Option `%s'\n", Program, Parsed.Option);
 			return EXIT_FAILURE;
 		}
 	}
@@ -119,37 +115,86 @@ int main(int argc, char *argv[]) {
 	//+-----------------------------------------------------------------------------------------------------+
 	//| Apollo does not differentiate between an option end detection and an error detection, so it has     |
 	//| to be checked.                                                                                      |
+	//|                                                                                                     |
+	//| Apollo also provides the machinery for supplying custom error messages. Uncomment and modify the    |
+	//| code provided below as needed.                                                                      |
+	//+------+----------------------------------------------------------------------------------------------+
+	//| NOTE |                                                                                              |
+	//+------+----------------------------------------------------------------------------------------------+
+	//| > ApolloStrError() should only be called if Parsed.ParserStatus != APOLLO_PARSE_COMPLETE.           |
 	//+-----------------------------------------------------------------------------------------------------+
-	//| NOTE:                                                                                               |
-	//| apollo_strerror() should only be called if parsed.parse_status != APOLLO_PARSE_COMPLETE.            |
-	//+-----------------------------------------------------------------------------------------------------+
-	if (parsed.parse_status != APOLLO_PARSE_COMPLETE) {
-		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", program, parsed.option, apollo_strerror(&parsed));
+	if (Parsed.ParserStatus != APOLLO_PARSE_COMPLETE) {
+		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", Program, Parsed.Option, ApolloStrError(&Parsed));
+
+		/*
+		switch (Parsed.ParserStatus) {
+			//+-------------------------------------------------------------------------------------+
+			//| An unrecognized long option was detected.                                           |
+			//+-------------------------------------------------------------------------------------+
+			case APOLLO_UNRECOGNIZED_OPTION: {
+				(void)fprintf(stderr, "%s: unrecognized option `%s'\n", Program, Parsed.Option);
+				break;
+			};
+
+			//+-------------------------------------------------------------------------------------+
+			//| An unrecognized short option was detected.                                          |
+			//+-------------------------------------------------------------------------------------+
+			case APOLLO_INVALID_OPTION: {
+				(void)fprintf(stderr, "%s: invalid option -- `%s'\n", Program, Parsed.Option + 1);
+				break;
+			};
+
+			//+-------------------------------------------------------------------------------------+
+			//| An APOLLO_ARG_OPTIONAL or APOLLO_ARG_TRUE option was not provided an argument.      |
+			//+-------------------------------------------------------------------------------------+
+			case APOLLO_MISSING_ARGUMENT: {
+				(void)fprintf(stderr, "%s: an argument is required for `%s' but none was supplied\n", Program, Parsed.Option);
+				break;
+			};
+
+			//+-------------------------------------------------------------------------------------+
+			//| An APOLLO_ARG_FALSE option was provided an argument. The Parsed.OptArg field will   |
+			//| contain the unexpected argument.                                                    |
+			//+-------------------------------------------------------------------------------------+
+			case APOLLO_UNEXPECTED_ARGUMENT: {
+				(void)fprintf(stderr, "%s: `%s' does not accept any arguments but '%s' was supplied\n", Program, Parsed.Option, Parsed.OptArg);
+				break;
+			};
+
+			//+-------------------------------------------------------------------------------------+
+			//| Unreachable, since all parser states have been handled above.                       |
+			//+-------------------------------------------------------------------------------------+
+			default: {
+				break;
+			};
+		};
+		*/
+
 		return APOLLO_ERROR_CODE;
 	}
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| No options were provided to the program.                                                            |
 	//+-----------------------------------------------------------------------------------------------------+
-	if (parsed.optlen == 0) {
-		(void)fprintf(stderr, "%s: missing options\n", program);
+	if (Parsed.OptLen == 0) {
+		(void)fprintf(stderr, "%s: missing options\n", Program);
 		return EXIT_FAILURE;
 	}
 
 	//+-----------------------------------------------------------------------------------------------------+
 	//| No arguments were provided to the program.                                                          |
 	//+-----------------------------------------------------------------------------------------------------+
-	if (parsed.poslen == 0) {
-		(void)fprintf(stderr, "%s: missing arguments\n", program);
+	if (Parsed.PosLen == 0) {
+		(void)fprintf(stderr, "%s: missing arguments\n", Program);
 		return EXIT_FAILURE;
 	}
 
 	//+-----------------------------------------------------------------------------------------------------+
-	//| apollo() guarantees that for index values < parsed.poslen, parsed.posarg[index] will not be a       |
+	//| Apollo() guarantees that for Index values < Parsed.PosLen, Parsed.PosArg[Index] will not be a       |
 	//| NULL pointer and will point to readonly strings.                                                    |
 	//+-----------------------------------------------------------------------------------------------------+
-	for (size_t index = 0; index < parsed.poslen; index += 1) {
-		(void)fprintf(stdout, "%s: Argument %zu: %s\n", program, index, parsed.posarg[index]);
+	for (size_t Index = 0; Index < Parsed.PosLen; Index += 1) {
+		(void)fprintf(stdout, "%s: Argument %zu: %s\n", Program, Index, Parsed.PosArg[Index]);
 	}
 
 	return EXIT_SUCCESS;

@@ -21,52 +21,54 @@
 
 #include "apollo.h"
 
-static int commit_main(int argc, char *argv[]) {
-	const char *program = "commit";
+static int CommitMain(int Argc, char *Argv[]) {
+	const char *Program = "commit";
 
-	const struct apollo_optlist options[] = {
+	const struct ApolloOptList DecOpt[] = {
 		{ "--help",      "-h", APOLLO_ARG_FALSE },
 		{ "--something", "-s", APOLLO_ARG_FALSE },
 		{ "--version",   "-V", APOLLO_ARG_FALSE },
 	};
 
-	struct apollo_parsedopt parsed = { 0 };
+	struct ApolloParsedOpt Parsed = { 0 };
 
-	while (apollo(argc, argv, &parsed, options, APOLLO_ARRAY_SIZE(options), 0) != -1) {
-		const char *option = parsed.option;
-		const char *optarg = parsed.optarg;
-
-		if (apollo_optcheck(option, "--help", "-h") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+	while (Apollo(Argc, Argv, &Parsed, DecOpt, APOLLO_ARRAY_SIZE(DecOpt), 0) != -1) {
+		if (ApolloOptCheck(&Parsed, "--help", "-h") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--something", "-s") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--something", "-s") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--version", "-V") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--version", "-V") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
 		else {
-			(void)fprintf(stderr, "%s: fatal error: Unhandled option `%s'\n", program, option);
+			(void)fprintf(stderr, "%s: fatal error: Unhandled Option `%s'\n", Program, Parsed.Option);
 			return EXIT_FAILURE;
 		}
 	}
 
-	if (parsed.parse_status != APOLLO_PARSE_COMPLETE) {
-		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", program, parsed.option, apollo_strerror(&parsed));
+	if (Parsed.ParserStatus != APOLLO_PARSE_COMPLETE) {
+		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", Program, Parsed.Option, ApolloStrError(&Parsed));
 		return APOLLO_ERROR_CODE;
 	}
 
-	for (size_t index = 0; index < parsed.poslen; index += 1) {
-		(void)fprintf(stdout, "%s: Argument %zu: %s\n", program, index, parsed.posarg[index]);
+	if (Parsed.OptLen == 0 && Parsed.PosLen == 0) {
+		(void)fprintf(stderr, "%s: missing command line arguments\n", Program);
+		return EXIT_FAILURE;
+	}
+
+	for (size_t Index = 0; Index < Parsed.PosLen; Index += 1) {
+		(void)fprintf(stdout, "%s: Argument %zu: %s\n", Program, Index, Parsed.PosArg[Index]);
 	}
 
 	return EXIT_SUCCESS;
 }
 
-int main(int argc, char *argv[]) {
-	const char *program = "apollo_testbin";
+int main(int Argc, char *Argv[]) {
+	const char *Program = "apollo_testbin";
 
-	const struct apollo_optlist options[] = {
+	const struct ApolloOptList DecOpt[] = {
 		{ "",              "-e", APOLLO_ARG_OPTIONAL },
 		{ "",              "-k", APOLLO_ARG_FALSE    },
 		{ "",              "-y", APOLLO_ARG_TRUE     },
@@ -80,59 +82,58 @@ int main(int argc, char *argv[]) {
 		{ "--testing",     "",   APOLLO_ARG_TRUE     },
 	};
 
-	struct apollo_parsedopt parsed = { 0 };
+	struct ApolloParsedOpt Parsed = { 0 };
 
-	while (apollo(argc, argv, &parsed, options, APOLLO_ARRAY_SIZE(options), APOLLO_PRESERVE_ARGV) != -1) {
-		const char *option = parsed.option;
-		const char *optarg = parsed.optarg;
-
-		if (apollo_optcheck(option, "", "-e") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+	while (Apollo(Argc, Argv, &Parsed, DecOpt, APOLLO_ARRAY_SIZE(DecOpt), APOLLO_SUBCOMMAND_MODE) != -1) {
+		if (ApolloOptCheck(&Parsed, "", "-e") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "", "-k") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "", "-k") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "", "-y") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "", "-y") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--aruba", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--aruba", "") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--color", "-C") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--color", "-C") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--disable", "-d") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--disable", "-d") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--help", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--help", "") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--power-level", "-p") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--power-level", "-p") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
-		else if (apollo_optcheck(option, "--testing", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", program, option, optarg);
+		else if (ApolloOptCheck(&Parsed, "--testing", "") == 0) {
+			(void)fprintf(stdout, "%s: Option: `%s' Argument: '%s'\n", Program, Parsed.Option, Parsed.OptArg);
 		}
 		else {
-			(void)fprintf(stderr, "%s: fatal error: Unhandled option `%s'\n", program, option);
+			(void)fprintf(stderr, "%s: fatal error: Unhandled Option `%s'\n", Program, Parsed.Option);
 			return EXIT_FAILURE;
 		}
 	}
 
-	if (parsed.parse_status != APOLLO_PARSE_COMPLETE) {
-		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", program, parsed.option, apollo_strerror(&parsed));
+	if (Parsed.ParserStatus != APOLLO_PARSE_COMPLETE) {
+		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", Program, Parsed.Option, ApolloStrError(&Parsed));
 		return APOLLO_ERROR_CODE;
 	}
 
-	if (parsed.poslen == 0) {
-		(void)fprintf(stderr, "%s: missing arguments\n", program);
+	if (Parsed.PosLen == 0) {
+		(void)fprintf(stderr, "%s: missing arguments\n", Program);
 		return EXIT_FAILURE;
 	}
 
-	if (strcmp(argv[parsed.poslen], "commit") == 0) {
-		return commit_main(argc - (int)parsed.poslen, argv + parsed.poslen);
+	const char *SubCommand = Argv[Parsed.PosLen];
+
+	if (strcmp(SubCommand, "commit") == 0) {
+		return CommitMain(Argc - (int)Parsed.PosLen, Argv + Parsed.PosLen);
 	}
 
-	(void)fprintf(stderr, "%s: `%s' is not a built in program\n", program, argv[parsed.poslen]);
+	(void)fprintf(stderr, "%s: `%s' is not a built in program\n", Program, SubCommand);
 	return EXIT_FAILURE;
 }

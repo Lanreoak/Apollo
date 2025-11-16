@@ -60,7 +60,7 @@ You can report bugs by opening a new issue at <https://codeberg.org/lanre/apollo
 #+--------------------------------------------------------------------------------------------------------------+
 #| Print formatted error messages.                                                                              |
 #+--------------------------------------------------------------------------------------------------------------+
-print_error() {
+PrintError() {
 	if [ -t 2 ]; then
 		printf "\033[1;31merror:\033[00m %s \n" "$@" >&2
 		exit 1
@@ -98,14 +98,14 @@ CFLAGS="-std=c99
 	-Wwrite-strings"
 
 if [ -z "$TOOLCHAIN" ]; then
-	print_error "missing TOOLCHAIN environment variable"
+	PrintError "missing TOOLCHAIN environment variable"
 fi
 
 #+--------------------------------------------------------------------------------------------------------------+
 #| Build apollo as a static library.                                                                            |
 #+--------------------------------------------------------------------------------------------------------------+
-build_lib() {
-	mkdir -p "build" 2>/dev/null || print_error "failed to create 'build' directory";
+BuildLib() {
+	mkdir -p "build" 2>/dev/null || PrintError "failed to create 'build' directory";
 
 	if [ "$DEBUG" -eq 0 ]; then
 		CFLAGS="$CFLAGS -DNDEBUG";
@@ -117,9 +117,9 @@ build_lib() {
 #+--------------------------------------------------------------------------------------------------------------+
 #| Build the example program or build and run tests.                                                            |
 #+--------------------------------------------------------------------------------------------------------------+
-build_extras() {
-	mkdir -p "bin" 2>/dev/null || print_error "failed to create 'bin' directory";
-	build_lib;
+BuildExtras() {
+	mkdir -p "bin" 2>/dev/null || PrintError "failed to create 'bin' directory";
+	BuildLib;
 
 	if [ "$TEST" -eq 0 ]; then
 		if [ $BASIC -eq 1 ]; then
@@ -131,25 +131,25 @@ build_extras() {
 		fi
 	fi
 
-	BIFROST_FILE="bifrost.v1.0.1.zip";
+	BIFROST_FILE="bifrost.v2.0.0.zip";
 
 	# Download and extract libbifrost if needed.
 	if [ ! -f test/lib/bifrost/build.sh ]; then
-		mkdir -p archive test/lib 2>/dev/null || print_error "failed to create 'archive' directory";
+		mkdir -p archive test/lib 2>/dev/null || PrintError "failed to create 'archive' directory";
 
 		if [ ! -f "archive/$BIFROST_FILE" ]; then
 			if [ ! "$(which "wget")" ]; then
-				print_error "Cannot proceed: Missing dependency 'wget'"
+				PrintError "Cannot proceed: Missing dependency 'wget'"
 			fi
 
-			wget "https://codeberg.org/lanre/bifrost/archive/v1.0.1.zip" -O "archive/$BIFROST_FILE" || print_error "failed to download '$BIFROST_FILE'";
+			wget "https://codeberg.org/lanre/bifrost/archive/v1.0.1.zip" -O "archive/$BIFROST_FILE" || PrintError "failed to download '$BIFROST_FILE'";
 		fi
 
 		if [ ! "$(which "unzip")" ]; then
-			print_error "Cannot proceed: Missing dependency 'unzip'"
+			PrintError "Cannot proceed: Missing dependency 'unzip'"
 		fi
 
-		unzip "archive/$BIFROST_FILE" -d test/lib || print_error "failed to extract 'archive/$BIFROST_FILE'";
+		unzip "archive/$BIFROST_FILE" -d test/lib || PrintError "failed to extract 'archive/$BIFROST_FILE'";
 	fi
 
 	# Build and run the test binary.
@@ -165,26 +165,26 @@ build_extras() {
 #+--------------------------------------------------------------------------------------------------------------+
 #| Parse command line arguments.                                                                                |
 #+--------------------------------------------------------------------------------------------------------------+
-check_input_option() {
-	for primary_options in "$@"; do
-		case "$primary_options" in
+CheckInput() {
+	for Option in "$@"; do
+		case "$Option" in
 			--debug)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; build_lib;
+				DEBUG=1; BuildLib;
 
 				cd "$CURRENT" || exit 1
 				exit 0
 			;;
 			--example-basic)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=0; BASIC=1; build_extras;
+				DEBUG=1; TEST=0; BASIC=1; BuildExtras;
 
 				cd "$CURRENT" || exit 1
 				exit 0
 			;;
 			--example-subcommand)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=0; BASIC=0; build_extras;
+				DEBUG=1; TEST=0; BASIC=0; BuildExtras;
 
 				cd "$CURRENT" || exit 1
 				exit 0
@@ -194,7 +194,7 @@ check_input_option() {
 			;;
 			--lint)
 				if [ ! "$(which "cppcheck")" ]; then
-					print_error "Missing dependency 'cppcheck'"
+					PrintError "Missing dependency 'cppcheck'"
 				fi
 
 				cppcheck --std=c99 --check-level=exhaustive include/* src/* test/* example/*
@@ -202,32 +202,32 @@ check_input_option() {
 			;;
 			--release)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=0; build_lib;
+				DEBUG=0; BuildLib;
 
 				cd "$CURRENT" || exit 1
 				exit 0
 			;;
 			--test-basic)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=1; BASIC=1; build_extras; ./bin/apollo_basic_testrunner;
+				DEBUG=1; TEST=1; BASIC=1; BuildExtras; ./bin/apollo_basic_testrunner;
 
 				cd "$CURRENT" || exit 1
 				exit 0
 			;;
 			--test-subcommand)
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=1; BASIC=0; build_extras; ./bin/apollo_subcommand_testrunner;
+				DEBUG=1; TEST=1; BASIC=0; BuildExtras; ./bin/apollo_subcommand_testrunner;
 
 				cd "$CURRENT" || exit 1
 				exit 0
 			;;
 			--valgrind-example-basic)
 				if [ ! "$(which "valgrind")" ] || [ ! "$(which "cat")" ]; then
-					print_error "Missing dependency 'valgrind' or 'cat'"
+					PrintError "Missing dependency 'valgrind' or 'cat'"
 				fi
 
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=0; BASIC=1; build_extras;
+				DEBUG=1; TEST=0; BASIC=1; BuildExtras;
 
 				valgrind --show-leak-kinds=all --track-origins=yes --leak-check=full ./bin/example_basic $(cat test/tools/options.txt)
 
@@ -236,11 +236,11 @@ check_input_option() {
 			;;
 			--valgrind-example-subcommand)
 				if [ ! "$(which "valgrind")" ] || [ ! "$(which "cat")" ]; then
-					print_error "Missing dependency 'valgrind' or 'cat'"
+					PrintError "Missing dependency 'valgrind' or 'cat'"
 				fi
 
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=0; BASIC=0; build_extras;
+				DEBUG=1; TEST=0; BASIC=0; BuildExtras;
 
 				valgrind --show-leak-kinds=all --track-origins=yes --leak-check=full ./bin/example_subcommand $(cat test/tools/options.txt)
 
@@ -249,11 +249,11 @@ check_input_option() {
 			;;
 			--valgrind-test-basic)
 				if [ ! "$(which "valgrind")" ]; then
-					print_error "Missing dependency 'valgrind'"
+					PrintError "Missing dependency 'valgrind'"
 				fi
 
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=1; BASIC=1; build_extras;
+				DEBUG=1; TEST=1; BASIC=1; BuildExtras;
 
 				valgrind --show-leak-kinds=all --track-origins=yes --leak-check=full ./bin/apollo_basic_testrunner
 
@@ -262,11 +262,11 @@ check_input_option() {
 			;;
 			--valgrind-test-subcommand)
 				if [ ! "$(which "valgrind")" ]; then
-					print_error "Missing dependency 'valgrind'"
+					PrintError "Missing dependency 'valgrind'"
 				fi
 
 				cd "$SCRIPT_DIRECTORY" || exit 1
-				DEBUG=1; TEST=1; BASIC=0; build_extras;
+				DEBUG=1; TEST=1; BASIC=0; BuildExtras;
 
 				valgrind --show-leak-kinds=all --track-origins=yes --leak-check=full ./bin/apollo_subcommand_testrunner
 
@@ -274,11 +274,11 @@ check_input_option() {
 				exit 0
 			;;
 			*)
-				if [ "$primary_options" = "$0" ]; then
+				if [ "$Option" = "$0" ]; then
 					shift
 				fi
 
-				print_error "Unrecognized option \`${primary_options}'"
+				PrintError "Unrecognized option \`${Option}'"
 			;;
 		esac
 	done
@@ -288,7 +288,7 @@ check_input_option() {
 #| Main.                                                                                                        |
 #+--------------------------------------------------------------------------------------------------------------+
 if [ $# -eq 0 ]; then
-	print_error "Missing command line options"
+	PrintError "Missing command line options"
 fi
 
-check_input_option "$@";
+CheckInput "$@";
