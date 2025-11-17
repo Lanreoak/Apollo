@@ -142,7 +142,7 @@ BuildExtras() {
 				PrintError "Cannot proceed: Missing dependency 'wget'"
 			fi
 
-			wget "https://codeberg.org/lanre/bifrost/archive/v1.0.1.zip" -O "archive/$BIFROST_FILE" || PrintError "failed to download '$BIFROST_FILE'";
+			wget "https://codeberg.org/lanre/bifrost/archive/${BIFROST_FILE#bifrost\.}" -O "archive/$BIFROST_FILE" || PrintError "failed to download '$BIFROST_FILE'";
 		fi
 
 		if [ ! "$(which "unzip")" ]; then
