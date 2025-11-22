@@ -23,9 +23,8 @@ library.
 | BUILD INSTRUCTIONS |
 +====================+
 
-To build apollo, you need to have git and gcc installed.
-
-Clone this repo and change the current working directory to that of the cloned repo.
+To build libapollo, you need to have git and gcc installed. Clone this repo and change the current working
+directory to that of the cloned repo.
 
 	git clone https://codeberg.org/lanre/apollo.git --depth 1 && cd apollo
 
@@ -33,9 +32,9 @@ To build apollo in release mode i.e., with -DNDEBUG declared. The resulting liba
 the build directory.
 
 	TOOLCHAIN="/path/to/c/compiler <extra compiler options>" ./build.sh --release
-		Example: TOOLCHAIN="cc -O3 -march=native" ./build.sh --release
 
-To build apollo in debug mode. Same as above, the resulting libapollo.o file will be stored in the build directory.
+To build apollo in debug mode. Same as above, the resulting libapollo.o object file will be stored in the
+build directory.
 
 	TOOLCHAIN="/path/to/c/compiler <extra compiler options>" ./build.sh --debug
 
@@ -44,78 +43,110 @@ To build apollo in debug mode. Same as above, the resulting libapollo.o file wil
 +==============+
 
 To report bugs, request features... file a new issue, describe the reproduction steps and attach relevant error
-logs / messages.
-
-To contribute code to apollo, create a new pull request, and ensure you follow the existing code style / format:
+logs / messages. To contribute code, create a new pull request, and ensure you follow the existing code style /
+format in this repo:
 
 +--------------------+
 | NAMING CONVENTIONS |
 +--------------------+
 
-Variable names -- PascalCase.
-	Example:
-		struct ApolloParsedOpt Parsed = { 0 };
-		Parsed.PosArg = NULL;
-		Parsed.PosLen = 23;
+> Variable names -- PascalCase.
 
-		int Result = 2232;
+  	Example:
+  	struct ApolloParsedOpt Parsed = { 0 };
+  	Parsed.PosArg = NULL;
+  	Parsed.PosLen = 23;
 
-Types (struct / enum...) -- ModuleNamePascalCase with explicit type. i.e., DO NOT USE TYPEDEFS.
-	Example:
-		struct ApolloOptList {
-			const char *PosArg;
-			size_t PosLen;
-		};
+> Types (struct / enum...) -- ModuleNamePascalCase with explicit type. i.e., DO NOT use typedefs to hide type
+  definitions.
 
-		enum ApolloHasArg {
-			APOLLO_ARG_FALSE,
-			APOLLO_ARG_TRUE,
-		};
+  	Example:
+  	struct ApolloOptList {
+  		const char *PosArg;
+  		size_t PosLen;
+  	};
 
-Function names -- ModuleNamePascalCase for public functions ModuleNamePascalCase__ for internal functions.
-	Example:
-		static void ApolloGetUtf8Char__(struct ApolloParsedOpt *Parsed);
+> Function names (public) -- ModuleNamePascalCase.
 
-		int ApolloOptCheck(const char *Option, const char *LongOpt, const char *ShortOpt);
+  	Example:
+  	int ApolloOptCheck(const char *Option, const char *LongOpt, const char *ShortOpt);
 
-Macros / Constants (defines / enum variants) -- MODULENAME_SCREAMING_SNAKE_CASE.
-	Example:
-		#define APOLLO_ARG_TRUE 1
+> Function names (internal) -- ModuleNamePascalCase__.
 
-Macro internals -- PascalCase__
-	Example:
-		#define APOLLO_ARRAY_SIZE(Array__) (sizeof(Array__) / sizeof(Array__[0]))
+  	Example:
+  	static void ApolloGetUtf8Char__(struct ApolloParsedOpt *Parsed);
+
+> Macros / Constants (defines / enum variants) -- MODULENAME_SCREAMING_SNAKE_CASE.
+
+  	Example:
+  	#define APOLLO_ARG_TRUE 1
+
+> Macro internals -- PascalCase__
+
+  	Example:
+  	#define APOLLO_ARRAY_SIZE(Array__) (sizeof(Array__) / sizeof(Array__[0]))
 
 +----------------+
 | ERROR CHECKING |
 +----------------+
 
-Always use explicit checks. i.e., DO NOT USE ! IN CONDITIONALS.
-	Example:
-		if (ApolloOptCheck(Parsed.Option, "--version", "-V") == 0)
+> Always use explicit checks. i.e., DO NOT use ! in conditionals.
 
-Always perform checks for operations that return values or explicitly discard the result by casting to void.
-	Example:
-		(void)fprintf(stderr, "Printing to stderr may fail\n");
+  	Example:
+  	if (ApolloOptCheck(Parsed.Option, "--version", "-V") == 0)
+
+> Always perform checks for operations that return values or explicitly discard the result by casting to void.
+
+  	Example:
+  	(void)fprintf(stderr, "Printing to stderr may fail\n");
+
+> Error check blocks should not have more than 2 lines; The error message to print and the error code to return.
+  Use the goto operator when necessary.
+
+  	Example:
+  	if (OperationThatCanFail(Input, Output) == -1) {
+  		(void)fprintf(stderr, "The operation failed: %s\n", strerror(errno));
+  		goto ReleaseResources;
+  	}
 
 +---------------+
 | MISCELLANEOUS |
 +---------------+
 
-Prefer the usage of #defines over enums and #defined constants over magic numbers wherever possible.
+> Prefer the usage of #defines over enums and #defined constants over magic numbers wherever possible.
 
-Avoid unnecessary abstractions. If a function / macro is used in less than 3 callsites, inline the code and
-delete the function / macro. This rule should only be ignored for large functions / macros.
+> Avoid unnecessary abstractions. If a function / macro is used in less than 3 callsites, inline the code and
+  delete the function / macro. This rule should only be ignored for large functions / macros.
 
-Always provide header comments / documentation for _every_ declared function / macro and make sure to update
-the documentation accordingly, should the code ever be modified.
+> Always provide header comments / documentation for _every_ declared function / macro and make sure to update
+  the documentation accordingly, should the code ever be modified.
 
-Use <TAB> characters for indentation. Not 4 spaces, not 8 spaces, <TAB> characters.
+> Use <TAB> characters for indentation. Not 4 spaces, not 8 spaces, <TAB> characters.
 
-When opening a pull request, include a detailed description of the change(s) made, annotating the commit
-message with -- MODULE NAME: CHANGE CATEGORY: DESCRIPTION
-	Example:
-		"apollo: feat: Added support for parsing configuration files"
+> When opening a pull request, include a detailed description of the change(s) made, annotating the commit
+  message with -- MODULE NAME: CHANGE CATEGORY: DESCRIPTION
+
+  	Example:
+  	apollo: feat: Added support for parsing configuration files
+
+> DO NOT pass arguments with side effects into macros.
+
+> When defining a macro, all the variables needed / modified by the macros should be explicitly passed in as
+  arguments to the macro. i.e., No macros should modify code in the environment it is called.
+
+  	Example:
+  	BIFROST_EXPAND_BUFFER(Buffer, BufCap, NewCap);
+
+> Use brace blocks to seperate chunks of code for improved readability. Additionally, if, for, while... statements
+  must use braces, even for single line conditions.
+
+  	Example:
+  	if (SomethingShouldHappen() == -1) {
+  		return NULL;
+  	}
+
+> When creating functions or function like macros that return ints and can fail. Use the return 0 as the success
+  value and -1 as the error value.
 
 +=========+
 | LICENSE |
