@@ -15,11 +15,10 @@
 //| <https://www.gnu.org/licenses/>.                                                                            |
 //+-------------------------------------------------------------------------------------------------------------+
 
+#include <apollo.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include "apollo.h"
 
 int main(int Argc, char *Argv[]) {
 	const char *Program = "apollo_testbin";

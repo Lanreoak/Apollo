@@ -15,15 +15,14 @@
 //| <https://www.gnu.org/licenses/>.                                                                            |
 //+-------------------------------------------------------------------------------------------------------------+
 
+#include <bifrost.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "bifrost.h"
-
 #ifdef BIFROST_VERSION
-	#if (BIFROST_VERSION_MAJOR != 2 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
-		#error "Only libbifrost version 2.0.0 is currently supported"
+	#if (BIFROST_VERSION_MAJOR != 2 || BIFROST_VERSION_MINOR != 1 || BIFROST_VERSION_PATCH != 0)
+		#error "Only libbifrost version 2.1.0 is currently supported"
 	#endif
 #endif
 
@@ -36,8 +35,8 @@
 #endif
 
 int main(void) {
-	struct BifrostString StdOut = { .StrBuf = NULL, .StrLen = 0, .StrCap = 0 };
-	struct BifrostString StdErr = { .StrBuf = NULL, .StrLen = 0, .StrCap = 0 };
+	struct BifrostString StdOut = { 0 };
+	struct BifrostString StdErr = { 0 };
 	int ExitCode = -1;
 
 	//+-----------------------------------------------------------------------------------------------------+

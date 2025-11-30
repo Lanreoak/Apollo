@@ -15,11 +15,10 @@
 //| <https://www.gnu.org/licenses/>.                                                                            |
 //+-------------------------------------------------------------------------------------------------------------+
 
+#include <apollo.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include "apollo.h"
 
 static int CommitMain(int Argc, char *Argv[]) {
 	const char *Program = "commit";
