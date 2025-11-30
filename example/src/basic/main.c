@@ -15,11 +15,10 @@
 //| <https://www.gnu.org/licenses/>.                                                                            |
 //+-------------------------------------------------------------------------------------------------------------+
 
+#include <apollo.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include "apollo.h"
 
 //+-------------------------------------------------------------------------------------------------------------+
 //| (Optionally) include this to guard against apollo() version mismatches.                                     |
@@ -43,9 +42,9 @@ int main(int Argc, char *Argv[]) {
 	//| or short option respectively, but both cannot be empty and neither can be NULL.                     |
 	//|                                                                                                     |
 	//| HasArg can only be either of APOLLO_ARG_FALSE, APOLLO_ARG_TRUE or APOLLO_ARG_OPTIONAL.              |
-	//+---------+-------------------------------------------------------------------------------------------+
-	//| EXAMPLE |                                                                                           |
-	//+---------+-------------------------------------------------------------------------------------------+
+	//+-----------------------------------------------------------------------------------------------------+
+	//| EXAMPLE                                                                                             |
+	//+-----------------------------------------------------------------------------------------------------+
 	//| { "",       "-h", APOLLO_ARG_FALSE }, -- Valid.                                                     |
 	//| { "--help", "",   APOLLO_ARG_FALSE }, -- Valid.                                                     |
 	//| { "--help", "-h", APOLLO_ARG_FALSE }, -- Valid.                                                     |
@@ -118,10 +117,8 @@ int main(int Argc, char *Argv[]) {
 	//|                                                                                                     |
 	//| Apollo also provides the machinery for supplying custom error messages. Uncomment and modify the    |
 	//| code provided below as needed.                                                                      |
-	//+------+----------------------------------------------------------------------------------------------+
-	//| NOTE |                                                                                              |
-	//+------+----------------------------------------------------------------------------------------------+
-	//| > ApolloStrError() should only be called if Parsed.ParserStatus != APOLLO_PARSE_COMPLETE.           |
+	//|                                                                                                     |
+	//| Note that ApolloStrError() should only be called if Parsed.ParserStatus != APOLLO_PARSE_COMPLETE.   |
 	//+-----------------------------------------------------------------------------------------------------+
 	if (Parsed.ParserStatus != APOLLO_PARSE_COMPLETE) {
 		(void)fprintf(stderr, "%s: failed to parse option `%s': %s\n", Program, Parsed.Option, ApolloStrError(&Parsed));
@@ -140,7 +137,7 @@ int main(int Argc, char *Argv[]) {
 			//| An unrecognized short option was detected.                                          |
 			//+-------------------------------------------------------------------------------------+
 			case APOLLO_INVALID_OPTION: {
-				(void)fprintf(stderr, "%s: invalid option -- `%s'\n", Program, Parsed.Option + 1);
+				(void)fprintf(stderr, "%s: invalid option -- `%s'\n", Program, &Parsed.Option[1]);
 				break;
 			};
 
@@ -165,6 +162,7 @@ int main(int Argc, char *Argv[]) {
 			//| Unreachable, since all parser states have been handled above.                       |
 			//+-------------------------------------------------------------------------------------+
 			default: {
+				(void)fprintf(stderr, "%s: fatal error: Invalid parser status '%X' detected\n", Program, Parsed.ParserStatus);
 				break;
 			};
 		};
