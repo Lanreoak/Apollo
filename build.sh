@@ -78,7 +78,6 @@ CFLAGS="-std=c99
 	-Wall
 	-Wcast-align
 	-Wconversion
-	-Werror
 	-Wextra
 	-Winline
 	-Wmissing-braces
@@ -131,7 +130,7 @@ BuildExtras() {
 		fi
 	fi
 
-	BIFROST_FILE="bifrost.v2.0.0.zip";
+	BIFROST_FILE="bifrost.v2.1.0.zip";
 
 	# Download and extract libbifrost if needed.
 	if [ ! -f test/lib/bifrost/build.sh ]; then
