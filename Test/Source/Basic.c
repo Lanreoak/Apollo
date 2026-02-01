@@ -73,7 +73,7 @@ int main(int Argc, char *Argv[]) {
 
 	struct Apollo Apollo = { 0 };
 
-	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRAY_SIZE(OptList), 0) == 0) {
+	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0) == 0) {
 		if (ApolloOptCheck(&Apollo, "", "-e") == 0) {
 			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
 		}

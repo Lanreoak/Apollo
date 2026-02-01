@@ -318,11 +318,11 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 
 	if ((Head & 0xF0) == 0xE0) {
 		if (ApolloIsCont__((char)Next) == -1 || ApolloIsCont__(Option[2]) == -1) {
-			goto APOLLO_SET_REPLACEMENT_CHAR__;
+			goto SetReplacementChar__;
 		}
 
 		if ((Head == 0xE0 && Next < 0xA0) || (Head == 0xED && Next > 0x9F)) {
-			goto APOLLO_SET_REPLACEMENT_CHAR__;
+			goto SetReplacementChar__;
 		}
 
 		Apollo->Utf8Buffer__[3] = Option[2];
@@ -332,11 +332,11 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 
 	if ((Head & 0xF8) == 0xF0) {
 		if (ApolloIsCont__((char)Next) == -1 || ApolloIsCont__(Option[2]) == -1 || ApolloIsCont__(Option[3]) == -1) {
-			goto APOLLO_SET_REPLACEMENT_CHAR__;
+			goto SetReplacementChar__;
 		}
 
 		if (Head > 0xF4 || (Head == 0xF0 && Next < 0x90) || (Head == 0xF4 && Next > 0x8F)) {
-			goto APOLLO_SET_REPLACEMENT_CHAR__;
+			goto SetReplacementChar__;
 		}
 
 		Apollo->Utf8Buffer__[3] = Option[2];
@@ -345,13 +345,11 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 		return;
 	}
 
-	APOLLO_SET_REPLACEMENT_CHAR__:
-	{
+	SetReplacementChar__:
 		Apollo->Utf8Buffer__[1] = (char)0xEF;
 		Apollo->Utf8Buffer__[2] = (char)0xBF;
 		Apollo->Utf8Buffer__[3] = (char)0xBD;
 		Apollo->Utf8Buffer__[4] = '\0';
-	};
 }
 
 //+=============================================================================================================+
@@ -518,8 +516,7 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 		Apollo->OptInd__ = 1;
 	}
 
-	APOLLO_RESUME_PARSING__:
-	{
+	ResumeParsing:
 		// Argv[Argc] has been reached. Command line parsing is complete.
 		if (Apollo->OptInd__ == Argc) {
 			Apollo->PosArg = ((Flag & APOLLO_MODE_SUBCOMMAND) == APOLLO_MODE_SUBCOMMAND) ? NULL : Argv;
@@ -530,7 +527,7 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 
 		// A previously detected short option is still being parsed. Avoid unnecessary checks.
 		if (Apollo->ShtLen__ != 0) {
-			goto APOLLO_RESUME_SHORTOPT_PARSING__;
+			goto ResumeShortOptParsing;
 		}
 
 		// A non-option argument or '-' has been detected. '-' as an argument usually means
@@ -542,7 +539,7 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 			}
 
 			ApolloSwapIndex__(Apollo, Argv);
-			goto APOLLO_RESUME_PARSING__;
+			goto ResumeParsing;
 		}
 
 		// '--' has been detected in the command line, stop parsing options.
@@ -591,24 +588,19 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 		}
 
 		// The detected option is a short option in the form '-o argument' or '-oargument' or '-o=argument'.
-		{
-			if (Apollo->ShtLen__ == 0) {
-				Apollo->ShtInd__ = 1;
-				Apollo->ShtLen__ = ApolloStrLen__(CurOpt);
+		if (Apollo->ShtLen__ == 0) {
+			Apollo->ShtInd__ = 1;
+			Apollo->ShtLen__ = ApolloStrLen__(CurOpt);
+		}
+
+		ResumeShortOptParsing:
+			if (Apollo->ShtInd__ == Apollo->ShtLen__) {
+				Apollo->ShtLen__  = 0;
+				Apollo->OptInd__ += 1;
+				goto ResumeParsing;
 			}
 
-			APOLLO_RESUME_SHORTOPT_PARSING__:
-			{
-				if (Apollo->ShtInd__ == Apollo->ShtLen__) {
-					Apollo->ShtLen__  = 0;
-					Apollo->OptInd__ += 1;
-					goto APOLLO_RESUME_PARSING__;
-				}
-
-				Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
-				Apollo->Option = CurOpt;
-				return ApolloShortOption__(Apollo, OptList, ListLen);
-			};
-		};
-	};
+			Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
+			Apollo->Option = CurOpt;
+			return ApolloShortOption__(Apollo, OptList, ListLen);
 }

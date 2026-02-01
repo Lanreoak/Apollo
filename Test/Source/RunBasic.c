@@ -21,8 +21,8 @@
 #include <string.h>
 
 #if defined(BIFROST_VERSION)
-	#if (BIFROST_VERSION_MAJOR != 3 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
-		#error "Only libBifrost version 3.0.0 is currently supported"
+	#if (BIFROST_VERSION_MAJOR != 4 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
+		#error "Only libBifrost version 4.0.0 is currently supported"
 	#endif
 #endif
 
@@ -39,6 +39,7 @@ int main(void) {
 		.StdOut = &(struct BifrostString) { 0 },
 		.StdErr = &(struct BifrostString) { 0 },
 		.RetVal = -1,
+		.Length = 0,
 	};
 
 	//+=====================================================================================================+
@@ -103,25 +104,19 @@ int main(void) {
 	{
 		const char *Utf8Chars[] = { "}", "€", "߿", "ࠀ", "က", "쿿", "퀀", "ퟀ", "\uE000", "\uFFFF", "𐀀", "𘚟", "-■" };
 
-		struct BifrostString String1 = { .StrPtr = (char [128]) { 0 }, .StrLen = 0, .StrCap = 128 };
-		struct BifrostString String2 = { .StrPtr = (char [128]) { 0 }, .StrLen = 0, .StrCap = 128 };
+		struct BifrostString String1 = { .Ptr = (char [128]) { 0 }, .Len = 0, .Cap = 128 };
+		struct BifrostString String2 = { .Ptr = (char [128]) { 0 }, .Len = 0, .Cap = 128 };
 
-		for (size_t Index = 0; Index < BIFROST_ARRAY_SIZE(Utf8Chars); Index += 1) {
-			(void)BifrostStringConcat(
-				&String1,
-				BIFROST_STRING_ZERO_LENGTH,
-				"%s -%s", BIN, Utf8Chars[Index]
-			);
+		for (size_t Index = 0; Index < BIFROST_ARRLEN(Utf8Chars); Index += 1) {
+			String1.Len = 0;
+			(void)BifrostStringConcat(&String1, "%s -%s", BIN, Utf8Chars[Index]);
 
 			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestBasic: unrecognized option '-%s'" TAIL : "TestBasic: invalid option -- '%s'" TAIL;
 
-			(void)BifrostStringConcat(
-				&String2,
-				BIFROST_STRING_ZERO_LENGTH,
-				ErrFmt, Utf8Chars[Index]
-			);
+			String2.Len = 0;
+			(void)BifrostStringConcat(&String2, ErrFmt, Utf8Chars[Index]);
 
-			(void)BifrostExecTest(&Process, String1.StrPtr, NULL, "", String2.StrPtr, 2);
+			(void)BifrostExecTest(&Process, String1.Ptr, NULL, "", String2.Ptr, 2);
 		}
 	};
 
@@ -475,8 +470,8 @@ int main(void) {
 		0
 	);
 
-	BifrostFree((void **)&Process.StdErr->StrPtr, Process.StdErr->StrCap, sizeof(char), BIFROST_MEM_ZERO_RANGE);
-	BifrostFree((void **)&Process.StdOut->StrPtr, Process.StdOut->StrCap, sizeof(char), BIFROST_MEM_ZERO_RANGE);
+	BifrostFree(Process.StdErr->Ptr, Process.StdErr->Cap, sizeof(*Process.StdErr->Ptr), BIFROST_MEM_ERASE);
+	BifrostFree(Process.StdOut->Ptr, Process.StdOut->Cap, sizeof(*Process.StdOut->Ptr), BIFROST_MEM_ERASE);
 
 	return EXIT_SUCCESS;
 }

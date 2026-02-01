@@ -105,7 +105,7 @@ int main(int Argc, char *Argv[]) {
 	//| string ("\0"), for all APOLLO_ARG_OPTIONAL, OptArg may be optionally empty, and that for all        |
 	//| APOLLO_ARG_NULLARGS OptArg will always be empty.                                                    |
 	//+=====================================================================================================+
-	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRAY_SIZE(OptList), 0) == 0) {
+	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0) == 0) {
 		if (ApolloOptCheck(&Apollo, "--help", "-h") == 0) {
 			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
 		}

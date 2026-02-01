@@ -28,7 +28,7 @@
 //+=============================================================================================================+
 //| Version information.                                                                                        |
 //+=============================================================================================================+
-#define APOLLO_VERSION ("3.0.0")
+#define APOLLO_VERSION "3.0.0"
 #define APOLLO_VERSION_MAJOR (3)
 #define APOLLO_VERSION_MINOR (0)
 #define APOLLO_VERSION_PATCH (0)
@@ -113,7 +113,7 @@
 //+=============================================================================================================+
 //| This macro will return a size_t containing the number of elements in the specified array.                   |
 //+=============================================================================================================+
-#define APOLLO_ARRAY_SIZE(Array__) (sizeof(Array__) / sizeof(Array__[0]))
+#define APOLLO_ARRLEN(Array__) (sizeof(Array__) / sizeof(Array__[0]))
 
 //+=============================================================================================================+
 //| The return type of ApolloParseOpt(). It contains the parsed option, its corresponding argument and          |
@@ -209,20 +209,53 @@ struct ApolloOptList {
 };
 
 //+=============================================================================================================+
-//| Checks if the parsed long / short option matches a declared one.                                            |
+//| Checks if a parsed long / short option matches a registered one.                                            |
 //+=============================================================================================================+
-//| DOCUMENTATION                                                                                               |
+//| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
-//| Refer to Source/Apollo.c.                                                                                   |
+//| * Apollo is the pointer to the structure used to process the command line arguments.                        |
+//| * LongOpt is the registered long option to match against.                                                   |
+//| * ShortOpt is the registered short option to match against.                                                 |
+//+=============================================================================================================+
+//| PRECONDITIONS                                                                                               |
+//+=============================================================================================================+
+//| * Apollo, LongOpt, ShortOpt must be non-NULL pointers. Additionally LongOpt and ShortOpt must be NUL        |
+//|   terminated strings.                                                                                       |
+//+=============================================================================================================+
+//| RETURN VALUE                                                                                                |
+//+=============================================================================================================+
+//| This function will return 0 if the parsed option matches LongOpt or ShortOpt and will return -1 if not.     |
 //+=============================================================================================================+
 int ApolloOptCheck(const struct Apollo *Apollo, const char *LongOpt, const char *ShortOpt);
 
 //+=============================================================================================================+
-//| A fast, fully featured, zero dependency, zero dynamic allocation command line argument parser.              |
+//| A fast and simple, zero dependency, zero dynamic allocation command line argument parser.                   |
 //+=============================================================================================================+
-//| DOCUMENTATION                                                                                               |
+//| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
-//| Refer to Source/Apollo.c.                                                                                   |
+//| * Argc is the total number of elements stored in the command line array, Argv.                              |
+//| * Argv is the array containing the arguments passed in from the command line.                               |
+//| * Apollo is the pointer to the structure used to process the command line arguments.                        |
+//| * OptList is the array of structures containing the registered long and short options.                      |
+//| * ListLen is the total number of registered options in OptList.                                             |
+//| * Flag                                                                                                      |
+//|   APOLLO_MODE_SUBCOMMAND                                                                                    |
+//|   In this mode, ApolloParseOpt functions exactly like it would when this flag is not specified, until a     |
+//|   non-option argument is detected, in which case, ApolloParseOpt will immediately cease parsing and         |
+//|   return APOLLO_EXIT_NO_FAILURE, the PosArg field in the Apollo structure will be NULL, and the PosLen      |
+//|   field will contain the index of the detected argument.                                                    |
+//+=============================================================================================================+
+//| PRECONDITIONS                                                                                               |
+//+=============================================================================================================+
+//| * Apollo and OptList must be non-NULL pointers. Additionally, Apollo must be zero initialized before        |
+//|   calling this function.                                                                                    |
+//| * The preconditions of OptList must not be violated.                                                        |
+//| * Argv must be a non-NULL pointer to an array of writable / modifiable strings.                             |
+//+=============================================================================================================+
+//| RETURN VALUE                                                                                                |
+//+=============================================================================================================+
+//| This function will return 0 on success, and if an error is detected or Argv has been parsed completely,     |
+//| this function will return a negative number that corresponds to the detected state.                         |
 //+=============================================================================================================+
 int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen, int Flag);
 
