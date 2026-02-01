@@ -1,0 +1,324 @@
+//+=============================================================================================================+
+//| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
+//+=============================================================================================================+
+//| This file is part of Apollo: <https://codeberg.org/Lanre/Apollo/>.                                          |
+//+=============================================================================================================+
+//| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
+//| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
+//| or (at your option) any later version.                                                                      |
+//|                                                                                                             |
+//| This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even      |
+//| the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public     |
+//| License for more details.                                                                                   |
+//|                                                                                                             |
+//| You should have received a copy of the GNU General Public License along with this program. If not, see      |
+//| <https://www.gnu.org/licenses/>.                                                                            |
+//+=============================================================================================================+
+
+#include <Bifrost.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#if defined(BIFROST_VERSION)
+	#if (BIFROST_VERSION_MAJOR != 3 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
+		#error "Only libBifrost version 3.0.0 is currently supported"
+	#endif
+#endif
+
+#if defined(_WIN32)
+	#define BIN "./Build/TestSubcommand.exe"
+	#define TAIL "\r\n"
+#else
+	#define BIN "./Build/TestSubcommand"
+	#define TAIL "\n"
+#endif
+
+int main(void) {
+	struct BifrostProcess Process = {
+		.StdOut = &(struct BifrostString) { 0 },
+		.StdErr = &(struct BifrostString) { 0 },
+		.RetVal = -1,
+	};
+
+	//+=====================================================================================================+
+	//| TestSubcommand --tower=sd.                                                                          |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --tower=sd",
+		NULL,
+		"",
+		"TestSubcommand: unrecognized option '--tower'" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --heling=s.                                                                          |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --heling=s",
+		NULL,
+		"",
+		"TestSubcommand: unrecognized option '--heling'" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -<UTF-8 CHARACTER>.                                                                  |
+	//+=====================================================================================================+
+	{
+		const char *Utf8Chars[] = { "}", "€", "߿", "ࠀ", "က", "쿿", "퀀", "ퟀ", "\uE000", "\uFFFF", "𐀀", "𘚟", "-■" };
+
+		struct BifrostString String1 = { .StrPtr = (char [128]) { 0 }, .StrLen = 0, .StrCap = 128 };
+		struct BifrostString String2 = { .StrPtr = (char [128]) { 0 }, .StrLen = 0, .StrCap = 128 };
+
+		for (size_t Index = 0; Index < BIFROST_ARRAY_SIZE(Utf8Chars); Index += 1) {
+			(void)BifrostStringConcat(
+				&String1,
+				BIFROST_STRING_ZERO_LENGTH,
+				"%s -%s", BIN, Utf8Chars[Index]
+			);
+
+			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestSubcommand: unrecognized option '-%s'" TAIL : "TestSubcommand: invalid option -- '%s'" TAIL;
+
+			(void)BifrostStringConcat(
+				&String2,
+				BIFROST_STRING_ZERO_LENGTH,
+				ErrFmt, Utf8Chars[Index]
+			);
+
+			(void)BifrostExecTest(&Process, String1.StrPtr, NULL, "", String2.StrPtr, 2);
+		}
+	};
+
+	//+=====================================================================================================+
+	//| TestSubcommand test_string --help -kppow -p12 -p 1445 -r=56675 -y=-23 --help peeking \              |
+	//| --testing=1212 -kdp23 -- broken_symlink_copy.                                                       |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help -kppow -p12 -p 1445 -p=56675 -y=-23 --help --testing=1212 -kdp23",
+		NULL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL
+		"TestSubcommand: Option: '-k' Argument: ''" TAIL
+		"TestSubcommand: Option: '-p' Argument: 'pow'" TAIL
+		"TestSubcommand: Option: '-p' Argument: '12'" TAIL
+		"TestSubcommand: Option: '-p' Argument: '1445'" TAIL
+		"TestSubcommand: Option: '-p' Argument: '56675'" TAIL
+		"TestSubcommand: Option: '-y' Argument: '-23'" TAIL
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL
+		"TestSubcommand: Option: '--testing' Argument: '1212'" TAIL
+		"TestSubcommand: Option: '-k' Argument: ''" TAIL
+		"TestSubcommand: Option: '-d' Argument: ''" TAIL
+		"TestSubcommand: Option: '-p' Argument: '23'" TAIL,
+		"TestSubcommand: missing arguments" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- --■.                                                                              |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- --■",
+		NULL,
+		"",
+		"TestSubcommand: '--■' is not a built in program" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- --.                                                                               |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- --",
+		NULL,
+		"",
+		"TestSubcommand: '--' is not a built in program" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- -.                                                                                |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- -",
+		NULL,
+		"",
+		"TestSubcommand: '-' is not a built in program" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -.                                                                                   |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -",
+		NULL,
+		"",
+		"TestSubcommand: '-' is not a built in program" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand Commit --help.                                                                       |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " Commit --help",
+		NULL,
+		"Commit: Option: '--help' Argument: ''" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- Commit --help.                                                                    |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- Commit --help",
+		NULL,
+		"Commit: Option: '--help' Argument: ''" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --help Commit.                                                                       |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help Commit",
+		NULL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
+		"Commit: missing command line arguments" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --help -- Commit.                                                                    |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help -- Commit",
+		NULL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
+		"Commit: missing command line arguments" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --help Commit --something.                                                           |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help Commit --something",
+		NULL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL
+		"Commit: Option: '--something' Argument: ''" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --help -- Commit --something.                                                        |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help -- Commit --something",
+		NULL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL
+		"Commit: Option: '--something' Argument: ''" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- --help -- Commit --something.                                                     |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- --help -- Commit --something",
+		NULL,
+		"",
+		"TestSubcommand: '--help' is not a built in program" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- Commit -- --help --something.                                                     |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- Commit -- --help --something",
+		NULL,
+		"Commit: Argument [0]: '--help'" TAIL
+		"Commit: Argument [1]: '--something'" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- Commit -sh -- --help --something.                                                 |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- Commit -sh -- --help --something",
+		NULL,
+		"Commit: Option: '-s' Argument: ''" TAIL
+		"Commit: Option: '-h' Argument: ''" TAIL
+		"Commit: Argument [0]: '--help'" TAIL
+		"Commit: Argument [1]: '--something'" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand.                                                                                     |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN,
+		NULL,
+		"",
+		"TestSubcommand: missing arguments" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand Commit sd -.                                                                         |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " Commit sd -",
+		NULL,
+		"Commit: Argument [0]: 'sd'" TAIL
+		"Commit: Argument [1]: '-'" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand -- Commit sd -.                                                                      |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -- Commit sd -",
+		NULL,
+		"Commit: Argument [0]: 'sd'" TAIL
+		"Commit: Argument [1]: '-'" TAIL,
+		"",
+		0
+	);
+
+	BifrostFree((void **)&Process.StdErr->StrPtr, Process.StdErr->StrCap, sizeof(char), BIFROST_MEM_ZERO_RANGE);
+	BifrostFree((void **)&Process.StdOut->StrPtr, Process.StdOut->StrCap, sizeof(char), BIFROST_MEM_ZERO_RANGE);
+
+	return EXIT_SUCCESS;
+}
