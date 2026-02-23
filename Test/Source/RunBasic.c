@@ -50,7 +50,7 @@ int main(void) {
 		BIN " --tower=sd",
 		NULL,
 		"",
-		"TestBasic: unrecognized option '--tower'" TAIL,
+		"TestBasic: Unrecognized option '--tower'" TAIL,
 		2
 	);
 
@@ -62,7 +62,7 @@ int main(void) {
 		BIN " --heling=s",
 		NULL,
 		"",
-		"TestBasic: unrecognized option '--heling'" TAIL,
+		"TestBasic: Unrecognized option '--heling'" TAIL,
 		2
 	);
 
@@ -77,7 +77,7 @@ int main(void) {
 		"TestBasic: Option: '-k' Argument: ''" TAIL
 		"TestBasic: Option: '-p' Argument: 'pow'" TAIL
 		"TestBasic: Option: '-y' Argument: '12'" TAIL,
-		"TestBasic: invalid option -- '\uFFFD'" TAIL,
+		"TestBasic: Invalid option -- '\uFFFD'" TAIL,
 		2
 	);
 
@@ -111,7 +111,7 @@ int main(void) {
 			String1.Len = 0;
 			(void)BifrostStringConcat(&String1, "%s -%s", BIN, Utf8Chars[Index]);
 
-			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestBasic: unrecognized option '-%s'" TAIL : "TestBasic: invalid option -- '%s'" TAIL;
+			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestBasic: Unrecognized option '-%s'" TAIL : "TestBasic: Invalid option -- '%s'" TAIL;
 
 			String2.Len = 0;
 			(void)BifrostStringConcat(&String2, ErrFmt, Utf8Chars[Index]);
@@ -174,7 +174,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL
 		"TestBasic: Option: '-y' Argument: '-23'" TAIL
 		"TestBasic: Option: '-d' Argument: ''" TAIL,
-		"TestBasic: invalid option -- '-'" TAIL,
+		"TestBasic: Invalid option -- '-'" TAIL,
 		2
 	);
 
@@ -188,7 +188,7 @@ int main(void) {
 		"TestBasic: Option: '--help' Argument: ''" TAIL
 		"TestBasic: Option: '-k' Argument: ''" TAIL
 		"TestBasic: Option: '-p' Argument: 'pow'" TAIL,
-		"TestBasic: an argument is required for '-y' but none was supplied" TAIL,
+		"TestBasic: An argument is required for '-y' but none was supplied" TAIL,
 		2
 	);
 
@@ -203,7 +203,31 @@ int main(void) {
 		"TestBasic: Option: '-k' Argument: ''" TAIL
 		"TestBasic: Option: '-d' Argument: ''" TAIL
 		"TestBasic: Option: '-p' Argument: '23'" TAIL,
-		"TestBasic: an argument is required for '--testing' but none was supplied" TAIL,
+		"TestBasic: An argument is required for '--testing' but none was supplied" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestBasic --help -kdp23 --/testing -- broken_symlink_copy.                                          |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --/help -/kdp23 --/testing -- broken_symlink_copy",
+		NULL,
+		"",
+		"TestBasic: An argument is required for '--testing' but none was supplied" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestBasic --help -/kdp23 --/testing -- broken_symlink_copy.                                         |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --/help -/kdp --/testing -- broken_symlink_copy",
+		NULL,
+		"",
+		"TestBasic: An argument is required for '-p' but none was supplied" TAIL,
 		2
 	);
 
@@ -219,7 +243,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL
 		"TestBasic: Option: '-y' Argument: '-23'" TAIL,
-		"TestBasic: an argument is required for '--testing' but none was supplied" TAIL,
+		"TestBasic: An argument is required for '--testing' but none was supplied" TAIL,
 		2
 	);
 
@@ -235,7 +259,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL
 		"TestBasic: Option: '-y' Argument: '-23'" TAIL,
-		"TestBasic: an argument is required for '-y' but none was supplied" TAIL,
+		"TestBasic: An argument is required for '-y' but none was supplied" TAIL,
 		2
 	);
 
@@ -247,7 +271,7 @@ int main(void) {
 		BIN " test_string --help --testing -1212 -kdp23 -- broken_symlink_copy",
 		NULL,
 		"TestBasic: Option: '--help' Argument: ''" TAIL,
-		"TestBasic: an argument is required for '--testing' but none was supplied" TAIL,
+		"TestBasic: An argument is required for '--testing' but none was supplied" TAIL,
 		2
 	);
 
@@ -259,7 +283,7 @@ int main(void) {
 		BIN " --help --testing1212 -kdp23 -- broken_symlink_copy",
 		NULL,
 		"TestBasic: Option: '--help' Argument: ''" TAIL,
-		"TestBasic: unrecognized option '--testing1212'" TAIL,
+		"TestBasic: Unrecognized option '--testing1212'" TAIL,
 		2
 	);
 
@@ -271,7 +295,7 @@ int main(void) {
 		BIN " --help --testing-1212 -kdp23 -- broken_symlink_copy",
 		NULL,
 		"TestBasic: Option: '--help' Argument: ''" TAIL,
-		"TestBasic: unrecognized option '--testing-1212'" TAIL,
+		"TestBasic: Unrecognized option '--testing-1212'" TAIL,
 		2
 	);
 
@@ -289,7 +313,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '12'" TAIL
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL,
-		"TestBasic: unrecognized option '-- '" TAIL,
+		"TestBasic: Unrecognized option '-- '" TAIL,
 		2
 	);
 
@@ -307,7 +331,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '12'" TAIL
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL,
-		"TestBasic: invalid option -- ' '" TAIL,
+		"TestBasic: Invalid option -- ' '" TAIL,
 		2
 	);
 
@@ -324,7 +348,7 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: 'pow'" TAIL
 		"TestBasic: Option: '-p' Argument: '12'" TAIL
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL,
-		"TestBasic: invalid option -- 'r'" TAIL,
+		"TestBasic: Invalid option -- 'r'" TAIL,
 		2
 	);
 
@@ -336,7 +360,7 @@ int main(void) {
 		BIN,
 		NULL,
 		"",
-		"TestBasic: missing command line arguments" TAIL,
+		"TestBasic: Missing command line arguments" TAIL,
 		1
 	);
 
@@ -411,6 +435,24 @@ int main(void) {
 		"TestBasic: Option: '-k' Argument: ''" TAIL
 		"TestBasic: Option: '-d' Argument: ''" TAIL
 		"TestBasic: Option: '-p' Argument: '23'" TAIL
+		"TestBasic: Argument [0]: 'test_string'" TAIL
+		"TestBasic: Argument [1]: 'peeking'" TAIL
+		"TestBasic: Argument [2]: 'broken_symlink_copy'" TAIL,
+		"",
+		0
+	);
+
+	//+=====================================================================================================+
+	//| TestBasic test_string --/help -kppow -/p12 -/p 1445 -/p=56675 -/y=-23 --help peeking \              |
+	//| --/testing=1212 -/kdp23 -- broken_symlink_copy.                                                     |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " test_string --/help -kppow -/p12 -/p 1445 -/p=56675 -/y=-23 --help peeking --/testing=1212 -/kdp23 -- broken_symlink_copy",
+		NULL,
+		"TestBasic: Option: '-k' Argument: ''" TAIL
+		"TestBasic: Option: '-p' Argument: 'pow'" TAIL
+		"TestBasic: Option: '--help' Argument: ''" TAIL
 		"TestBasic: Argument [0]: 'test_string'" TAIL
 		"TestBasic: Argument [1]: 'peeking'" TAIL
 		"TestBasic: Argument [2]: 'broken_symlink_copy'" TAIL,

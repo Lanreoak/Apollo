@@ -28,9 +28,9 @@
 //+=============================================================================================================+
 //| Version information.                                                                                        |
 //+=============================================================================================================+
-#define APOLLO_VERSION "3.0.0"
+#define APOLLO_VERSION "3.1.0"
 #define APOLLO_VERSION_MAJOR (3)
-#define APOLLO_VERSION_MINOR (0)
+#define APOLLO_VERSION_MINOR (1)
 #define APOLLO_VERSION_PATCH (0)
 
 //+=============================================================================================================+
@@ -226,7 +226,7 @@ struct ApolloOptList {
 //+=============================================================================================================+
 //| This function will return 0 if the parsed option matches LongOpt or ShortOpt and will return -1 if not.     |
 //+=============================================================================================================+
-int ApolloOptCheck(const struct Apollo *Apollo, const char *LongOpt, const char *ShortOpt);
+int ApolloOptCheck(struct Apollo *Apollo, const char *LongOpt, const char *ShortOpt);
 
 //+=============================================================================================================+
 //| A fast and simple, zero dependency, zero dynamic allocation command line argument parser.                   |
@@ -257,7 +257,7 @@ int ApolloOptCheck(const struct Apollo *Apollo, const char *LongOpt, const char 
 //| This function will return 0 on success, and if an error is detected or Argv has been parsed completely,     |
 //| this function will return a negative number that corresponds to the detected state.                         |
 //+=============================================================================================================+
-int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen, int Flag);
+int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloOptList OptList[], size_t ListLen, int Flag);
 
 //+=============================================================================================================+
 //| INCLUDE GUARD.                                                                                              |

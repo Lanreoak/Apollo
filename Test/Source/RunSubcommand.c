@@ -50,7 +50,7 @@ int main(void) {
 		BIN " --tower=sd",
 		NULL,
 		"",
-		"TestSubcommand: unrecognized option '--tower'" TAIL,
+		"TestSubcommand: Unrecognized option '--tower'" TAIL,
 		2
 	);
 
@@ -62,7 +62,7 @@ int main(void) {
 		BIN " --heling=s",
 		NULL,
 		"",
-		"TestSubcommand: unrecognized option '--heling'" TAIL,
+		"TestSubcommand: Unrecognized option '--heling'" TAIL,
 		2
 	);
 
@@ -79,7 +79,7 @@ int main(void) {
 			String1.Len = 0;
 			(void)BifrostStringConcat(&String1, "%s -%s", BIN, Utf8Chars[Index]);
 
-			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestSubcommand: unrecognized option '-%s'" TAIL : "TestSubcommand: invalid option -- '%s'" TAIL;
+			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestSubcommand: Unrecognized option '-%s'" TAIL : "TestSubcommand: Invalid option -- '%s'" TAIL;
 
 			String2.Len = 0;
 			(void)BifrostStringConcat(&String2, ErrFmt, Utf8Chars[Index]);
@@ -108,7 +108,21 @@ int main(void) {
 		"TestSubcommand: Option: '-k' Argument: ''" TAIL
 		"TestSubcommand: Option: '-d' Argument: ''" TAIL
 		"TestSubcommand: Option: '-p' Argument: '23'" TAIL,
-		"TestSubcommand: missing arguments" TAIL,
+		"TestSubcommand: Missing arguments" TAIL,
+		1
+	);
+
+	//+=====================================================================================================+
+	//| TestSubcommand --/help -/kppow -/p12 -p 1445 -/p=56675 -y=-23 --/help --testing=1212 -/kdp23.       |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --/help -/kppow -/p12 -p 1445 -/p=56675 -y=-23 --/help --testing=1212 -/kdp23",
+		NULL,
+		"TestSubcommand: Option: '-p' Argument: '1445'" TAIL
+		"TestSubcommand: Option: '-y' Argument: '-23'" TAIL
+		"TestSubcommand: Option: '--testing' Argument: '1212'" TAIL,
+		"TestSubcommand: Missing arguments" TAIL,
 		1
 	);
 
@@ -192,7 +206,7 @@ int main(void) {
 		BIN " --help Commit",
 		NULL,
 		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
-		"Commit: missing command line arguments" TAIL,
+		"Commit: Missing command line arguments" TAIL,
 		1
 	);
 
@@ -204,7 +218,7 @@ int main(void) {
 		BIN " --help -- Commit",
 		NULL,
 		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
-		"Commit: missing command line arguments" TAIL,
+		"Commit: Missing command line arguments" TAIL,
 		1
 	);
 
@@ -282,7 +296,7 @@ int main(void) {
 		BIN,
 		NULL,
 		"",
-		"TestSubcommand: missing arguments" TAIL,
+		"TestSubcommand: Missing arguments" TAIL,
 		1
 	);
 

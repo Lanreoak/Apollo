@@ -4,13 +4,22 @@
 ██╔═██║██╔═══╝██║ ██║██║    ██║    ██║ ██║
 ██║ ██║██║    ██████║██████╗██████╗██████║
 ╚═╝ ╚═╝╚═╝    ╚═════╝╚═════╝╚═════╝╚═════╝
-                                    v3.0.0
+                                    v3.1.0
 +========+
 | APOLLO |
 +========+
 
 Apollo is a fully featured, C99 compatible, zero dependency, zero allocation command-line argument parsing library
 with support for subcommands.
+
+Apollo supports parsing option arguments pairs in the form --option=argument, --option argument, --option, -o argument
+-oargument, -o=argument, and so on. Apollo also supports an alternate option syntax that allow "commenting" out options
+on the commandline;
+
+	ExampleProgram --help --/test --another-option -/th
+
+ExampleProgram will detect and parse --test, -t and -h for errors (Invalid option, missing argument...) but will
+"ignore" them, effectively commenting them out.
 
 Refer to Include/Apollo.h or Example/Source/{Basic, SubCommand}.c for a quick overview of how to use this library.
 You can also check out the Artemis or Heimdall project repositories, for examples of real world programs built using

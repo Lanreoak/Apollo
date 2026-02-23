@@ -23,7 +23,7 @@
 int main(int Argc, char *Argv[]) {
 	const char *Program = "TestBasic";
 
-	const struct ApolloOptList OptList[] = {
+	struct ApolloOptList OptList[] = {
 		{
 			.LongOpt = "",
 			.ShortOpt = "-e",
@@ -102,33 +102,39 @@ int main(int Argc, char *Argv[]) {
 			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
 		}
 		else {
-			(void)fprintf(stderr, "%s: fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
+			(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
 			return EXIT_FAILURE;
 		}
 	}
 
 	if (Apollo.ParserStatus != APOLLO_EXIT_NO_FAILURE) {
-		if (Apollo.ParserStatus == APOLLO_EXIT_INVALID_LNGOPT) {
-			(void)fprintf(stderr, "%s: unrecognized option '%s'\n", Program, Apollo.Option);
-		}
-		else if (Apollo.ParserStatus == APOLLO_EXIT_INVALID_SHTOPT) {
-			(void)fprintf(stderr, "%s: invalid option -- '%s'\n", Program, &Apollo.Option[1]);
-		}
-		else if (Apollo.ParserStatus == APOLLO_EXIT_MISSING_OPTARG) {
-			(void)fprintf(stderr, "%s: an argument is required for '%s' but none was supplied\n", Program, Apollo.Option);
-		}
-		else if (Apollo.ParserStatus == APOLLO_EXIT_INVALID_OPTARG) {
-			(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else {
-			(void)fprintf(stderr, "%s: failed to parse option '%s': API precondition violation\n", Program, Apollo.Option);
+		switch (Apollo.ParserStatus) {
+			case APOLLO_EXIT_INVALID_LNGOPT:
+				(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, Apollo.Option);
+				break;
+
+			case APOLLO_EXIT_INVALID_SHTOPT:
+				(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &Apollo.Option[1]);
+				break;
+
+			case APOLLO_EXIT_MISSING_OPTARG:
+				(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, Apollo.Option);
+				break;
+
+			case APOLLO_EXIT_INVALID_OPTARG:
+				(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			default:
+				(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
+				break;
 		}
 
 		return 2;
 	}
 
 	if (Apollo.OptLen == 0 && Apollo.PosLen == 0) {
-		(void)fprintf(stderr, "%s: missing command line arguments\n", Program);
+		(void)fprintf(stderr, "%s: Missing command line arguments\n", Program);
 		return EXIT_FAILURE;
 	}
 

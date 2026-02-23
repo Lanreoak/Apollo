@@ -60,9 +60,9 @@ static inline const char *ApolloTrimStart__(const char *Input, char Needle) {
 //| is present in Input.                                                                                        |
 //+=============================================================================================================+
 static inline ptrdiff_t ApolloGetPosition__(const char *Input, char Needle) {
-	for (const char *StrPtr = Input; StrPtr[0] != '\0'; StrPtr += 1) {
-		if (StrPtr[0] == Needle) {
-			return StrPtr - Input;
+	for (const char *Ptr = Input; Ptr[0] != '\0'; Ptr += 1) {
+		if (Ptr[0] == Needle) {
+			return Ptr - Input;
 		}
 	}
 
@@ -87,10 +87,10 @@ static inline ptrdiff_t ApolloGetPosition__(const char *Input, char Needle) {
 //| This function has no return value.                                                                          |
 //+=============================================================================================================+
 static inline void ApolloSwapIndex__(struct Apollo *Apollo, char *Argv[]) {
-	char *StrPtr = Argv[Apollo->OptInd__];
+	char *Ptr = Argv[Apollo->OptInd__];
 
 	Argv[Apollo->OptInd__] = Argv[Apollo->PosLen];
-	Argv[Apollo->PosLen  ] = StrPtr;
+	Argv[Apollo->PosLen  ] = Ptr;
 
 	Apollo->OptInd__ += 1;
 	Apollo->PosLen   += 1;
@@ -132,7 +132,7 @@ static int ApolloStrCmp__(const char *S1, const char *S2) {
 }
 
 //+=============================================================================================================+
-//| Parses long options in the form --option=argument.                                                          |
+//| Parses long options in the form --option=argument or --/option=argument.                                    |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
@@ -150,11 +150,16 @@ static int ApolloStrCmp__(const char *S1, const char *S2) {
 //| This function will return 0 on success, and if an error is detected, this function will return a negative   |
 //| number that corresponds to the detected state.                                                              |
 //+=============================================================================================================+
-static int ApolloLongOptArg__(struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen) {
+static int ApolloLongOptArg__(struct Apollo *Apollo, struct ApolloOptList OptList[], size_t ListLen) {
+	// The alternate option syntax was specified.
+	int AltOpt = (Apollo->Option[2] == '/') ? 0 : -1;
+
 	for (size_t Index = 0; Index < ListLen; Index += 1) {
-		if (ApolloStrCmp__(OptList[Index].LongOpt, Apollo->Option) != 0) {
+		if (ApolloStrCmp__(&OptList[Index].LongOpt[(AltOpt == 0) ? 2 : 0], &Apollo->Option[(AltOpt == 0) ? 3 : 0]) != 0) {
 			continue;
 		}
+
+		Apollo->Option = OptList[Index].LongOpt;
 
 		if (OptList[Index].HasArg == APOLLO_ARG_NULLARGS) {
 			return (Apollo->ParserStatus = APOLLO_EXIT_INVALID_OPTARG);
@@ -176,7 +181,7 @@ static int ApolloLongOptArg__(struct Apollo *Apollo, const struct ApolloOptList 
 }
 
 //+=============================================================================================================+
-//| Parses long options in the form --option argument, --option.                                                |
+//| Parses long options in the form --option argument, --/option argument, --option, --/option.                 |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
@@ -194,11 +199,16 @@ static int ApolloLongOptArg__(struct Apollo *Apollo, const struct ApolloOptList 
 //| This function will return 0 on success, and if an error is detected, this function will return a negative   |
 //| number that corresponds to the detected state.                                                              |
 //+=============================================================================================================+
-static int ApolloLongOption__(struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen) {
+static int ApolloLongOption__(struct Apollo *Apollo, struct ApolloOptList OptList[], size_t ListLen) {
+	// The alternate option syntax was specified.
+	int AltOpt = (Apollo->Option[2] == '/') ? 0 : -1;
+
 	for (size_t Index = 0; Index < ListLen; Index += 1) {
-		if (ApolloStrCmp__(OptList[Index].LongOpt, Apollo->Option) != 0) {
+		if (ApolloStrCmp__(&OptList[Index].LongOpt[(AltOpt == 0) ? 2 : 0], &Apollo->Option[(AltOpt == 0) ? 3 : 0]) != 0) {
 			continue;
 		}
+
+		Apollo->Option = OptList[Index].LongOpt;
 
 		if (OptList[Index].HasArg == APOLLO_ARG_REQUIRED || OptList[Index].HasArg == APOLLO_ARG_OPTIONAL) {
 			if (Apollo->OptArg[0] != '\0' && Apollo->OptArg[0] != '-') {
@@ -318,11 +328,11 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 
 	if ((Head & 0xF0) == 0xE0) {
 		if (ApolloIsCont__((char)Next) == -1 || ApolloIsCont__(Option[2]) == -1) {
-			goto SetReplacementChar__;
+			goto SetReplacementChar;
 		}
 
 		if ((Head == 0xE0 && Next < 0xA0) || (Head == 0xED && Next > 0x9F)) {
-			goto SetReplacementChar__;
+			goto SetReplacementChar;
 		}
 
 		Apollo->Utf8Buffer__[3] = Option[2];
@@ -332,11 +342,11 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 
 	if ((Head & 0xF8) == 0xF0) {
 		if (ApolloIsCont__((char)Next) == -1 || ApolloIsCont__(Option[2]) == -1 || ApolloIsCont__(Option[3]) == -1) {
-			goto SetReplacementChar__;
+			goto SetReplacementChar;
 		}
 
 		if (Head > 0xF4 || (Head == 0xF0 && Next < 0x90) || (Head == 0xF4 && Next > 0x8F)) {
-			goto SetReplacementChar__;
+			goto SetReplacementChar;
 		}
 
 		Apollo->Utf8Buffer__[3] = Option[2];
@@ -345,7 +355,7 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 		return;
 	}
 
-	SetReplacementChar__:
+	SetReplacementChar:
 		Apollo->Utf8Buffer__[1] = (char)0xEF;
 		Apollo->Utf8Buffer__[2] = (char)0xBF;
 		Apollo->Utf8Buffer__[3] = (char)0xBD;
@@ -353,7 +363,7 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 }
 
 //+=============================================================================================================+
-//| Parses short options in the form -o=argument, -vVo=argument, -o argument, -oargument -v...                  |
+//| Parses short options in the form -o=argument, -/o=argument, -vVo=argument, -/vVo=argument, ...              |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
@@ -371,13 +381,13 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 //| This function will return 0 on success, and if an error is detected, this function will return a negative   |
 //| number that corresponds to the detected state.                                                              |
 //+=============================================================================================================+
-static int ApolloShortOption__(struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen) {
+static int ApolloShortOption__(struct Apollo *Apollo, struct ApolloOptList OptList[], size_t ListLen) {
 	for (size_t Index = 0; Index < ListLen; Index += 1) {
 		if (OptList[Index].ShortOpt[1] != Apollo->Option[Apollo->ShtInd__]) {
 			continue;
 		}
 
-		// The short option is in the form '-o=argument'.
+		// The short option is in the form '-o=argument' or '-/o=argument'.
 		if (Apollo->Option[Apollo->ShtInd__ + 1] == '=') {
 			Apollo->OptArg = &Apollo->Option[Apollo->ShtInd__ + 2];
 			Apollo->Option = OptList[Index].ShortOpt;
@@ -400,7 +410,7 @@ static int ApolloShortOption__(struct Apollo *Apollo, const struct ApolloOptList
 			return 0;
 		}
 
-		// The short option is in the form '-oo', '-o' or '-o argument'.
+		// The short option is in the form '-oo', '-/oo', '-o', '-/o', '-o argument' or '-/oargument'.
 		if (Apollo->Option[Apollo->ShtInd__ + 1] == '\0' || OptList[Index].HasArg == APOLLO_ARG_NULLARGS) {
 			Apollo->Option = OptList[Index].ShortOpt;
 
@@ -430,7 +440,7 @@ static int ApolloShortOption__(struct Apollo *Apollo, const struct ApolloOptList
 		Apollo->OptArg = &Apollo->Option[Apollo->ShtInd__ + 1];
 		Apollo->Option = OptList[Index].ShortOpt;
 
-		// The short option is in the form '-oargument'.
+		// The short option is in the form '-oargument' or '-/oargument'.
 		if (OptList[Index].HasArg == APOLLO_ARG_REQUIRED || OptList[Index].HasArg == APOLLO_ARG_OPTIONAL) {
 			Apollo->OptInd__ += 1;
 			Apollo->ShtLen__  = 0;
@@ -465,7 +475,7 @@ static int ApolloShortOption__(struct Apollo *Apollo, const struct ApolloOptList
 //+=============================================================================================================+
 //| This function will return 0 if the parsed option matches LongOpt or ShortOpt and will return -1 if not.     |
 //+=============================================================================================================+
-int ApolloOptCheck(const struct Apollo *Apollo, const char *LongOpt, const char *ShortOpt) {
+int ApolloOptCheck(struct Apollo *Apollo, const char *LongOpt, const char *ShortOpt) {
 	if (LongOpt[0] != '\0' && ApolloStrCmp__(Apollo->Option, LongOpt) == 0) {
 		return 0;
 	}
@@ -506,7 +516,7 @@ int ApolloOptCheck(const struct Apollo *Apollo, const char *LongOpt, const char 
 //| This function will return 0 on success, and if an error is detected or Argv has been parsed completely,     |
 //| this function will return a negative number that corresponds to the detected state.                         |
 //+=============================================================================================================+
-int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct ApolloOptList *OptList, size_t ListLen, int Flag) {
+int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloOptList OptList[], size_t ListLen, int Flag) {
 	if (Apollo->OptInd__ == 0) {
 		if (Argc <= 0 || Argv == NULL) {
 			return (Apollo->ParserStatus = APOLLO_EXIT_API_MISUSE);
@@ -568,28 +578,32 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 		if (CurOpt[1] == '-') {
 			ptrdiff_t EqlInd = ApolloGetPosition__(CurOpt, '=');
 
-			// The detected option is a long option in the form '--option=argument'.
+			// The detected option is a long option in the form '--option=argument' or '--/option=argument'.
 			if (EqlInd != -1) {
 				CurOpt[(size_t)EqlInd] = '\0';
 
 				Apollo->Option = CurOpt;
 				Apollo->OptArg = &CurOpt[(size_t)EqlInd + 1];
-
-				Apollo->OptInd__ += 1;
-				return ApolloLongOptArg__(Apollo, OptList, ListLen);
+			}
+			// The detected option is a long option in the form '--option argument', '--/option argument', '--option' or '--/option'.
+			else {
+				Apollo->Option = CurOpt;
+				Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
 			}
 
-			// The detected option is a long option in the form '--option argument' or '--option'.
+			int RetVal = (EqlInd != -1) ? ApolloLongOptArg__(Apollo, OptList, ListLen) : ApolloLongOption__(Apollo, OptList, ListLen);
 			Apollo->OptInd__ += 1;
 
-			Apollo->OptArg = (Apollo->OptInd__ < Argc) ? Argv[Apollo->OptInd__] : "";
-			Apollo->Option = CurOpt;
-			return ApolloLongOption__(Apollo, OptList, ListLen);
+			if (CurOpt[2] == '/' && RetVal == 0) {
+				goto ResumeParsing;
+			}
+
+			return RetVal;
 		}
 
-		// The detected option is a short option in the form '-o argument' or '-oargument' or '-o=argument'.
+		// The detected option is a short option in the form '-o argument', '-/o argument', '-oargument', '-/oargument'...
 		if (Apollo->ShtLen__ == 0) {
-			Apollo->ShtInd__ = 1;
+			Apollo->ShtInd__ = (CurOpt[1] == '/') ? 2 : 1;
 			Apollo->ShtLen__ = ApolloStrLen__(CurOpt);
 		}
 
@@ -600,7 +614,14 @@ int ApolloParseOpt(int Argc, char **Argv, struct Apollo *Apollo, const struct Ap
 				goto ResumeParsing;
 			}
 
-			Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
 			Apollo->Option = CurOpt;
-			return ApolloShortOption__(Apollo, OptList, ListLen);
+			Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
+
+			int RetVal = ApolloShortOption__(Apollo, OptList, ListLen);
+
+			if (CurOpt[1] == '/' && RetVal == 0) {
+				goto ResumeParsing;
+			}
+
+			return RetVal;
 }
