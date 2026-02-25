@@ -595,6 +595,7 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 			Apollo->OptInd__ += 1;
 
 			if (CurOpt[2] == '/' && RetVal == 0) {
+				Apollo->OptLen -= 1;
 				goto ResumeParsing;
 			}
 
@@ -620,6 +621,7 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 			int RetVal = ApolloShortOption__(Apollo, OptList, ListLen);
 
 			if (CurOpt[1] == '/' && RetVal == 0) {
+				Apollo->OptLen -= 1;
 				goto ResumeParsing;
 			}
 
