@@ -16,6 +16,7 @@
 //+=============================================================================================================+
 
 #include <Apollo.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -27,46 +28,55 @@ int main(int Argc, char *Argv[]) {
 		{
 			.LongOpt = "",
 			.ShortOpt = "-e",
+			.Ident = 0,
 			.HasArg = APOLLO_ARG_OPTIONAL
 		},
 		{
 			.LongOpt = "",
 			.ShortOpt = "-k",
+			.Ident = 'k',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "",
 			.ShortOpt = "-y",
+			.Ident = 'y',
 			.HasArg = APOLLO_ARG_REQUIRED
 		},
 		{
 			.LongOpt = "--color",
 			.ShortOpt = "-C",
+			.Ident = 'C',
 			.HasArg = APOLLO_ARG_OPTIONAL
 		},
 		{
 			.LongOpt = "--disable",
 			.ShortOpt = "-d",
+			.Ident = 'd',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--power-level",
 			.ShortOpt = "-p",
+			.Ident = 'p',
 			.HasArg = APOLLO_ARG_REQUIRED
 		},
 		{
 			.LongOpt = "--aruba",
 			.ShortOpt = "",
+			.Ident = 'a',
 			.HasArg = APOLLO_ARG_OPTIONAL
 		},
 		{
 			.LongOpt = "--help",
 			.ShortOpt = "",
+			.Ident = 'h',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--testing",
 			.ShortOpt = "",
+			.Ident = UINT_MAX,
 			.HasArg = APOLLO_ARG_REQUIRED
 		},
 	};
@@ -74,36 +84,46 @@ int main(int Argc, char *Argv[]) {
 	struct Apollo Apollo = { 0 };
 
 	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0) == 0) {
-		if (ApolloOptCheck(&Apollo, "", "-e") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "", "-k") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "", "-y") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--aruba", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--color", "-C") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--disable", "-d") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--help", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--power-level", "-p") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--testing", "") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else {
-			(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
-			return EXIT_FAILURE;
+		switch (Apollo.Ident) {
+			case 0:
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'k':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'y':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'C':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'd':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'p':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'a':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'h':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case UINT_MAX:
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			default:
+				(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
+				return EXIT_FAILURE;
 		}
 	}
 

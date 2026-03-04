@@ -67,6 +67,30 @@ int main(void) {
 	);
 
 	//+=====================================================================================================+
+	//| TestBasic --/.                                                                                      |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --/",
+		NULL,
+		"",
+		"TestBasic: Unrecognized option '--/'" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestBasic -/.                                                                                       |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " -/",
+		NULL,
+		"",
+		"TestBasic: Invalid option -- '/'" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
 	//| TestBasic --tower=sd.                                                                               |
 	//+=====================================================================================================+
 	(void)BifrostExecTest(
@@ -283,6 +307,24 @@ int main(void) {
 		"TestBasic: Option: '-p' Argument: '1445'" TAIL
 		"TestBasic: Option: '-p' Argument: '56675'" TAIL
 		"TestBasic: Option: '-y' Argument: '-23'" TAIL,
+		"TestBasic: An argument is required for '-y' but none was supplied" TAIL,
+		2
+	);
+
+	//+=====================================================================================================+
+	//| TestBasic --help -p12 -p 1445 -p=56675 -y=-23 -kdy= 1212 -kdp23 -- broken_symlink_copy.             |
+	//+=====================================================================================================+
+	(void)BifrostExecTest(
+		&Process,
+		BIN " --help -p12 -p 1445 -p=56675 -y=-23 -kdy= 1212 -kdp23 -- broken_symlink_copy",
+		NULL,
+		"TestBasic: Option: '--help' Argument: ''" TAIL
+		"TestBasic: Option: '-p' Argument: '12'" TAIL
+		"TestBasic: Option: '-p' Argument: '1445'" TAIL
+		"TestBasic: Option: '-p' Argument: '56675'" TAIL
+		"TestBasic: Option: '-y' Argument: '-23'" TAIL
+		"TestBasic: Option: '-k' Argument: ''" TAIL
+		"TestBasic: Option: '-d' Argument: ''" TAIL,
 		"TestBasic: An argument is required for '-y' but none was supplied" TAIL,
 		2
 	);

@@ -24,8 +24,8 @@
 //| (Optionally) include this to guard against version mismatches.                                              |
 //+=============================================================================================================+
 #if defined(APOLLO_VERSION)
-	#if (APOLLO_VERSION_MAJOR != 3 || APOLLO_VERSION_MINOR != 1 || APOLLO_VERSION_PATCH != 0)
-		#error "Only libApollo version 3.1.0 is currently supported"
+	#if (APOLLO_VERSION_MAJOR != 4 || APOLLO_VERSION_MINOR != 0 || APOLLO_VERSION_PATCH != 0)
+		#error "Only libApollo version 4.0.0 is currently supported"
 	#endif
 #endif
 
@@ -45,46 +45,53 @@ int main(int Argc, char *Argv[]) {
 	//+=====================================================================================================+
 	//| EXAMPLE                                                                                             |
 	//+=====================================================================================================+
-	//| { "",       "-h", APOLLO_ARG_NULLARGS }, -- Valid.                                                  |
-	//| { "--help", "",   APOLLO_ARG_NULLARGS }, -- Valid.                                                  |
-	//| { "--help", "-h", APOLLO_ARG_NULLARGS }, -- Valid.                                                  |
-	//| { "",       "",   APOLLO_ARG_NULLARGS }, -- Invalid.                                                |
-	//| { "--help", NULL, APOLLO_ARG_NULLARGS }, -- Invalid.                                                |
+	//| { "",       "-h", 'h', APOLLO_ARG_NULLARGS }, -- Valid.                                             |
+	//| { "--help", "",   'h', APOLLO_ARG_NULLARGS }, -- Valid.                                             |
+	//| { "--help", "-h", 'h', APOLLO_ARG_NULLARGS }, -- Valid.                                             |
+	//| { "",       "",   'h', APOLLO_ARG_NULLARGS }, -- Invalid.                                           |
+	//| { "--help", NULL, 'h', APOLLO_ARG_NULLARGS }, -- Invalid.                                           |
 	//+=====================================================================================================+
 	struct ApolloOptList OptList[] = {
 		{
 			.LongOpt = "--help",
 			.ShortOpt = "-h",
+			.Ident = 'h',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--preserve",
 			.ShortOpt = "-p",
+			.Ident = 'p',
 			.HasArg = APOLLO_ARG_REQUIRED
 		},
 		{
 			.LongOpt = "",
 			.ShortOpt = "-R",
+			.Ident = 'r',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--recursive",
 			.ShortOpt = "-r",
+			.Ident = 'r',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--suffix",
 			.ShortOpt = "-S",
+			.Ident = 'S',
 			.HasArg = APOLLO_ARG_OPTIONAL
 		},
 		{
 			.LongOpt = "--verbose",
 			.ShortOpt = "-v",
+			.Ident = 'v',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 		{
 			.LongOpt = "--version",
 			.ShortOpt = "-V",
+			.Ident = 'V',
 			.HasArg = APOLLO_ARG_NULLARGS
 		},
 	};
@@ -106,30 +113,37 @@ int main(int Argc, char *Argv[]) {
 	//| APOLLO_ARG_NULLARGS OptArg will always be empty.                                                    |
 	//+=====================================================================================================+
 	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0) == 0) {
-		if (ApolloOptCheck(&Apollo, "--help", "-h") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--preserve", "-p") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--recursive", "-r") == 0 || ApolloOptCheck(&Apollo, "", "-R") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--suffix", "-S") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--verbose", "-v") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else if (ApolloOptCheck(&Apollo, "--version", "-V") == 0) {
-			(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
-		}
-		else {
+		switch (Apollo.Ident) {
+			case 'h':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'p':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'r':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'S':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'v':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'V':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
 			//+=====================================================================================+
 			//| Unreachable, since all registered options have been handled above.                  |
 			//+=====================================================================================+
-			(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
-			return EXIT_FAILURE;
+			default:
+				(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, Apollo.Option);
+				return EXIT_FAILURE;
 		}
 	}
 
@@ -144,6 +158,7 @@ int main(int Argc, char *Argv[]) {
 			case APOLLO_EXIT_INVALID_LNGOPT:
 				(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, Apollo.Option);
 				break;
+
 			//+=====================================================================================+
 			//| An unregistered short option was detected. This will print the UTF-8 replacement    |
 			//| char if the short option is not valid UTF-8.                                        |
@@ -151,6 +166,7 @@ int main(int Argc, char *Argv[]) {
 			case APOLLO_EXIT_INVALID_SHTOPT:
 				(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &Apollo.Option[1]);
 				break;
+
 			//+=====================================================================================+
 			//| An APOLLO_ARG_OPTIONAL or APOLLO_ARG_REQUIRED option was not provided an            |
 			//| argument.                                                                           |
@@ -158,12 +174,14 @@ int main(int Argc, char *Argv[]) {
 			case APOLLO_EXIT_MISSING_OPTARG:
 				(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, Apollo.Option);
 				break;
+
 			//+=====================================================================================+
 			//| An APOLLO_ARG_NULLARGS option was provided an argument.                             |
 			//+=====================================================================================+
 			case APOLLO_EXIT_INVALID_OPTARG:
 				(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
 				break;
+
 			//+=====================================================================================+
 			//| An API precondition was violated. Check your code.                                  |
 			//+=====================================================================================+
