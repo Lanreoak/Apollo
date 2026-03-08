@@ -24,8 +24,8 @@
 //| (Optionally) include this to guard against version mismatches.                                              |
 //+=============================================================================================================+
 #if defined(APOLLO_VERSION)
-	#if (APOLLO_VERSION_MAJOR != 4 || APOLLO_VERSION_MINOR != 0 || APOLLO_VERSION_PATCH != 0)
-		#error "Only libApollo version 4.0.0 is currently supported"
+	#if (APOLLO_VERSION < 20260308L)
+		#error "LibApollo is outdated. Update to the latest version to proceed."
 	#endif
 #endif
 

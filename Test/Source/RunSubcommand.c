@@ -21,8 +21,8 @@
 #include <string.h>
 
 #if defined(BIFROST_VERSION)
-	#if (BIFROST_VERSION_MAJOR != 4 || BIFROST_VERSION_MINOR != 0 || BIFROST_VERSION_PATCH != 0)
-		#error "Only libBifrost version 4.0.0 is currently supported"
+	#if (BIFROST_VERSION < 20260308L)
+		#error "LibBifrost is outdated. Update to the latest version to proceed."
 	#endif
 #endif
 
