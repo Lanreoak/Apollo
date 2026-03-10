@@ -240,7 +240,7 @@ int main(int Argc, char *Argv[]) {
 
 	struct Apollo Apollo = { 0 };
 
-	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), APOLLO_MODE_SUBCOMMAND) == 0) {
+	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), APOLLO_PARSE_SUBCOMMAND) == 0) {
 		switch (Apollo.Ident) {
 			case 'h':
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -298,25 +298,21 @@ int main(int Argc, char *Argv[]) {
 		return 2;
 	}
 
-	if (Apollo.OptLen == 0) {
-		(void)fprintf(stderr, "%s: Missing options\n", Program);
-		return EXIT_FAILURE;
-	}
-
 	if (Apollo.PosLen == 0) {
 		(void)fprintf(stderr, "%s: Missing arguments\n", Program);
 		return EXIT_FAILURE;
 	}
 
 	//+=====================================================================================================+
-	//| In subcommand mode, the Apollo.PosLen field contains the index of the first detected non-option.    |
+	//| In subcommand mode, the Apollo.PosArg contains the arguments remaining in Argv after the first      |
+	//| detected non-option argument.                                                                       |
 	//+=====================================================================================================+
-	const char *Subcommand = Argv[Apollo.PosLen];
+	const char *Subcommand = Apollo.PosArg[0];
 
 	if (strcmp(Subcommand, "Commit") != 0) {
 		(void)fprintf(stderr, "%s: '%s' is not a built in program\n", Program, Subcommand);
 		return EXIT_FAILURE;
 	}
 
-	return CommitMain(Argc - (int)Apollo.PosLen, Argv + Apollo.PosLen);
+	return CommitMain((int)Apollo.PosLen, Apollo.PosArg);
 }

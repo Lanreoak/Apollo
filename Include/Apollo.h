@@ -23,7 +23,7 @@
 //+=============================================================================================================+
 //| Version information.                                                                                        |
 //+=============================================================================================================+
-#define APOLLO_VERSION (20260308L)
+#define APOLLO_VERSION (20260310L)
 
 //+=============================================================================================================+
 //| size_t.                                                                                                     |
@@ -62,7 +62,7 @@ typedef __typeof__((char *)0 - (char *)0) ApolloPtrDiff;
 	//+=====================================================================================================+
 	//| Enable subcommand parsing mode.                                                                     |
 	//+=====================================================================================================+
-	#define APOLLO_MODE_SUBCOMMAND (1 << 0)
+	#define APOLLO_PARSE_SUBCOMMAND (1 << 0)
 #endif
 
 //+=============================================================================================================+
@@ -231,11 +231,10 @@ struct ApolloOptList {
 //| * OptList is the array of structures containing the registered long and short options.                      |
 //| * ListLen is the total number of registered options in OptList.                                             |
 //| * Flag                                                                                                      |
-//|   APOLLO_MODE_SUBCOMMAND                                                                                    |
+//|   APOLLO_PARSE_SUBCOMMAND                                                                                   |
 //|   In this mode, ApolloParseOpt functions exactly like it would when this flag is not specified, until a     |
-//|   non-option argument is detected, in which case, ApolloParseOpt will immediately cease parsing and         |
-//|   return APOLLO_EXIT_NO_FAILURE, the Apollo->PosArg will be NULL, and the Apollo->PosLen will contain the   |
-//|   index of the detected argument.                                                                           |
+//|   non-option argument is detected, in which case, ApolloParseOpt will immediately cease parsing, return     |
+//|   APOLLO_EXIT_NO_FAILURE and Apollo->PosArg will contain the unparsed remainder of Argv.                    |
 //+=============================================================================================================+
 //| PRECONDITIONS                                                                                               |
 //+=============================================================================================================+

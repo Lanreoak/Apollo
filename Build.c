@@ -26,13 +26,13 @@
 //| Version guards.                                                                                             |
 //+=============================================================================================================+
 #if defined(APOLLO_VERSION)
-	#if (APOLLO_VERSION < 20260308L)
+	#if (APOLLO_VERSION < 20260310L)
 		#error "LibApollo is outdated. Update to the latest version to proceed."
 	#endif
 #endif
 
 #if defined(BIFROST_VERSION)
-	#if (BIFROST_VERSION < 20260308L)
+	#if (BIFROST_VERSION < 20260309L)
 		#error "LibBifrost is outdated. Update to the latest version to proceed."
 	#endif
 #endif
@@ -41,7 +41,7 @@
 //| Program information.                                                                                        |
 //+=============================================================================================================+
 #define PROGRAM "Cake"
-#define VERSION "2026.03.08"
+#define VERSION "2026.03.10"
 
 //+=============================================================================================================+
 //| Usage information.                                                                                          |

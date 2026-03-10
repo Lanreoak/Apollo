@@ -166,7 +166,7 @@ int main(int Argc, char *Argv[]) {
 
 	struct Apollo Apollo = { 0 };
 
-	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), APOLLO_MODE_SUBCOMMAND) == 0) {
+	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), APOLLO_PARSE_SUBCOMMAND) == 0) {
 		switch (Apollo.Ident) {
 			case 'e':
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -241,12 +241,12 @@ int main(int Argc, char *Argv[]) {
 		return EXIT_FAILURE;
 	}
 
-	const char *Subcommand = Argv[Apollo.PosLen];
+	const char *Subcommand = Apollo.PosArg[0];
 
 	if (strcmp(Subcommand, "Commit") != 0) {
 		(void)fprintf(stderr, "%s: '%s' is not a built in program\n", Program, Subcommand);
 		return EXIT_FAILURE;
 	}
 
-	return CommitMain(Argc - (int)Apollo.PosLen, Argv + Apollo.PosLen);
+	return CommitMain((int)Apollo.PosLen, Apollo.PosArg);
 }

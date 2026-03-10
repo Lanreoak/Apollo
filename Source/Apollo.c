@@ -471,11 +471,10 @@ static int ApolloShortOption__(struct Apollo *Apollo, struct ApolloOptList OptLi
 //| * OptList is the array of structures containing the registered long and short options.                      |
 //| * ListLen is the total number of registered options in OptList.                                             |
 //| * Flag                                                                                                      |
-//|   APOLLO_MODE_SUBCOMMAND                                                                                    |
+//|   APOLLO_PARSE_SUBCOMMAND                                                                                   |
 //|   In this mode, ApolloParseOpt functions exactly like it would when this flag is not specified, until a     |
-//|   non-option argument is detected, in which case, ApolloParseOpt will immediately cease parsing and         |
-//|   return APOLLO_EXIT_NO_FAILURE, the Apollo->PosArg will be NULL, and the Apollo->PosLen will contain the   |
-//|   index of the detected argument.                                                                           |
+//|   non-option argument is detected, in which case, ApolloParseOpt will immediately cease parsing, return     |
+//|   APOLLO_EXIT_NO_FAILURE and Apollo->PosArg will contain the unparsed remainder of Argv.                    |
 //+=============================================================================================================+
 //| PRECONDITIONS                                                                                               |
 //+=============================================================================================================+
@@ -501,7 +500,7 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 
 	ResumeParsing:
 		if (Apollo->OptInd__ == Argc) {
-			Apollo->PosArg = ((Flag & APOLLO_MODE_SUBCOMMAND) == APOLLO_MODE_SUBCOMMAND) ? (void *)0 : Argv;
+			Apollo->PosArg = Argv;
 			return (Apollo->ParserStatus = APOLLO_EXIT_NO_FAILURE);
 		}
 
@@ -513,8 +512,9 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 		}
 
 		if (CurOpt[0] != '-' || CurOpt[1] == '\0') {
-			if ((Flag & APOLLO_MODE_SUBCOMMAND) == APOLLO_MODE_SUBCOMMAND) {
-				Apollo->PosLen = (ApolloSize)Apollo->OptInd__;
+			if ((Flag & APOLLO_PARSE_SUBCOMMAND) == APOLLO_PARSE_SUBCOMMAND) {
+				Apollo->PosArg = &Argv[Apollo->OptInd__];
+				Apollo->PosLen = Argc - Apollo->OptInd__;
 				return (Apollo->ParserStatus = APOLLO_EXIT_NO_FAILURE);
 			}
 
@@ -529,8 +529,9 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 		if (CurOpt[1] == '-' && CurOpt[2] == '\0') {
 			Apollo->OptInd__ += 1;
 
-			if ((Flag & APOLLO_MODE_SUBCOMMAND) == APOLLO_MODE_SUBCOMMAND) {
-				Apollo->PosLen = (Apollo->OptInd__ < Argc) ? (ApolloSize)Apollo->OptInd__ : 0;
+			if ((Flag & APOLLO_PARSE_SUBCOMMAND) == APOLLO_PARSE_SUBCOMMAND) {
+				Apollo->PosArg = &Argv[Apollo->OptInd__];
+				Apollo->PosLen = Argc - Apollo->OptInd__;
 				return (Apollo->ParserStatus = APOLLO_EXIT_NO_FAILURE);
 			}
 
@@ -585,21 +586,21 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 			Apollo->ShtInd__ = (CurOpt[1] == '/' && Apollo->ShtLen__ != 2) ? 2 : 1;
 		}
 
-	ResumeShortOptParsing:
-		if (Apollo->ShtInd__ == Apollo->ShtLen__) {
-			Apollo->ShtLen__  = 0;
-			Apollo->OptInd__ += 1;
-			goto ResumeParsing;
-		}
+		ResumeShortOptParsing:
+			if (Apollo->ShtInd__ == Apollo->ShtLen__) {
+				Apollo->ShtLen__  = 0;
+				Apollo->OptInd__ += 1;
+				goto ResumeParsing;
+			}
 
-		Apollo->Option = CurOpt;
-		Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
-		Apollo->ParserStatus = ApolloShortOption__(Apollo, OptList, ListLen);
+			Apollo->Option = CurOpt;
+			Apollo->OptArg = (Apollo->OptInd__ + 1 < Argc) ? Argv[Apollo->OptInd__ + 1] : "";
+			Apollo->ParserStatus = ApolloShortOption__(Apollo, OptList, ListLen);
 
-		if (Apollo->ParserStatus == 0 && CurOpt[1] == '/') {
-			Apollo->OptLen -= 1;
-			goto ResumeParsing;
-		}
+			if (Apollo->ParserStatus == 0 && CurOpt[1] == '/') {
+				Apollo->OptLen -= 1;
+				goto ResumeParsing;
+			}
 
-		return Apollo->ParserStatus;
+			return Apollo->ParserStatus;
 }
