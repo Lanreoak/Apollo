@@ -21,8 +21,8 @@
 #include <string.h>
 
 #if defined(BIFROST_VERSION)
-	#if (BIFROST_VERSION != 20260309L)
-		#error "Only libBifrost version 2026.03.09 is currently supported."
+	#if (BIFROST_VERSION != 20260318L)
+		#error "Only libBifrost version 2026.03.18 is currently supported."
 	#endif
 #endif
 
@@ -35,12 +35,7 @@
 #endif
 
 int main(void) {
-	struct BifrostProcess Process = {
-		.StdOut = &(struct BifrostString) { 0 },
-		.StdErr = &(struct BifrostString) { 0 },
-		.RetVal = -1,
-		.Length = 0,
-	};
+	struct BifrostProcess Process = { 0 };
 
 	//+=====================================================================================================+
 	//| TestBasic --help.                                                                                   |
@@ -590,8 +585,8 @@ int main(void) {
 		0
 	);
 
-	BifrostFree(Process.StdErr->Ptr, Process.StdErr->Cap, sizeof(*Process.StdErr->Ptr), BIFROST_MEM_ERASE);
-	BifrostFree(Process.StdOut->Ptr, Process.StdOut->Cap, sizeof(*Process.StdOut->Ptr), BIFROST_MEM_ERASE);
+	BifrostFree(Process.StdErr.Ptr, Process.StdErr.Cap, sizeof(*Process.StdErr.Ptr), BIFROST_MEM_ERASE);
+	BifrostFree(Process.StdOut.Ptr, Process.StdOut.Cap, sizeof(*Process.StdOut.Ptr), BIFROST_MEM_ERASE);
 
 	return EXIT_SUCCESS;
 }
