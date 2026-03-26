@@ -23,10 +23,8 @@
 //+=============================================================================================================+
 //| (Optionally) include this to guard against version mismatches.                                              |
 //+=============================================================================================================+
-#if defined(APOLLO_VERSION)
-	#if (APOLLO_VERSION != 20260310L)
-		#error "Only libApollo version 2026.03.10 is currently supported."
-	#endif
+#if (APOLLO_VERSION != 20260310L)
+	#error "Only libApollo version 2026.03.10 is currently supported."
 #endif
 
 int main(int Argc, char *Argv[]) {
