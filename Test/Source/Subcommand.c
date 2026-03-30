@@ -162,6 +162,12 @@ int main(int Argc, char *Argv[]) {
 			.Ident = 't',
 			.HasArg = APOLLO_ARG_REQUIRED
 		},
+		{
+			.LongOpt = "++never-matched",
+			.ShortOpt = "+n",
+			.Ident = 'n',
+			.HasArg = APOLLO_ARG_OPTIONAL
+		},
 	};
 
 	struct Apollo Apollo = { 0 };
@@ -197,6 +203,10 @@ int main(int Argc, char *Argv[]) {
 				break;
 
 			case 'h':
+				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
+				break;
+
+			case 'n':
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
 				break;
 
