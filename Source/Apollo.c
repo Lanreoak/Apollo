@@ -121,7 +121,11 @@ static int ApolloStrCmp__(const char *S1, const char *S2) {
 //+=============================================================================================================+
 static int ApolloLongOptArg__(struct Apollo *Apollo, struct ApolloOptList OptList[], ApolloSize ListLen) {
 	for (ApolloSize Index = 0; Index < ListLen; Index += 1) {
-		if (OptList[Index].LongOpt[0] == '\0' || ApolloStrCmp__(&OptList[Index].LongOpt[2], &Apollo->Option[(Apollo->Option[2] == '/') ? 3 : 2]) != 0) {
+		if (OptList[Index].LongOpt[0] != '-' || OptList[Index].LongOpt[1] != '-') {
+			continue;
+		}
+
+		if (ApolloStrCmp__(&OptList[Index].LongOpt[2], &Apollo->Option[(Apollo->Option[2] == '/') ? 3 : 2]) != 0) {
 			continue;
 		}
 
@@ -170,7 +174,11 @@ static int ApolloLongOptArg__(struct Apollo *Apollo, struct ApolloOptList OptLis
 //+=============================================================================================================+
 static int ApolloLongOption__(struct Apollo *Apollo, struct ApolloOptList OptList[], ApolloSize ListLen) {
 	for (ApolloSize Index = 0; Index < ListLen; Index += 1) {
-		if (OptList[Index].LongOpt[0] == '\0' || ApolloStrCmp__(&OptList[Index].LongOpt[2], &Apollo->Option[(Apollo->Option[2] == '/') ? 3 : 2]) != 0) {
+		if (OptList[Index].LongOpt[0] != '-' || OptList[Index].LongOpt[1] != '-') {
+			continue;
+		}
+
+		if (ApolloStrCmp__(&OptList[Index].LongOpt[2], &Apollo->Option[(Apollo->Option[2] == '/') ? 3 : 2]) != 0) {
 			continue;
 		}
 
@@ -357,7 +365,7 @@ static void ApolloGetUtf8Char__(struct Apollo *Apollo) {
 //+=============================================================================================================+
 static int ApolloShortOption__(struct Apollo *Apollo, struct ApolloOptList OptList[], ApolloSize ListLen) {
 	for (ApolloSize Index = 0; Index < ListLen; Index += 1) {
-		if (OptList[Index].ShortOpt[0] == '\0' || OptList[Index].ShortOpt[1] != Apollo->Option[Apollo->ShtInd__]) {
+		if (OptList[Index].ShortOpt[0] != '-' || OptList[Index].ShortOpt[1] != Apollo->Option[Apollo->ShtInd__]) {
 			continue;
 		}
 
