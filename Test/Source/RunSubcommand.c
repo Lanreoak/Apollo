@@ -20,8 +20,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if (BIFROST_VERSION != 20260328L)
-	#error "Only libBifrost version 2026.03.28 is currently supported."
+#if (BIFROST_VERSION != 20260330L)
+	#error "Only libBifrost version 2026.03.30 is currently supported."
 #endif
 
 #if defined(_WIN32)
@@ -223,7 +223,7 @@ int main(void) {
 
 			(void)BifrostExecTest(&Process, String1.Ptr, NULL, "", String2.Ptr, 2);
 		}
-	};
+	}
 
 	//+=====================================================================================================+
 	//| TestSubcommand test_string --help -kppow -p12 -p 1445 -r=56675 -y=-23 --help peeking \              |
