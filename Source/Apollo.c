@@ -18,6 +18,34 @@
 #include <Apollo.h>
 
 //+=============================================================================================================+
+//| Swaps the content of *A with *B.                                                                            |
+//+=============================================================================================================+
+//| PARAMETERS                                                                                                  |
+//+=============================================================================================================+
+//| * A, B are the pointers to the variables to swap the contents of.                                           |
+//| * Offset is the size of the type of the object referred to by *A / *B.                                      |
+//+=============================================================================================================+
+//| PRECONDITIONS                                                                                               |
+//+=============================================================================================================+
+//| * A, B must be non-NULL pointers that refer to variables of the same type.                                  |
+//| * Offset must be > 0.                                                                                       |
+//+=============================================================================================================+
+//| RETURN VALUE                                                                                                |
+//+=============================================================================================================+
+//| This function has no return value.                                                                          |
+//+=============================================================================================================+
+static inline void ApolloSwap(void *A, void *B, ApolloSize Offset) {
+	unsigned char *A__ = (unsigned char *)A;
+	unsigned char *B__ = (unsigned char *)B;
+
+	while (Offset > 0) {
+		unsigned char C__ = A__[Offset -= 1];
+		A__[Offset] = B__[Offset];
+		B__[Offset] = C__;
+	}
+}
+
+//+=============================================================================================================+
 //| Removes all matching Needle bytes from the start of the specified string.                                   |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
@@ -526,8 +554,7 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 				return (Apollo->ParserStatus = APOLLO_EXIT_NO_FAILURE);
 			}
 
-			Argv[Apollo->OptInd__] = Argv[Apollo->PosLen];
-			Argv[Apollo->PosLen  ] = CurOpt;
+			ApolloSwap(&Argv[Apollo->OptInd__], &Argv[Apollo->PosLen], sizeof(Argv[Apollo->OptInd__]));
 			Apollo->OptInd__ += 1;
 			Apollo->PosLen   += 1;
 			goto ResumeParsing;
@@ -544,9 +571,7 @@ int ApolloParseOpt(int Argc, char *Argv[], struct Apollo *Apollo, struct ApolloO
 			}
 
 			while (Apollo->OptInd__ < Argc) {
-				char *Ptr = Argv[Apollo->OptInd__];
-				Argv[Apollo->OptInd__] = Argv[Apollo->PosLen];
-				Argv[Apollo->PosLen  ] = Ptr;
+				ApolloSwap(&Argv[Apollo->OptInd__], &Argv[Apollo->PosLen], sizeof(Argv[Apollo->OptInd__]));
 				Apollo->OptInd__ += 1;
 				Apollo->PosLen   += 1;
 			}

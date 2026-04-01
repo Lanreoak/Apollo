@@ -20,8 +20,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if (BIFROST_VERSION != 20260330L)
-	#error "Only libBifrost version 2026.03.30 is currently supported."
+#if (BIFROST_VERSION != 20260401L)
+	#error "Only libBifrost version 2026.04.01 is currently supported."
 #endif
 
 #if defined(_WIN32)
