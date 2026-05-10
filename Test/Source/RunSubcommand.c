@@ -20,8 +20,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if (BIFROST_VERSION != 20260401L)
-	#error "Only libBifrost version 2026.04.01 is currently supported."
+#if (BIFROST_VERSION != 20260510L)
+	#error "Only libBifrost version 2026.05.10 is currently supported."
 #endif
 
 #if defined(_WIN32)
@@ -32,174 +32,178 @@
 	#define TAIL "\n"
 #endif
 
-int main(void) {
-	struct BifrostProcess Process = { 0 };
+static void RunTest__(struct BifrostHeap *Heap) {
+	(void)BifrostHeapWrite(Heap, STDERR_FILENO, 0,
+		"+===============================================================================================================+\n"
+		"| Running ApolloParseOpt() subcommand tests.                                                                    |\n"
+		"+===============================================================================================================+\n"
+	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand commit --help.                                                                       |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " Commit --help",
-		NULL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "Commit", "--help", NULL },
 		"",
+		"",
+		"Commit: Option: '--help' Argument: ''" TAIL,
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand commit --/help.                                                                      |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " Commit --/help",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "Commit", "--/help", NULL },
 		"",
 		"Commit: Missing command line arguments" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --/.                                                                                 |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --/",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--/", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--/'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -/.                                                                                  |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -/",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "-/", NULL },
 		"",
 		"TestSubcommand: Invalid option -- '/'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --.                                                                                  |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", NULL },
 		"",
 		"TestSubcommand: Missing arguments" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand Commit --.                                                                           |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " Commit --",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "Commit", "--", NULL },
 		"",
 		"Commit: Missing command line arguments" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --never-matched=ersta.                                                               |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --never-matched ersta",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--never-matched", "ersta", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--never-matched'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --never-matched=ersta.                                                               |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -n=ersta",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "-n=ersta", NULL },
 		"",
 		"TestSubcommand: Invalid option -- 'n'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --never-matched.                                                                     |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --never-matched",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--never-matched", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--never-matched'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --never-matched.                                                                     |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -n",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "-n", NULL },
 		"",
 		"TestSubcommand: Invalid option -- 'n'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --/never-matched.                                                                    |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --/never-matched",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--/never-matched", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--/never-matched'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --/never-matched.                                                                    |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -/n",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "-/n", NULL },
 		"",
 		"TestSubcommand: Invalid option -- 'n'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --tower=sd.                                                                          |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --tower=sd",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--tower=sd", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--tower'" TAIL,
+		"",
 		2
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --heling=s.                                                                          |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --heling=s",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--heling=s", NULL },
 		"",
 		"TestSubcommand: Unrecognized option '--heling'" TAIL,
+		"",
 		2
 	);
 
@@ -207,21 +211,63 @@ int main(void) {
 	//| TestSubcommand -<UTF-8 CHARACTER>.                                                                  |
 	//+=====================================================================================================+
 	{
-		const char *Utf8Chars[] = { "}", "€", "߿", "ࠀ", "က", "쿿", "퀀", "ퟀ", "\uE000", "\uFFFF", "𐀀", "𘚟", "-■" };
+		struct TestUnicode { char **Inp; const char *Out; } Args[] = {
+			{
+				.Inp = (char *[]) { BIN, "-}", NULL },
+				.Out = "TestSubcommand: Invalid option -- '}'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-€", NULL },
+				.Out = "TestSubcommand: Invalid option -- '€'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-߿", NULL },
+				.Out = "TestSubcommand: Invalid option -- '߿'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-ࠀ", NULL },
+				.Out = "TestSubcommand: Invalid option -- 'ࠀ'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-က", NULL },
+				.Out = "TestSubcommand: Invalid option -- 'က'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-쿿", NULL },
+				.Out = "TestSubcommand: Invalid option -- '쿿'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-퀀", NULL },
+				.Out = "TestSubcommand: Invalid option -- '퀀'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-ퟀ", NULL },
+				.Out = "TestSubcommand: Invalid option -- 'ퟀ'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-\uE000", NULL },
+				.Out = "TestSubcommand: Invalid option -- '\uE000'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-\uFFFF", NULL },
+				.Out = "TestSubcommand: Invalid option -- '\uFFFF'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-𐀀", NULL },
+				.Out = "TestSubcommand: Invalid option -- '𐀀'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-𘚟", NULL },
+				.Out = "TestSubcommand: Invalid option -- '𘚟'" TAIL,
+			},
+			{
+				.Inp = (char *[]) { BIN, "-■", NULL },
+				.Out = "TestSubcommand: Invalid option -- '■'" TAIL,
+			},
+		};
 
-		struct BifrostString String1 = { .Ptr = (char [128]) { 0 }, .Len = 0, .Cap = 128 };
-		struct BifrostString String2 = { .Ptr = (char [128]) { 0 }, .Len = 0, .Cap = 128 };
-
-		for (size_t Index = 0; Index < BIFROST_ARRLEN(Utf8Chars); Index += 1) {
-			String1.Len = 0;
-			(void)BifrostStringConcat(&String1, "%s -%s", BIN, Utf8Chars[Index]);
-
-			const char *ErrFmt = (strcmp(Utf8Chars[Index], "-■") == 0) ? "TestSubcommand: Unrecognized option '-%s'" TAIL : "TestSubcommand: Invalid option -- '%s'" TAIL;
-
-			String2.Len = 0;
-			(void)BifrostStringConcat(&String2, ErrFmt, Utf8Chars[Index]);
-
-			(void)BifrostExecTest(&Process, String1.Ptr, NULL, "", String2.Ptr, 2);
+		for (size_t Index = 0; Index < BIFROST_ARRLEN(Args); Index += 1) {
+			BifrostTestBin(Heap, Args[Index].Inp, "", Args[Index].Out, "", 2);
 		}
 	}
 
@@ -229,10 +275,11 @@ int main(void) {
 	//| TestSubcommand test_string --help -kppow -p12 -p 1445 -r=56675 -y=-23 --help peeking \              |
 	//| --testing=1212 -kdp23 -- broken_symlink_copy.                                                       |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --help -kppow -p12 -p 1445 -p=56675 -y=-23 --help --testing=1212 -kdp23",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--help", "-kppow", "-p12", "-p", "1445", "-p=56675", "-y=-23", "--help", "--testing=1212", "-kdp23", NULL },
+		"",
+		"TestSubcommand: Missing arguments" TAIL,
 		"TestSubcommand: Option: '--help' Argument: ''" TAIL
 		"TestSubcommand: Option: '-k' Argument: ''" TAIL
 		"TestSubcommand: Option: '-p' Argument: 'pow'" TAIL
@@ -245,226 +292,226 @@ int main(void) {
 		"TestSubcommand: Option: '-k' Argument: ''" TAIL
 		"TestSubcommand: Option: '-d' Argument: ''" TAIL
 		"TestSubcommand: Option: '-p' Argument: '23'" TAIL,
-		"TestSubcommand: Missing arguments" TAIL,
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --/help -/kppow -/p12 -p 1445 -/p=56675 -y=-23 --/help --testing=1212 -/kdp23.       |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --/help -/kppow -/p12 -p 1445 -/p=56675 -y=-23 --/help --testing=1212 -/kdp23",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--/help", "-/kppow", "-/p12", "-p", "1445", "-/p=56675", "-y=-23", "--/help", "--testing=1212", "-/kdp23", NULL },
+		"",
+		"TestSubcommand: Missing arguments" TAIL,
 		"TestSubcommand: Option: '-p' Argument: '1445'" TAIL
 		"TestSubcommand: Option: '-y' Argument: '-23'" TAIL
 		"TestSubcommand: Option: '--testing' Argument: '1212'" TAIL,
-		"TestSubcommand: Missing arguments" TAIL,
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- --■.                                                                              |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- --■",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "--■", NULL },
 		"",
 		"TestSubcommand: '--■' is not a built in program" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- --.                                                                               |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- --",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "--", NULL },
 		"",
 		"TestSubcommand: '--' is not a built in program" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- -.                                                                                |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- -",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "-", NULL },
 		"",
 		"TestSubcommand: '-' is not a built in program" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -.                                                                                   |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "-", NULL },
 		"",
 		"TestSubcommand: '-' is not a built in program" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand Commit --help.                                                                       |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " Commit --help",
-		NULL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "Commit", "--help", NULL },
 		"",
+		"",
+		"Commit: Option: '--help' Argument: ''" TAIL,
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- Commit --help.                                                                    |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- Commit --help",
-		NULL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "Commit", "--help", NULL },
 		"",
+		"",
+		"Commit: Option: '--help' Argument: ''" TAIL,
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --help Commit.                                                                       |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --help Commit",
-		NULL,
-		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--help", "Commit", NULL },
+		"",
 		"Commit: Missing command line arguments" TAIL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --help -- Commit.                                                                    |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --help -- Commit",
-		NULL,
-		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--help", "--", "Commit", NULL },
+		"",
 		"Commit: Missing command line arguments" TAIL,
+		"TestSubcommand: Option: '--help' Argument: ''" TAIL,
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --help Commit --something.                                                           |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --help Commit --something",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--help", "Commit", "--something", NULL },
+		"",
+		"",
 		"TestSubcommand: Option: '--help' Argument: ''" TAIL
 		"Commit: Option: '--something' Argument: ''" TAIL,
-		"",
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand --help -- Commit --something.                                                        |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " --help -- Commit --something",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--help", "--", "Commit", "--something", NULL },
+		"",
+		"",
 		"TestSubcommand: Option: '--help' Argument: ''" TAIL
 		"Commit: Option: '--something' Argument: ''" TAIL,
-		"",
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- --help -- Commit --something.                                                     |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- --help -- Commit --something",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "--help", "--", "Commit", "--something", NULL },
 		"",
 		"TestSubcommand: '--help' is not a built in program" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- Commit -- --help --something.                                                     |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- Commit -- --help --something",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "Commit", "--", "--help", "--something", NULL },
+		"",
+		"",
 		"Commit: Argument [0]: '--help'" TAIL
 		"Commit: Argument [1]: '--something'" TAIL,
-		"",
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- Commit -sh -- --help --something.                                                 |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- Commit -sh -- --help --something",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "Commit", "-sh", "--", "--help", "--something", NULL },
+		"",
+		"",
 		"Commit: Option: '-s' Argument: ''" TAIL
 		"Commit: Option: '-h' Argument: ''" TAIL
 		"Commit: Argument [0]: '--help'" TAIL
 		"Commit: Argument [1]: '--something'" TAIL,
-		"",
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand.                                                                                     |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN,
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, NULL },
 		"",
 		"TestSubcommand: Missing arguments" TAIL,
+		"",
 		1
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand Commit sd -.                                                                         |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " Commit sd -",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "Commit", "sd", "-", NULL },
+		"",
+		"",
 		"Commit: Argument [0]: 'sd'" TAIL
 		"Commit: Argument [1]: '-'" TAIL,
-		"",
 		0
 	);
 
 	//+=====================================================================================================+
 	//| TestSubcommand -- Commit sd -.                                                                      |
 	//+=====================================================================================================+
-	(void)BifrostExecTest(
-		&Process,
-		BIN " -- Commit sd -",
-		NULL,
+	BifrostTestBin(
+		Heap,
+		(char *[]) { BIN, "--", "Commit", "sd", "-", NULL },
+		"",
+		"",
 		"Commit: Argument [0]: 'sd'" TAIL
 		"Commit: Argument [1]: '-'" TAIL,
-		"",
 		0
 	);
+}
 
-	BifrostFree(Process.StdErr.Ptr, Process.StdErr.Cap, sizeof(*Process.StdErr.Ptr), BIFROST_MEM_ERASE);
-	BifrostFree(Process.StdOut.Ptr, Process.StdOut.Cap, sizeof(*Process.StdOut.Ptr), BIFROST_MEM_ERASE);
-
-	return EXIT_SUCCESS;
+int main(void) {
+	struct BifrostHeap Heap = { 0 };
+		RunTest__(&Heap);
+	return BifrostMemFree(Heap.Ptr, Heap.Cap, 1, BIFROST_MEM_ZEROED);
 }

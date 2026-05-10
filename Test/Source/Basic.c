@@ -24,72 +24,73 @@
 int main(int Argc, char *Argv[]) {
 	const char *Program = "TestBasic";
 
-	struct ApolloOptList OptList[] = {
+	struct ApolloOpt OptList[] = {
 		{
-			.LongOpt = "",
-			.ShortOpt = "-e",
-			.Ident = 0,
-			.HasArg = APOLLO_ARG_OPTIONAL
+			.LngOpt = "",
+			.ShtOpt = "-e",
+			.Ident  = 0,
+			.HasArg = APOLLO_ARG_OPTIONAL,
 		},
 		{
-			.LongOpt = "",
-			.ShortOpt = "-k",
-			.Ident = 'k',
-			.HasArg = APOLLO_ARG_NULLARGS
+			.LngOpt = "",
+			.ShtOpt = "-k",
+			.Ident  = 'k',
+			.HasArg = APOLLO_ARG_NOOPTARG,
 		},
 		{
-			.LongOpt = "",
-			.ShortOpt = "-y",
-			.Ident = 'y',
-			.HasArg = APOLLO_ARG_REQUIRED
+			.LngOpt = "",
+			.ShtOpt = "-y",
+			.Ident  = 'y',
+			.HasArg = APOLLO_ARG_REQUIRED,
 		},
 		{
-			.LongOpt = "--color",
-			.ShortOpt = "-C",
-			.Ident = 'C',
-			.HasArg = APOLLO_ARG_OPTIONAL
+			.LngOpt = "--color",
+			.ShtOpt = "-C",
+			.Ident  = 'C',
+			.HasArg = APOLLO_ARG_OPTIONAL,
 		},
 		{
-			.LongOpt = "--disable",
-			.ShortOpt = "-d",
-			.Ident = 'd',
-			.HasArg = APOLLO_ARG_NULLARGS
+			.LngOpt = "--disable",
+			.ShtOpt = "-d",
+			.Ident  = 'd',
+			.HasArg = APOLLO_ARG_NOOPTARG,
 		},
 		{
-			.LongOpt = "--power-level",
-			.ShortOpt = "-p",
-			.Ident = 'p',
-			.HasArg = APOLLO_ARG_REQUIRED
+			.LngOpt = "--power-level",
+			.ShtOpt = "-p",
+			.Ident  = 'p',
+			.HasArg = APOLLO_ARG_REQUIRED,
 		},
 		{
-			.LongOpt = "--aruba",
-			.ShortOpt = "",
-			.Ident = 'a',
-			.HasArg = APOLLO_ARG_OPTIONAL
+			.LngOpt = "--aruba",
+			.ShtOpt = "",
+			.Ident  = 'a',
+			.HasArg = APOLLO_ARG_OPTIONAL,
 		},
 		{
-			.LongOpt = "--help",
-			.ShortOpt = "",
-			.Ident = 'h',
-			.HasArg = APOLLO_ARG_NULLARGS
+			.LngOpt = "--help",
+			.ShtOpt = "",
+			.Ident  = 'h',
+			.HasArg = APOLLO_ARG_NOOPTARG,
 		},
 		{
-			.LongOpt = "--testing",
-			.ShortOpt = "",
-			.Ident = UINT_MAX,
-			.HasArg = APOLLO_ARG_REQUIRED
+			.LngOpt = "--testing",
+			.ShtOpt = "",
+			.Ident  = UINT_MAX,
+			.HasArg = APOLLO_ARG_REQUIRED,
 		},
 		{
-			.LongOpt = "++never-matched",
-			.ShortOpt = "+n",
-			.Ident = 'n',
-			.HasArg = APOLLO_ARG_OPTIONAL
+			.LngOpt = "++never-matched",
+			.ShtOpt = "+n",
+			.Ident  = 'n',
+			.HasArg = APOLLO_ARG_OPTIONAL,
 		},
 	};
 
 	struct Apollo Apollo = { 0 };
+	int Error = 0;
 
-	while (ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0) == 0) {
+	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0)) == 0) {
 		switch (Apollo.Ident) {
 			case 0:
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -137,30 +138,30 @@ int main(int Argc, char *Argv[]) {
 		}
 	}
 
-	if (Apollo.ParserStatus != APOLLO_EXIT_NO_FAILURE) {
-		switch (Apollo.ParserStatus) {
-			case APOLLO_EXIT_INVALID_LNGOPT:
-				(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, Apollo.Option);
-				break;
+	switch (Error) {
+		case APOLLO_EXIT_NOFAILURE:
+			break;
 
-			case APOLLO_EXIT_INVALID_SHTOPT:
-				(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &Apollo.Option[1]);
-				break;
+		case APOLLO_EXIT_INVLNGOPT:
+			(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, Apollo.Option);
+			return 2;
 
-			case APOLLO_EXIT_MISSING_OPTARG:
-				(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, Apollo.Option);
-				break;
+		case APOLLO_EXIT_INVSHTOPT:
+			(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &Apollo.Option[1]);
+			return 2;
 
-			case APOLLO_EXIT_INVALID_OPTARG:
-				(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
-				break;
+		case APOLLO_EXIT_MISOPTARG:
+			(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, Apollo.Option);
+			return 2;
 
-			default:
-				(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
-				break;
-		}
+		case APOLLO_EXIT_INVOPTARG:
+			(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
+			return 2;
 
-		return 2;
+		case APOLLO_EXIT_VIOLATION:
+		default:
+			(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
+			return 2;
 	}
 
 	if (Apollo.OptLen == 0 && Apollo.PosLen == 0) {
