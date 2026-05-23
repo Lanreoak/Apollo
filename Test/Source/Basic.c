@@ -90,7 +90,7 @@ int main(int Argc, char *Argv[]) {
 	struct Apollo Apollo = { 0 };
 	int Error = 0;
 
-	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0)) == 0) {
+	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, sizeof(OptList) / sizeof(OptList[0]), 0)) == 0) {
 		switch (Apollo.Ident) {
 			case 0:
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -158,7 +158,6 @@ int main(int Argc, char *Argv[]) {
 			(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
 			return 2;
 
-		case APOLLO_EXIT_VIOLATION:
 		default:
 			(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
 			return 2;

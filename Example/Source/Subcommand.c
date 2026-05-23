@@ -76,7 +76,7 @@ static int CommitMain(int Argc, char *Argv[]) {
 	//|   string ("\0"), for all APOLLO_ARG_OPTIONAL, OptArg may be optionally empty, and that for all      |
 	//|   APOLLO_ARG_NOOPTARG OptArg will always be empty.                                                  |
 	//+=====================================================================================================+
-	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), 0)) == 0) {
+	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, sizeof(OptList) / sizeof(OptList[0]), 0)) == 0) {
 		switch (Apollo.Ident) {
 			case 'h':
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -138,7 +138,6 @@ static int CommitMain(int Argc, char *Argv[]) {
 		//+=============================================================================================+
 		//| An API precondition was violated. Check your code.                                          |
 		//+=============================================================================================+
-		case APOLLO_EXIT_VIOLATION:
 		default:
 			(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
 			return 2;
@@ -222,7 +221,7 @@ int main(int Argc, char *Argv[]) {
 	struct Apollo Apollo = { 0 };
 	int Error = 0;
 
-	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, APOLLO_ARRLEN(OptList), APOLLO_PARSE_SUBCOMMAND)) == 0) {
+	while ((Error = ApolloParseOpt(Argc, Argv, &Apollo, OptList, sizeof(OptList) / sizeof(OptList[0]), APOLLO_PARSE_SUBCOMMAND)) == 0) {
 		switch (Apollo.Ident) {
 			case 'h':
 				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, Apollo.Option, Apollo.OptArg);
@@ -274,7 +273,6 @@ int main(int Argc, char *Argv[]) {
 			(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, Apollo.Option, Apollo.OptArg);
 			return 2;
 
-		case APOLLO_EXIT_VIOLATION:
 		default:
 			(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
 			return 2;

@@ -89,17 +89,12 @@ static inline ptrdiff_t__ ApolloGetPosition__(const char *Input, char Needle) {
 //| that is the difference of the first non matching byte if not.                                               |
 //+=============================================================================================================+
 static int ApolloStrCmp__(const char *S1, const char *S2) {
-	while (1) {
-		unsigned char C1 = (unsigned char)S1[0];
-		unsigned char C2 = (unsigned char)S2[0];
-		int Diff = C1 - C2;
+	for (int Diff = 0; /* ('-') */; S1 += 1, S2 += 1) {
+		Diff = (unsigned char)S1[0] - (unsigned char)S2[0];
 
-		if (C1 == '\0' || Diff != 0) {
+		if (S1[0] == '\0' || Diff != 0) {
 			return Diff;
 		}
-
-		S1 += 1;
-		S2 += 1;
 	}
 }
 
@@ -464,10 +459,7 @@ static int ApolloShortOption__(struct Apollo *Apollo, struct ApolloOpt OptList[]
 		}
 	}
 
-	ApolloGetUtf8Char__(Apollo);
-	Apollo->Option = Apollo->Buffer__;
-
-	return APOLLO_EXIT_INVSHTOPT;
+	return (ApolloGetUtf8Char__(Apollo), Apollo->Option = Apollo->Buffer__, APOLLO_EXIT_INVSHTOPT);
 }
 
 //+=============================================================================================================+

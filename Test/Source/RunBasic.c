@@ -20,8 +20,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if (BIFROST_VERSION != 20260510L)
-	#error "Only libBifrost version 2026.05.10 is currently supported."
+#if (BIFROST_VERSION != 20260601L)
+	#error "Only libBifrost version 2026.06.01 is currently supported."
 #endif
 
 #if defined(_WIN32)
@@ -286,7 +286,7 @@ static void RunTest__(struct BifrostHeap *Heap) {
 			},
 		};
 
-		for (size_t Index = 0; Index < BIFROST_ARRLEN(Args); Index += 1) {
+		for (size_t Index = 0; Index < sizeof(Args) / sizeof(Args[0]); Index += 1) {
 			BifrostTestBin(Heap, Args[Index].Inp, "", Args[Index].Out, "", 2);
 		}
 	}
@@ -704,7 +704,5 @@ static void RunTest__(struct BifrostHeap *Heap) {
 
 int main(void) {
 	struct BifrostHeap Heap = { 0 };
-		RunTest__(&Heap);
-	BifrostMemFree(Heap.Ptr, Heap.Cap, 1, BIFROST_MEM_ZEROED);
-	return 0;
+	return (RunTest__(&Heap), BifrostMemFree(Heap.Ptr, Heap.Cap, 1, BIFROST_MEM_ZEROED), 0);
 }
