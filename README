@@ -4,7 +4,7 @@
 ██╔═██║██╔═══╝██║ ██║██║    ██║    ██║ ██║
 ██║ ██║██║    ██████║██████╗██████╗██████║
 ╚═╝ ╚═╝╚═╝    ╚═════╝╚═════╝╚═════╝╚═════╝
-                               v2026.06.01
+                               v2026.07.10
 +========+
 | APOLLO |
 +========+
@@ -21,12 +21,7 @@ on the commandline;
 ExampleProgram will detect '--test', '-t' and '-h', but will not process them any further, beyond parsing them for errors
 (Invalid option, missing argument, unexpected argument...), effectively commenting them out.
 
-Refer to Include/Apollo.h or Example/Source/{Basic, SubCommand}.c for a quick overview of how to use this library.
-You can also check out the Artemis or Heimdall project repositories, for examples of real world programs built using
-this library.
-
-	Artemis: 'https://codeberg.org/Lanre/Artemis'
-	Heimdall: 'https://codeberg.org/Lanre/Heimdall'
+Refer to Example/Source/{Basic, Special}.c for a quick overview of how to use this library.
 
 +=========+
 | LICENSE |
