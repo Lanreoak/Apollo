@@ -81,7 +81,7 @@ static const char Help[] = {
 	"    -h, --help\n"
 	"          Display this help message and exit.\n\n"
 	"    -t, --target <TARGET>\n"
-	"          Specify the build target to run. Where TARGET is either of;\n"
+	"          Specify the build target. Where TARGET is either of;\n"
 	"          android    -- Build release binaries for Android.\n"
 	"          linux      -- Build release binaries for Linux.\n"
 	"          linux-asan -- Build sanitized release binaries for Linux.\n"
