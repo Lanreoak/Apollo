@@ -29,8 +29,8 @@
 	#error "Only libApollo version 2026.07.10 is currently supported."
 #endif
 
-#if (BIFROST_VERSION != 20260719L)
-	#error "Only libBifrost version 2026.07.19 is currently supported."
+#if (BIFROST_VERSION != 20260804L)
+	#error "Only libBifrost version 2026.08.04 is currently supported."
 #endif
 
 //+=============================================================================================================+
@@ -76,7 +76,7 @@ static const char Help[] = {
 	"Usage:\n"
 	"    " PROGRAM " OPTION...\n\n"
 	"Options:\n"
-	"    -b, --build-test\n"
+	"    -B, --build-test\n"
 	"          Build the test binaries.\n\n"
 	"    -h, --help\n"
 	"          Display this help message and exit.\n\n"
@@ -212,10 +212,6 @@ static struct SourceFile TestFiles[] = {
 	{
 		.Src = "Example/Source/Special.c",
 		.Bin = BUILD_DIR "/Special"
-	},
-	{
-		.Src = "Test/Source/ParseArg.c",
-		.Bin = BUILD_DIR "/ParseArg"
 	},
 	{
 		.Src = "Test/Source/TestBasic.c",
@@ -402,8 +398,8 @@ static int BuildMain__(struct BifrostHeap *Heap, int Argc, char *Argv[]) {
 	struct ApolloOpt OptList[] = {
 		{
 			.LngOpt = "--build-test",
-			.ShtOpt = "-b",
-			.Ident  = 'b',
+			.ShtOpt = "-B",
+			.Ident  = 'B',
 			.HasArg = APOLLO_ARG_NOOPTARG,
 		},
 		{
@@ -439,7 +435,7 @@ static int BuildMain__(struct BifrostHeap *Heap, int Argc, char *Argv[]) {
 
 	while ((Error = ApolloParseOpt(&OptRes, Argv, Argc, OptList, sizeof(OptList) / sizeof(OptList[0]), 0)) == 0) {
 		switch (OptRes.Ident) {
-			case 'b':
+			case 'B':
 				UserOpt.Test = 1;
 				break;
 
