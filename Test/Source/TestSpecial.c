@@ -1,7 +1,7 @@
 //+=============================================================================================================+
 //| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
 //+=============================================================================================================+
-//| This file is part of Apollo: <https://codeberg.org/Lanre/Apollo/>.                                          |
+//| This file is part of Apollo: `https://codeberg.org/Lanre/Apollo'.                                           |
 //+=============================================================================================================+
 //| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
 //| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
@@ -12,41 +12,59 @@
 //| License for more details.                                                                                   |
 //|                                                                                                             |
 //| You should have received a copy of the GNU General Public License along with this program. If not, see      |
-//| <https://www.gnu.org/licenses/>.                                                                            |
+//| `https://www.gnu.org/licenses'.                                                                             |
 //+=============================================================================================================+
 
-#include <Bifrost.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define TAIL "\n"
+#include "Bifrost.h"
 
-static void RunTest__(struct BifrostHeap Stack[]) {
-	(void)BifrostHeapWrite(&Stack[0], STDERR_FILENO, 0,
+#define TAIL "\n"
+#define TEST_HEAP_MAX (sizeof(TestHeap) / sizeof(TestHeap[0]))
+
+struct BifrostHeap TestHeap[] = {
+	{
+		.Ptr = NULL,
+		.Len = 0,
+		.Cap = 0,
+	},
+	{
+		.Ptr = NULL,
+		.Len = 0,
+		.Cap = 0,
+	},
+};
+
+static void RunTest__(struct BifrostHeap Heap[static TEST_HEAP_MAX]) {
+	(void)BifrostHeapWrite(
+		&Heap[0],
+		STDERR_FILENO,
+		0,
 		"+===============================================================================================================+\n"
 		"| Running ApolloParseOpt() subcommand tests.                                                                    |\n"
 		"+===============================================================================================================+\n"
 	);
 
-	int Error = BifrostExecPath(&Stack[0]);
+	int Error = BifrostExecPath(&Heap[0]);
 
 	if (Error < 0) {
-		(void)BifrostHeapWrite(&Stack[0], STDERR_FILENO, 0, "Failed to resolve current executable filepath: %s.\n", strerror(-Error));
+		(void)BifrostHeapWrite(&Heap[0], STDERR_FILENO, 0, "Failed to resolve executable filepath: %s\n", strerror(-Error));
 		return;
 	}
 
-	Error = BifrostDirname(&Stack[1], Stack[0].Ptr);
+	Error = BifrostDirname(&Heap[1], Heap[0].Ptr);
 
 	if (Error < 0) {
-		(void)BifrostHeapWrite(&Stack[1], STDERR_FILENO, 0, "Failed to extract '%s' basename: %s.\n", Stack[0].Ptr, strerror(-Error));
+		(void)BifrostHeapWrite(&Heap[1], STDERR_FILENO, 0, "Failed to extract basename from filepath `%s': %s\n", Heap[0].Ptr, strerror(-Error));
 		return;
 	}
 
-	Error = BifrostHeapAppend(&Stack[1], "%s%s", (Stack[1].Ptr[Stack[1].Len - 1] == BIFROST_PATHSEP[0]) ? "" : BIFROST_PATHSEP, "Special");
+	Error = BifrostHeapAppend(&Heap[1], "%s%s", (Heap[1].Ptr[Heap[1].Len - 1] == BIFROST_PATHSEP[0]) ? "" : BIFROST_PATHSEP, "Special");
 
 	if (Error < 0) {
-		(void)BifrostHeapWrite(&Stack[0], STDERR_FILENO, 0, "Failed to append test executable filepath: %s.\n", strerror(-Error));
+		(void)BifrostHeapWrite(&Heap[0], STDERR_FILENO, 0, "Failed to construct executable filepath: %s\n", strerror(-Error));
 		return;
 	}
 
@@ -54,13 +72,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special commit --help.                                                                              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--help", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--help", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+		"Commit: Option: `--help' Argument: `'" TAIL,
 		1
 	);
 
@@ -68,8 +86,8 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special commit --/help.                                                                             |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--/help", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--/help", NULL },
 		NULL,
 		NULL,
 		"",
@@ -82,12 +100,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --/.                                                                                        |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--/", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--/", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Unrecognized option '--/'" TAIL,
+		"Special: Unrecognized option `--/'" TAIL,
 		"",
 		2
 	);
@@ -96,12 +114,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -/.                                                                                         |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "-/", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "-/", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Invalid option -- '/'" TAIL,
+		"Special: Invalid option -- `/'" TAIL,
 		"",
 		2
 	);
@@ -110,8 +128,8 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --.                                                                                         |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", NULL },
 		NULL,
 		NULL,
 		"",
@@ -124,8 +142,8 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special Commit --.                                                                                  |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--", NULL },
 		NULL,
 		NULL,
 		"",
@@ -138,12 +156,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --never-matched=ersta.                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--never-matched", "ersta", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--never-matched", "ersta", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Unrecognized option '--never-matched'" TAIL,
+		"Special: Unrecognized option `--never-matched'" TAIL,
 		"",
 		2
 	);
@@ -152,26 +170,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --never-matched=ersta.                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "-n=ersta", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "-n=ersta", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Invalid option -- 'n'" TAIL,
-		"",
-		2
-	);
-
-	//+=====================================================================================================+
-	//| Special --never-matched.                                                                            |
-	//+=====================================================================================================+
-	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--never-matched", NULL },
-		NULL,
-		NULL,
-		"",
-		"Special: Unrecognized option '--never-matched'" TAIL,
+		"Special: Invalid option -- `n'" TAIL,
 		"",
 		2
 	);
@@ -180,12 +184,26 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --never-matched.                                                                            |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "-n", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--never-matched", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Invalid option -- 'n'" TAIL,
+		"Special: Unrecognized option `--never-matched'" TAIL,
+		"",
+		2
+	);
+
+	//+=====================================================================================================+
+	//| Special --never-matched.                                                                            |
+	//+=====================================================================================================+
+	BifrostTestBin(
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "-n", NULL },
+		NULL,
+		NULL,
+		"",
+		"Special: Invalid option -- `n'" TAIL,
 		"",
 		2
 	);
@@ -194,12 +212,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --/never-matched.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--/never-matched", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--/never-matched", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Unrecognized option '--/never-matched'" TAIL,
+		"Special: Unrecognized option `--/never-matched'" TAIL,
 		"",
 		2
 	);
@@ -208,12 +226,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --/never-matched.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "-/n", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "-/n", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Invalid option -- 'n'" TAIL,
+		"Special: Invalid option -- `n'" TAIL,
 		"",
 		2
 	);
@@ -222,12 +240,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --tower=sd.                                                                                 |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--tower=sd", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--tower=sd", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Unrecognized option '--tower'" TAIL,
+		"Special: Unrecognized option `--tower'" TAIL,
 		"",
 		2
 	);
@@ -236,12 +254,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --heling=s.                                                                                 |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--heling=s", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--heling=s", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: Unrecognized option '--heling'" TAIL,
+		"Special: Unrecognized option `--heling'" TAIL,
 		"",
 		2
 	);
@@ -252,62 +270,62 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	{
 		struct TestUnicode { char **Inp; const char *Out; } Args[] = {
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-}", NULL },
-				.Out = "Special: Invalid option -- '}'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-}", NULL },
+				.Out = "Special: Invalid option -- `}'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-€", NULL },
-				.Out = "Special: Invalid option -- '€'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-€", NULL },
+				.Out = "Special: Invalid option -- `€'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-߿", NULL },
-				.Out = "Special: Invalid option -- '߿'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-߿", NULL },
+				.Out = "Special: Invalid option -- `߿'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-ࠀ", NULL },
-				.Out = "Special: Invalid option -- 'ࠀ'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-ࠀ", NULL },
+				.Out = "Special: Invalid option -- `ࠀ'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-က", NULL },
-				.Out = "Special: Invalid option -- 'က'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-က", NULL },
+				.Out = "Special: Invalid option -- `က'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-쿿", NULL },
-				.Out = "Special: Invalid option -- '쿿'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-쿿", NULL },
+				.Out = "Special: Invalid option -- `쿿'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-퀀", NULL },
-				.Out = "Special: Invalid option -- '퀀'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-퀀", NULL },
+				.Out = "Special: Invalid option -- `퀀'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-ퟀ", NULL },
-				.Out = "Special: Invalid option -- 'ퟀ'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-ퟀ", NULL },
+				.Out = "Special: Invalid option -- `ퟀ'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-\uE000", NULL },
-				.Out = "Special: Invalid option -- '\uE000'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-\uE000", NULL },
+				.Out = "Special: Invalid option -- `\uE000'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-\uFFFF", NULL },
-				.Out = "Special: Invalid option -- '\uFFFF'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-\uFFFF", NULL },
+				.Out = "Special: Invalid option -- `\uFFFF'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-𐀀", NULL },
-				.Out = "Special: Invalid option -- '𐀀'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-𐀀", NULL },
+				.Out = "Special: Invalid option -- `𐀀'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-𘚟", NULL },
-				.Out = "Special: Invalid option -- '𘚟'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-𘚟", NULL },
+				.Out = "Special: Invalid option -- `𘚟'" TAIL,
 			},
 			{
-				.Inp = (char *[]) { Stack[1].Ptr, "-■", NULL },
-				.Out = "Special: Invalid option -- '■'" TAIL,
+				.Inp = (char *[]) { Heap[1].Ptr, "-■", NULL },
+				.Out = "Special: Invalid option -- `■'" TAIL,
 			},
 		};
 
 		for (size_t Index = 0; Index < sizeof(Args) / sizeof(Args[0]); Index += 1) {
 			BifrostTestBin(
-				&Stack[0],
+				&Heap[0],
 				Args[Index].Inp,
 				NULL,
 				NULL,
@@ -324,24 +342,24 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| --testing=1212 -kdp23 -- broken_symlink_copy.                                                       |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--help", "-kppow", "-p12", "-p", "1445", "-p=56675", "-y=-23", "--help", "--testing=1212", "-kdp23", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--help", "-kppow", "-p12", "-p", "1445", "-p=56675", "-y=-23", "--help", "--testing=1212", "-kdp23", NULL },
 		NULL,
 		NULL,
 		"",
 		"Special: Missing arguments" TAIL,
-		"Special: Option: '--help' Argument: ''" TAIL
-		"Special: Option: '-k' Argument: ''" TAIL
-		"Special: Option: '-p' Argument: 'pow'" TAIL
-		"Special: Option: '-p' Argument: '12'" TAIL
-		"Special: Option: '-p' Argument: '1445'" TAIL
-		"Special: Option: '-p' Argument: '56675'" TAIL
-		"Special: Option: '-y' Argument: '-23'" TAIL
-		"Special: Option: '--help' Argument: ''" TAIL
-		"Special: Option: '--testing' Argument: '1212'" TAIL
-		"Special: Option: '-k' Argument: ''" TAIL
-		"Special: Option: '-d' Argument: ''" TAIL
-		"Special: Option: '-p' Argument: '23'" TAIL,
+		"Special: Option: `--help' Argument: `'" TAIL
+		"Special: Option: `-k' Argument: `'" TAIL
+		"Special: Option: `-p' Argument: `pow'" TAIL
+		"Special: Option: `-p' Argument: `12'" TAIL
+		"Special: Option: `-p' Argument: `1445'" TAIL
+		"Special: Option: `-p' Argument: `56675'" TAIL
+		"Special: Option: `-y' Argument: `-23'" TAIL
+		"Special: Option: `--help' Argument: `'" TAIL
+		"Special: Option: `--testing' Argument: `1212'" TAIL
+		"Special: Option: `-k' Argument: `'" TAIL
+		"Special: Option: `-d' Argument: `'" TAIL
+		"Special: Option: `-p' Argument: `23'" TAIL,
 		1
 	);
 
@@ -349,15 +367,15 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --/help -/kppow -/p12 -p 1445 -/p=56675 -y=-23 --/help --testing=1212 -/kdp23.              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--/help", "-/kppow", "-/p12", "-p", "1445", "-/p=56675", "-y=-23", "--/help", "--testing=1212", "-/kdp23", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--/help", "-/kppow", "-/p12", "-p", "1445", "-/p=56675", "-y=-23", "--/help", "--testing=1212", "-/kdp23", NULL },
 		NULL,
 		NULL,
 		"",
 		"Special: Missing arguments" TAIL,
-		"Special: Option: '-p' Argument: '1445'" TAIL
-		"Special: Option: '-y' Argument: '-23'" TAIL
-		"Special: Option: '--testing' Argument: '1212'" TAIL,
+		"Special: Option: `-p' Argument: `1445'" TAIL
+		"Special: Option: `-y' Argument: `-23'" TAIL
+		"Special: Option: `--testing' Argument: `1212'" TAIL,
 		1
 	);
 
@@ -365,12 +383,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- --■.                                                                                     |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "--■", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "--■", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: '--■' is not a built in program" TAIL,
+		"Special: `--■' is not a built-in program" TAIL,
 		"",
 		1
 	);
@@ -379,12 +397,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- --.                                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "--", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "--", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: '--' is not a built in program" TAIL,
+		"Special: `--' is not a built-in program" TAIL,
 		"",
 		1
 	);
@@ -393,12 +411,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- -.                                                                                       |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "-", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "-", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: '-' is not a built in program" TAIL,
+		"Special: `-' is not a built-in program" TAIL,
 		"",
 		1
 	);
@@ -407,12 +425,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -.                                                                                          |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "-", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "-", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: '-' is not a built in program" TAIL,
+		"Special: `-' is not a built-in program" TAIL,
 		"",
 		1
 	);
@@ -421,13 +439,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special Commit --help.                                                                              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--help", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--help", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+		"Commit: Option: `--help' Argument: `'" TAIL,
 		1
 	);
 
@@ -435,13 +453,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- Commit --help.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "Commit", "--help", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "Commit", "--help", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--help' Argument: ''" TAIL,
+		"Commit: Option: `--help' Argument: `'" TAIL,
 		1
 	);
 
@@ -449,13 +467,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --help Commit.                                                                              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--help", "Commit", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--help", "Commit", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing options" TAIL,
-		"Special: Option: '--help' Argument: ''" TAIL,
+		"Special: Option: `--help' Argument: `'" TAIL,
 		1
 	);
 
@@ -463,13 +481,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --help -- Commit.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--help", "--", "Commit", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--help", "--", "Commit", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing options" TAIL,
-		"Special: Option: '--help' Argument: ''" TAIL,
+		"Special: Option: `--help' Argument: `'" TAIL,
 		1
 	);
 
@@ -477,14 +495,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --help Commit --something.                                                                  |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--help", "Commit", "--something", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--help", "Commit", "--something", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Special: Option: '--help' Argument: ''" TAIL
-		"Commit: Option: '--something' Argument: ''" TAIL,
+		"Special: Option: `--help' Argument: `'" TAIL
+		"Commit: Option: `--something' Argument: `'" TAIL,
 		1
 	);
 
@@ -492,14 +510,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special --help -- Commit --something.                                                               |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--help", "--", "Commit", "--something", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--help", "--", "Commit", "--something", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Special: Option: '--help' Argument: ''" TAIL
-		"Commit: Option: '--something' Argument: ''" TAIL,
+		"Special: Option: `--help' Argument: `'" TAIL
+		"Commit: Option: `--something' Argument: `'" TAIL,
 		1
 	);
 
@@ -507,12 +525,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- --help -- Commit --something.                                                            |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "--help", "--", "Commit", "--something", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "--help", "--", "Commit", "--something", NULL },
 		NULL,
 		NULL,
 		"",
-		"Special: '--help' is not a built in program" TAIL,
+		"Special: `--help' is not a built-in program" TAIL,
 		"",
 		1
 	);
@@ -521,14 +539,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- Commit -- --help --something.                                                            |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "Commit", "--", "--help", "--something", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "Commit", "--", "--help", "--something", NULL },
 		NULL,
 		NULL,
 		"",
 		"",
-		"Commit: Argument [0]: '--help'" TAIL
-		"Commit: Argument [1]: '--something'" TAIL,
+		"Commit: Argument [0]: `--help'" TAIL
+		"Commit: Argument [1]: `--something'" TAIL,
 		0
 	);
 
@@ -536,16 +554,16 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- Commit -sh -- --help --something.                                                        |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "Commit", "-sh", "--", "--help", "--something", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "Commit", "-sh", "--", "--help", "--something", NULL },
 		NULL,
 		NULL,
 		"",
 		"",
-		"Commit: Option: '-s' Argument: ''" TAIL
-		"Commit: Option: '-h' Argument: ''" TAIL
-		"Commit: Argument [0]: '--help'" TAIL
-		"Commit: Argument [1]: '--something'" TAIL,
+		"Commit: Option: `-s' Argument: `'" TAIL
+		"Commit: Option: `-h' Argument: `'" TAIL
+		"Commit: Argument [0]: `--help'" TAIL
+		"Commit: Argument [1]: `--something'" TAIL,
 		0
 	);
 
@@ -553,8 +571,8 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special.                                                                                            |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, NULL },
 		NULL,
 		NULL,
 		"",
@@ -567,14 +585,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special Commit sd -.                                                                                |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "sd", "-", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "sd", "-", NULL },
 		NULL,
 		NULL,
 		"",
 		"",
-		"Commit: Argument [0]: 'sd'" TAIL
-		"Commit: Argument [1]: '-'" TAIL,
+		"Commit: Argument [0]: `sd'" TAIL
+		"Commit: Argument [1]: `-'" TAIL,
 		0
 	);
 
@@ -582,14 +600,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Special -- Commit sd -.                                                                             |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "--", "Commit", "sd", "-", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "--", "Commit", "sd", "-", NULL },
 		NULL,
 		NULL,
 		"",
 		"",
-		"Commit: Argument [0]: 'sd'" TAIL
-		"Commit: Argument [1]: '-'" TAIL,
+		"Commit: Argument [0]: `sd'" TAIL
+		"Commit: Argument [1]: `-'" TAIL,
 		0
 	);
 
@@ -597,12 +615,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg .                                                                                |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: An argument is required for '--parse-arg' but none was supplied" TAIL,
+		"Commit: No argument was specified with `--parse-arg'" TAIL,
 		"",
 		2
 	);
@@ -611,12 +629,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg m.                                                                               |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "m", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "m", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'm' in directive '--parse-arg:m'" TAIL,
+		"Commit: Invalid suboption `m' in directive `--parse-arg:m'" TAIL,
 		"",
 		2
 	);
@@ -625,12 +643,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mo.                                                                              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "-pmo", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "-pmo", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'mo' in directive '-p:mo'" TAIL,
+		"Commit: Invalid suboption `mo' in directive `-p:mo'" TAIL,
 		"",
 		2
 	);
@@ -639,12 +657,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mod.                                                                             |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "-p=mod", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "-p=mod", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'mod' in directive '-p:mod'" TAIL,
+		"Commit: Invalid suboption `mod' in directive `-p:mod'" TAIL,
 		"",
 		2
 	);
@@ -653,12 +671,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg modee.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "-p", "modee", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "-p", "modee", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'modee' in directive '-p:modee'" TAIL,
+		"Commit: Invalid suboption `modee' in directive `-p:modee'" TAIL,
 		"",
 		2
 	);
@@ -667,12 +685,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg ftim.                                                                            |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "ftim", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "ftim", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'ftim' in directive '--parse-arg:ftim'" TAIL,
+		"Commit: Invalid suboption `ftim' in directive `--parse-arg:ftim'" TAIL,
 		"",
 		2
 	);
@@ -681,12 +699,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg ftimee.                                                                          |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "ftimee", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "ftimee", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'ftimee' in directive '--parse-arg:ftimee'" TAIL,
+		"Commit: Invalid suboption `ftimee' in directive `--parse-arg:ftimee'" TAIL,
 		"",
 		2
 	);
@@ -695,13 +713,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg owner.                                                                           |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "owner", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "owner", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'owner'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `owner'" TAIL,
 		1
 	);
 
@@ -709,12 +727,12 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg ftime,mode.                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "ftime,mode", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "ftime,mode", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'ftime,mode' in directive '--parse-arg:ftime,mode'" TAIL,
+		"Commit: Invalid suboption `ftime,mode' in directive `--parse-arg:ftime,mode'" TAIL,
 		"",
 		2
 	);
@@ -723,14 +741,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg ftime:mode.                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "ftime:mode", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "ftime:mode", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL,
 		1
 	);
 
@@ -738,14 +756,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mode:ftime.                                                                      |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "mode:ftime", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "mode:ftime", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL,
 		1
 	);
 
@@ -753,14 +771,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mode:ftime:.                                                                     |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "mode:ftime:", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "mode:ftime:", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption '' in directive '--parse-arg:mode:ftime:'" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL,
+		"Commit: Invalid suboption `' in directive `--parse-arg:mode:ftime:'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL,
 		2
 	);
 
@@ -768,14 +786,14 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mode:ftime:unknown.                                                              |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "mode:ftime:unknown", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "mode:ftime:unknown", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption 'unknown' in directive '--parse-arg:mode:ftime:unknown'" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL,
+		"Commit: Invalid suboption `unknown' in directive `--parse-arg:mode:ftime:unknown'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL,
 		2
 	);
 
@@ -783,13 +801,13 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg mode::ftime:unknown.                                                             |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "mode::ftime:unknown", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "mode::ftime:unknown", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption '' in directive '--parse-arg:mode::ftime:unknown'" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL,
+		"Commit: Invalid suboption `' in directive `--parse-arg:mode::ftime:unknown'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL,
 		2
 	);
 
@@ -797,18 +815,18 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg owner:mode: --parse-arg mode --parse-arg=mode:ftime:owner.                       |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "owner:mode", "--parse-arg", "mode", "--parse-arg=mode:ftime:owner", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "owner:mode", "--parse-arg", "mode", "--parse-arg=mode:ftime:owner", NULL },
 		NULL,
 		NULL,
 		"",
 		"Commit: Missing arguments" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'owner'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'owner'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `owner'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `owner'" TAIL,
 		1
 	);
 
@@ -816,41 +834,28 @@ static void RunTest__(struct BifrostHeap Stack[]) {
 	//| Commit --parse-arg owner:ftime:ftime:mode:mode:owner:ftime:.                                        |
 	//+=====================================================================================================+
 	BifrostTestBin(
-		&Stack[0],
-		(char *[]) { Stack[1].Ptr, "Commit", "--parse-arg", "owner:ftime:ftime:mode:mode:owner:ftime:", NULL },
+		&Heap[0],
+		(char *[]) { Heap[1].Ptr, "Commit", "--parse-arg", "owner:ftime:ftime:mode:mode:owner:ftime:", NULL },
 		NULL,
 		NULL,
 		"",
-		"Commit: Invalid suboption '' in directive '--parse-arg:owner:ftime:ftime:mode:mode:owner:ftime:'" TAIL,
-		"Commit: Option: '--parse-arg', SubOpt: 'owner'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'mode'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'owner'" TAIL
-		"Commit: Option: '--parse-arg', SubOpt: 'ftime'" TAIL,
+		"Commit: Invalid suboption `' in directive `--parse-arg:owner:ftime:ftime:mode:mode:owner:ftime:'" TAIL,
+		"Commit: Option: `--parse-arg', SubOpt: `owner'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `mode'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `owner'" TAIL
+		"Commit: Option: `--parse-arg', SubOpt: `ftime'" TAIL,
 		2
 	);
 }
 
 int main(void) {
-	struct BifrostHeap Stack[] = {
-		{
-			.Ptr = NULL,
-			.Len = 0,
-			.Cap = 0,
-		},
-		{
-			.Ptr = NULL,
-			.Len = 0,
-			.Cap = 0,
-		},
-	};
+	RunTest__(TestHeap);
 
-	RunTest__(Stack);
-
-	for (size_t Index = 0; Index < sizeof(Stack) / sizeof(Stack[0]); Index += 1) {
-		BifrostFree(Stack[Index].Ptr, Stack[Index].Cap, 1, BIFROST_MEM_ZEROED);
+	for (size_t Index = 0; Index < TEST_HEAP_MAX; Index += 1) {
+		BifrostFree(TestHeap[Index].Ptr, TestHeap[Index].Cap, 1, BIFROST_MEM_ZEROED);
 	}
 
 	return 0;

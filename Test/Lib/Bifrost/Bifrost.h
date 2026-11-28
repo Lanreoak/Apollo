@@ -1,7 +1,7 @@
 //+=============================================================================================================+
 //| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
 //+=============================================================================================================+
-//| This file is part of Bifrost: <https://codeberg.org/Lanre/Bifrost/>.                                        |
+//| This file is part of Bifrost: `https://codeberg.org/Lanre/Bifrost'.                                         |
 //+=============================================================================================================+
 //| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
 //| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
@@ -12,7 +12,7 @@
 //| License for more details.                                                                                   |
 //|                                                                                                             |
 //| You should have received a copy of the GNU General Public License along with this program. If not, see      |
-//| <https://www.gnu.org/licenses/>.                                                                            |
+//| `https://www.gnu.org/licenses'.                                                                             |
 //+=============================================================================================================+
 
 //+=============================================================================================================+
@@ -20,14 +20,13 @@
 //+=============================================================================================================+
 #if !defined(BIFROST_VERSION)
 
-#include <stdint.h>
 #include <stdio.h>
 #include <unistd.h>
 
 //+=============================================================================================================+
 //| Release information. YYYYMMDD.                                                                              |
 //+=============================================================================================================+
-#define BIFROST_VERSION (20261020L)
+#define BIFROST_VERSION (20261128L)
 
 //+=============================================================================================================+
 //| Compiler attribute for format-string type checking.                                                         |
@@ -94,7 +93,7 @@
 //+=============================================================================================================+
 #if 1
 	//+=====================================================================================================+
-	//| Create all missing parent components of the specified directory.                                    |
+	//| Create the specified directory and all its missing dirname components.                              |
 	//+=====================================================================================================+
 	#define BIFROST_PATH_CREATEALL (1U << 0)
 
@@ -134,12 +133,12 @@ struct BifrostHeap {
 	char *Ptr;
 
 	//+=====================================================================================================+
-	//| The amount of bytes stored / used in Ptr.                                                           |
+	//| The amount of bytes stored in Ptr.                                                                  |
 	//+=====================================================================================================+
 	size_t Len;
 
 	//+=====================================================================================================+
-	//| The amount of memory (in bytes) allocated to Ptr.                                                   |
+	//| The amount of bytes Ptr can store.                                                                  |
 	//+=====================================================================================================+
 	size_t Cap;
 };
@@ -154,7 +153,7 @@ struct BifrostSlice {
 	char *Ptr;
 
 	//+=====================================================================================================+
-	//| The amount of bytes stored / used in Ptr.                                                           |
+	//| The amount of bytes stored in Ptr.                                                                  |
 	//+=====================================================================================================+
 	size_t Len;
 };
@@ -184,7 +183,7 @@ struct BifrostToken {
 	char *Ptr;
 
 	//+=====================================================================================================+
-	//| The amount of bytes stored / used in Ptr.                                                           |
+	//| The amount of bytes stored in Ptr.                                                                  |
 	//+=====================================================================================================+
 	size_t Len;
 
@@ -385,7 +384,7 @@ void BifrostFree(void *Ptr, size_t Cap, size_t TypeSize, unsigned int Flag);
 //|                                                                                                             |
 //| - Out:                                                                                                      |
 //|   The integer to store the parsed digits into. Out must be passed in as a non-NULL pointer to an integer    |
-//|   of type intmax_t or uintmax_t.                                                                            |
+//|   of type long long int or unsigned long long int.                                                          |
 //|                                                                                                             |
 //| - Min:                                                                                                      |
 //|   The minimum valid value that Out[0] can contain.                                                          |
@@ -405,7 +404,7 @@ void BifrostFree(void *Ptr, size_t Cap, size_t TypeSize, unsigned int Flag);
 //+=============================================================================================================+
 //| Refer to ../Source/ParseInt.c.                                                                              |
 //+=============================================================================================================+
-int BifrostParseInt(const char *Inp, void *Out, intmax_t Min, uintmax_t Max, int Base);
+int BifrostParseInt(const char *Inp, void *Out, long long int Min, unsigned long long int Max, int Base);
 
 //+=============================================================================================================+
 //| Flattens and returns the basename of the provided filepath without accessing the filesystem.                |
@@ -433,6 +432,32 @@ int BifrostParseInt(const char *Inp, void *Out, intmax_t Min, uintmax_t Max, int
 int BifrostBasename(struct BifrostHeap *Heap, const char *Path);
 
 //+=============================================================================================================+
+//| Closes all open file descriptors and returns the specified error code.                                      |
+//+=============================================================================================================+
+//| PARAMETERS                                                                                                  |
+//+=============================================================================================================+
+//| - Error:                                                                                                    |
+//|   The error code to return from this function.                                                              |
+//|                                                                                                             |
+//| - Count:                                                                                                    |
+//|   The amount of file descriptors passed in VarArg. Count must be the exact amount of variadic arguments     |
+//|   passed to this function.                                                                                  |
+//|                                                                                                             |
+//| - VarArg:                                                                                                   |
+//|   The file descriptors to close. VarArg must contain valid open file descriptors.                           |
+//+=============================================================================================================+
+//| RETURN VALUE                                                                                                |
+//+=============================================================================================================+
+//| This function will return whatever value was provided for Error. Invalid function parameters are not        |
+//| handled by this function.                                                                                   |
+//+=============================================================================================================+
+//| IMPLEMENTATION                                                                                              |
+//+=============================================================================================================+
+//| Refer to ../Source/Path.c.                                                                                  |
+//+=============================================================================================================+
+int BifrostClose(int Error, int Count, ... /* int */);
+
+//+=============================================================================================================+
 //| Creates a new directory in the specified filepath.                                                          |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
@@ -452,7 +477,7 @@ int BifrostBasename(struct BifrostHeap *Heap, const char *Path);
 //|                                                                                                             |
 //| - Flag:                                                                                                     |
 //|   BIFROST_PATH_CREATEALL                                                                                    |
-//|   Create all the missing dirname components of the specified filepath.                                      |
+//|   Create the specified directory and all its missing dirname components.                                    |
 //+=============================================================================================================+
 //| RETURN VALUE                                                                                                |
 //+=============================================================================================================+
@@ -512,9 +537,9 @@ int BifrostDirname(struct BifrostHeap *Heap, const char *Path);
 int BifrostExecPath(struct BifrostHeap *Heap);
 
 //+=============================================================================================================+
-//| Normalizes a filepath, removing current directory components (.) and multiple path seperators, while        |
-//| being aware of filepath prefixes and their conventions. Note that this function does not perform any        |
-//| resolution or removal of parent directory components (..).                                                  |
+//| Normalizes a filepath, removing current directory components (.) and multiple path seperators, without      |
+//| accessing the filesystem. Note that this function does not perform any resolution or removal of parent      |
+//| directory components (..).                                                                                  |
 //+=============================================================================================================+
 //| PARAMETERS                                                                                                  |
 //+=============================================================================================================+
@@ -672,7 +697,7 @@ int BifrostRemove(struct BifrostHeap *Heap, const char *Path, unsigned int Flag)
 //| - Envp:                                                                                                     |
 //|   The environment of the program to execute. If Envp is passed in as NULL, the environment of the           |
 //|   parent process will be inherited by the child process. If Envp is non-NULL, it must refer to a NULL       |
-//|   terminated array of NUL terminated strings in the form 'NAME=CONTENT'.                                    |
+//|   terminated array of NUL terminated strings in the form `NAME=CONTENT'.                                    |
 //|                                                                                                             |
 //| - Cwd:                                                                                                      |
 //|   The current working directory of the program to execute. If Cwd is passed in as NULL, the current         |
@@ -739,7 +764,6 @@ int BifrostProcWait(int Pid);
 //| - Limit:                                                                                                    |
 //|   The maximum number of bytes to read from the file. If this parameter is 0, this function will attempt     |
 //|   to read the entire file into Heap.                                                                        |
-//|   this function will attempt to read the entire file.                                                       |
 //|                                                                                                             |
 //| - File:                                                                                                     |
 //|   The file descriptor of the file to read from. File must refer to a file already opened for reading.       |
@@ -747,7 +771,9 @@ int BifrostProcWait(int Pid);
 //|                                                                                                             |
 //| - Flag:                                                                                                     |
 //|   BIFROST_IO_SIZEHINT                                                                                       |
-//|   Estimate the size of the specified file and (re)allocate memory accordingly before reading from it.       |
+//|   Estimate the size of the specified file and (re)allocate memory accordingly before reading from it. If    |
+//|   Limit is specified as a non-zero value, whichever is smaller between Limit and the filesize will be       |
+//|   preemptively allocated.                                                                                   |
 //|                                                                                                             |
 //|   BIFROST_IO_READLINE                                                                                       |
 //|   Read up to Limit bytes or return on the first newline character encountered. The behavior of this flag    |
@@ -1023,7 +1049,7 @@ int BifrostSplit(struct BifrostToken *Token, char *Ptr, size_t Len, const char *
 //| - Envp:                                                                                                     |
 //|   The environment of the program to execute. If Envp is passed in as NULL, the environment of the parent    |
 //|   process will be inherited by the child process. If Envp is non-NULL, it must refer to a NULL terminated   |
-//|   array of NUL terminated strings in the form 'NAME=CONTENT'.                                               |
+//|   array of NUL terminated strings in the form `NAME=CONTENT'.                                               |
 //|                                                                                                             |
 //| - Cwd:                                                                                                      |
 //|   The current working directory of the program to execute. If Cwd is passed in as NULL, the current         |
@@ -1048,7 +1074,7 @@ int BifrostSplit(struct BifrostToken *Token, char *Ptr, size_t Len, const char *
 //| RETURN VALUE                                                                                                |
 //+=============================================================================================================+
 //| This function has no return value. Invalid function parameters or execution failures will cause this        |
-//| function to abort(3).                                                                                       |
+//| function to _exit(2).                                                                                       |
 //+=============================================================================================================+
 //| IMPLEMENTATION                                                                                              |
 //+=============================================================================================================+

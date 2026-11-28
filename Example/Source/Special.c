@@ -1,7 +1,7 @@
 //+=============================================================================================================+
 //| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
 //+=============================================================================================================+
-//| This file is part of Apollo: <https://codeberg.org/Lanre/Apollo/>.                                          |
+//| This file is part of Apollo: `https://codeberg.org/Lanre/Apollo'.                                           |
 //+=============================================================================================================+
 //| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
 //| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
@@ -12,16 +12,17 @@
 //| License for more details.                                                                                   |
 //|                                                                                                             |
 //| You should have received a copy of the GNU General Public License along with this program. If not, see      |
-//| <https://www.gnu.org/licenses/>.                                                                            |
+//| `https://www.gnu.org/licenses'.                                                                             |
 //+=============================================================================================================+
 
-#include <Apollo.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "Apollo.h"
+
 //+=============================================================================================================+
-//| Handles the 'Commit' subcommand.                                                                            |
+//| Handles the `Commit' subcommand.                                                                            |
 //+=============================================================================================================+
 //| For multi-call binaries, the logic is the same, just add a check to call this function if Argv[0] is        |
 //| Commit.                                                                                                     |
@@ -67,7 +68,7 @@ static int CommitMain(int Argc, char *Argv[]) {
 	};
 
 	//+=====================================================================================================+
-	//| Register supported suboptions for '--parse-arg' -- SubOpt, Ident.                                   |
+	//| Register supported suboptions for `--parse-arg' -- SubOpt, Ident.                                   |
 	//+=====================================================================================================+
 	//| - SubOpt cannot be empty or NULL.                                                                   |
 	//+=====================================================================================================+
@@ -96,7 +97,7 @@ static int CommitMain(int Argc, char *Argv[]) {
 	//| must not be modified after passing it to this function().                                           |
 	//+=====================================================================================================+
 	//| - ApolloParseOpt guarantees that neither Option nor OptArg will be NULL pointers, and that Option   |
-	//|   will always be at least 3 characters, i.e., '-', 'a', '\0'.                                       |
+	//|   will always be at least 3 characters, i.e., `-', `a', `\0'.                                       |
 	//|                                                                                                     |
 	//| - ApolloParseOpt also guarantees that for all APOLLO_ARG_REQUIRED, OptArg will never be an empty    |
 	//|   string ("\0"), for all APOLLO_ARG_OPTIONAL, OptArg may be optionally empty, and that for all      |
@@ -117,7 +118,7 @@ static int CommitMain(int Argc, char *Argv[]) {
 			//| An unregistered long option was detected.                                                   |
 			//+=============================================================================================+
 			case APOLLO_EXIT_INVLNGOPT:
-				(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: Unrecognized option `%s'\n", Program, OptRes.Option);
 				return 2;
 
 			//+=============================================================================================+
@@ -125,34 +126,36 @@ static int CommitMain(int Argc, char *Argv[]) {
 			//| if the short option is not valid UTF-8.                                                     |
 			//+=============================================================================================+
 			case APOLLO_EXIT_INVSHTOPT:
-				(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &OptRes.Option[1]);
+				(void)fprintf(stderr, "%s: Invalid option -- `%s'\n", Program, &OptRes.Option[1]);
 				return 2;
 
 			//+=============================================================================================+
 			//| An APOLLO_ARG_OPTIONAL or APOLLO_ARG_REQUIRED option was not provided an argument.          |
 			//+=============================================================================================+
 			case APOLLO_EXIT_MISOPTARG:
-				(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: No argument was specified with `%s'\n", Program, OptRes.Option);
 				return 2;
 
 			//+=============================================================================================+
 			//| An APOLLO_ARG_NOOPTARG option was provided an argument.                                     |
 			//+=============================================================================================+
 			case APOLLO_EXIT_INVOPTARG:
-				(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stderr, "%s: Unexpected argument `%s' specified with `%s'\n", Program, OptRes.OptArg, OptRes.Option);
 				return 2;
 
 			//+=============================================================================================+
 			//| An API precondition was violated. Check your code.                                          |
 			//+=============================================================================================+
 			default:
-				(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
+				(void)fprintf(stderr, "%s: API violation detected. Please file a bug report at `/dev/null'\n", Program);
 				return 2;
 		}
 
 		switch (OptRes.Ident) {
-			case 2:
-				for (struct ApolloArgRes ArgRes = { 0 }; /* (* ~ *) */; /* ( * .*) */) {
+			case 2:;
+				struct ApolloArgRes ArgRes = { 0 };
+
+				while (1) {
 					switch (ApolloParseArg(&ArgRes, OptRes.OptArg, ArgList, sizeof(ArgList) / sizeof(ArgList[0]), ':')) {
 						case 0:
 							break;
@@ -161,29 +164,29 @@ static int CommitMain(int Argc, char *Argv[]) {
 							goto ResumeParsing;
 
 						case APOLLO_EXIT_INVSUBOPT:
-							(void)fprintf(stderr, "%s: Invalid suboption '%.*s' in directive '%s:%s'\n", Program, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr, OptRes.Option, OptRes.OptArg);
+							(void)fprintf(stderr, "%s: Invalid suboption `%.*s' in directive `%s:%s'\n", Program, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr, OptRes.Option, OptRes.OptArg);
 							return 2;
 
 						default:
-							(void)fprintf(stderr, "%s: Fatal error: Suboption API precondition violation\n", Program);
+							(void)fprintf(stderr, "%s: API violation detected. Please file a bug report at `/dev/null'\n", Program);
 							return 2;
 					}
 
 					switch (ArgRes.Ident) {
 						case 'f':
-							(void)fprintf(stdout, "%s: Option: '%s', SubOpt: '%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
+							(void)fprintf(stdout, "%s: Option: `%s', SubOpt: `%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
 							break;
 
 						case 'm':
-							(void)fprintf(stdout, "%s: Option: '%s', SubOpt: '%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
+							(void)fprintf(stdout, "%s: Option: `%s', SubOpt: `%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
 							break;
 
 						case 'o':
-							(void)fprintf(stdout, "%s: Option: '%s', SubOpt: '%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
+							(void)fprintf(stdout, "%s: Option: `%s', SubOpt: `%.*s'\n", Program, OptRes.Option, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
 							break;
 
 						default:
-							(void)fprintf(stderr, "%s: Fatal error: Unhandled Suboption '%.*s'\n", Program, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
+							(void)fprintf(stderr, "%s: Unhandled suboption `%.*s'. Please file a bug report at `/dev/null'\n", Program, (int)ArgRes.SubOpt.Len, ArgRes.SubOpt.Ptr);
 							return EXIT_FAILURE;
 					}
 				}
@@ -192,22 +195,22 @@ static int CommitMain(int Argc, char *Argv[]) {
 				break;
 
 			case 'h':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 's':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'V':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			//+=====================================================================================+
 			//| Unreachable, since all registered options have been handled above.                  |
 			//+=====================================================================================+
 			default:
-				(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: Unhandled option `%s'. Please file a bug report at `/dev/null'\n", Program, OptRes.Option);
 				return EXIT_FAILURE;
 		}
 	}
@@ -234,7 +237,7 @@ ResumeFunction:
 	//| be a NULL pointer.                                                                                  |
 	//+=====================================================================================================+
 	for (size_t Index = 0; Index < OptRes.PosLen; Index += 1) {
-		(void)fprintf(stdout, "%s: Argument [%zu]: '%s'\n", Program, Index, OptRes.PosArg[Index]);
+		(void)fprintf(stdout, "%s: Argument [%zu]: `%s'\n", Program, Index, OptRes.PosArg[Index]);
 	}
 
 	return EXIT_SUCCESS;
@@ -324,69 +327,69 @@ int main(int Argc, char *Argv[]) {
 				goto ResumeFunction;
 
 			case APOLLO_EXIT_INVLNGOPT:
-				(void)fprintf(stderr, "%s: Unrecognized option '%s'\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: Unrecognized option `%s'\n", Program, OptRes.Option);
 				return 2;
 
 			case APOLLO_EXIT_INVSHTOPT:
-				(void)fprintf(stderr, "%s: Invalid option -- '%s'\n", Program, &OptRes.Option[1]);
+				(void)fprintf(stderr, "%s: Invalid option -- `%s'\n", Program, &OptRes.Option[1]);
 				return 2;
 
 			case APOLLO_EXIT_MISOPTARG:
-				(void)fprintf(stderr, "%s: An argument is required for '%s' but none was supplied\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: No argument was specified with `%s'\n", Program, OptRes.Option);
 				return 2;
 
 			case APOLLO_EXIT_INVOPTARG:
-				(void)fprintf(stderr, "%s: '%s' does not accept any arguments but '%s' was supplied\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stderr, "%s: Unexpected argument `%s' specified with `%s'\n", Program, OptRes.OptArg, OptRes.Option);
 				return 2;
 
 			default:
-				(void)fprintf(stderr, "%s: Fatal error: API precondition violation\n", Program);
+				(void)fprintf(stderr, "%s: API violation detected. Please file a bug report at `/dev/null'\n", Program);
 				return 2;
 		}
 
 		switch (OptRes.Ident) {
 			case 'e':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'k':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'y':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'C':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'd':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'p':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'a':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'h':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 'n':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			case 't':
-				(void)fprintf(stdout, "%s: Option: '%s' Argument: '%s'\n", Program, OptRes.Option, OptRes.OptArg);
+				(void)fprintf(stdout, "%s: Option: `%s' Argument: `%s'\n", Program, OptRes.Option, OptRes.OptArg);
 				break;
 
 			default:
-				(void)fprintf(stderr, "%s: Fatal error: Unhandled Option '%s'\n", Program, OptRes.Option);
+				(void)fprintf(stderr, "%s: Unhandled option `%s'. Please file a bug report at `/dev/null'\n", Program, OptRes.Option);
 				return EXIT_FAILURE;
 		}
 	}
@@ -400,7 +403,7 @@ ResumeFunction:
 	const char *Subcommand = OptRes.PosArg[0];
 
 	if (strcmp(Subcommand, "Commit") != 0) {
-		(void)fprintf(stderr, "%s: '%s' is not a built in program\n", Program, Subcommand);
+		(void)fprintf(stderr, "%s: `%s' is not a built-in program\n", Program, Subcommand);
 		return EXIT_FAILURE;
 	}
 

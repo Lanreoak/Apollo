@@ -1,7 +1,7 @@
 //+=============================================================================================================+
 //| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
 //+=============================================================================================================+
-//| This file is part of Apollo: <https://codeberg.org/Lanre/Apollo/>.                                          |
+//| This file is part of Apollo: `https://codeberg.org/Lanre/Apollo'.                                           |
 //+=============================================================================================================+
 //| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
 //| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
@@ -12,15 +12,13 @@
 //| License for more details.                                                                                   |
 //|                                                                                                             |
 //| You should have received a copy of the GNU General Public License along with this program. If not, see      |
-//| <https://www.gnu.org/licenses/>.                                                                            |
+//| `https://www.gnu.org/licenses'.                                                                             |
 //+=============================================================================================================+
 
 #if !defined(_POSIX_C_SOURCE)
 	#define _POSIX_C_SOURCE (200809L)
 #endif
 
-#include <Apollo.h>
-#include <Bifrost.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdarg.h>
@@ -28,14 +26,17 @@
 #include <string.h>
 #include <sys/stat.h>
 
+#include "Apollo.h"
+#include "Bifrost.h"
+
 //+=============================================================================================================+
 //| Version guards.                                                                                             |
 //+=============================================================================================================+
-#if (APOLLO_VERSION != 20261030L)
+#if (APOLLO_VERSION != 20261128L)
 	#error "Unsupported libApollo version detected."
 #endif
 
-#if (BIFROST_VERSION != 20261020L)
+#if (BIFROST_VERSION != 20261128L)
 	#error "Unsupported libBifrost version detected."
 #endif
 
@@ -43,7 +44,7 @@
 //| Program information.                                                                                        |
 //+=============================================================================================================+
 #define CAKE "Cake"
-#define CAKE_VERSION "v2026.10.30"
+#define CAKE_VERSION "v2026.11.28"
 
 //+=============================================================================================================+
 //| Generic compiler flags.                                                                                     |
@@ -323,7 +324,7 @@ static struct CakeSource CakeBin[] = {
 //| Test include files -- The directories here will added to CakeInc[] when compiling tests.                    |
 //+=============================================================================================================+
 static char *CakeTestInc[] = {
-	"Test/Lib/Bifrost/Include",
+	"Test/Lib/Bifrost",
 	NULL,
 };
 
@@ -332,31 +333,31 @@ static char *CakeTestInc[] = {
 //+=============================================================================================================+
 static struct CakeSource CakeTestSrc[] = {
 	{
-		.Src = "Test/Lib/Bifrost/Source/Memory.c",
+		.Src = "Test/Lib/Bifrost/Memory.c",
 		.Bin = "Memory.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/ParseInt.c",
+		.Src = "Test/Lib/Bifrost/ParseInt.c",
 		.Bin = "ParseInt.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/Path.c",
+		.Src = "Test/Lib/Bifrost/Path.c",
 		.Bin = "Path.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/Proc.c",
+		.Src = "Test/Lib/Bifrost/Proc.c",
 		.Bin = "Proc.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/ReadWrite.c",
+		.Src = "Test/Lib/Bifrost/ReadWrite.c",
 		.Bin = "ReadWrite.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/String.c",
+		.Src = "Test/Lib/Bifrost/String.c",
 		.Bin = "String.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Source/TestBin.c",
+		.Src = "Test/Lib/Bifrost/TestBin.c",
 		.Bin = "TestBin.o",
 	},
 	{
@@ -441,7 +442,7 @@ static struct CakeTarget Targets[] = {
 //| This function will return 0 on success, and on errors, this function will return a negative number that     |
 //| corresponds to the detected error, i.e., -errno.                                                            |
 //+=============================================================================================================+
-static int CakeParseTarget__(uintmax_t *Parsed, char *Ptr, size_t Len) {
+static int CakeParseTarget__(unsigned long long int *Parsed, char *Ptr, size_t Len) {
 	for (size_t Index = 0; Index < CAKE_MAX_TARGET; Index += 1) {
 		if (Len == strlen(Targets[Index].Name) && memcmp(Ptr, Targets[Index].Name, Len) == 0) {
 			return *Parsed = Index, 0;
@@ -505,7 +506,7 @@ static int CakeAppendArr__(struct CakeArray *Array, ... /* (char *[]) */) {
 	va_list Args; size_t New = 0; size_t Index = 0; char **Ptr = NULL; int Error = 0;
 
 	for (va_start(Args, Array); (Ptr = va_arg(Args, char **)) != NULL; /* ( * .*) */) {
-		for (Index = 0, New = Array->Len + 1; Ptr[Index] != NULL; New += 1, Index += 1);
+		for (Index = 0, New = Array->Len + 1; Ptr[Index] != NULL; New += 1, Index += 1) {}
 
 		if (New > Array->Cap) {
 			Error = BifrostAlloc(&Array->Ptr, &Array->Cap, sizeof(Array->Ptr[0]), (BIFROST_BUFSIZE > New * 2) ? BIFROST_BUFSIZE : New * 2, BIFROST_MEM_RALLOC);
@@ -515,7 +516,7 @@ static int CakeAppendArr__(struct CakeArray *Array, ... /* (char *[]) */) {
 			}
 		}
 
-		for (Index = 0; (Array->Ptr[Array->Len] = Ptr[Index]) != NULL; Index += 1, Array->Len += 1);
+		for (Index = 0; (Array->Ptr[Array->Len] = Ptr[Index]) != NULL; Index += 1, Array->Len += 1) {}
 	}
 
 	return (va_end(Args)), 0;
@@ -673,12 +674,12 @@ static int CakeCompile__(struct BifrostHeap Stack[], struct CakeArray *Array, in
 				}
 
 				if ((JobIndex += 1) == UserOpt.Job.Val) {
-					for (/* (*. * ) */; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1]));
+					for (/* (*. * ) */; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1])) {}
 				}
 			}
 		}
 
-		for ((void)close(OutFd), Array->Ptr[Array->Len = ArrLen] = NULL; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1]));
+		for ((void)close(OutFd), Array->Ptr[Array->Len = ArrLen] = NULL; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1])) {}
 	}
 
 	// Binary files.
@@ -720,12 +721,12 @@ static int CakeCompile__(struct BifrostHeap Stack[], struct CakeArray *Array, in
 				}
 
 				if ((JobIndex += 1) == UserOpt.Job.Val) {
-					for (/* (*. * ) */; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1]));
+					for (/* (*. * ) */; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1])) {}
 				}
 			}
 		}
 
-		for (Array->Ptr[Array->Len = ArrLen] = NULL; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1]));
+		for (Array->Ptr[Array->Len = ArrLen] = NULL; JobIndex > 0; CakeProcWait__(&Stack[0], Proc[JobIndex -= 1])) {}
 	}
 
 	return CAKE_EXIT_SUCCESS;
@@ -799,7 +800,7 @@ static int CakeMain__(struct BifrostHeap Stack[], struct CakeArray *Array, int A
 
 	struct ApolloOptRes OptRes = { 0 }; struct CakeOpt UserOpt = { 0 }; int Error = 0;
 
-	for (uintmax_t Parsed = 0; /* (* ~ *) */; /* ( * .*) */) {
+	for (unsigned long long int Parsed = 0; /* (* ~ *) */; /* ( * .*) */) {
 		switch (ApolloParseOpt(&OptRes, Argv, Argc, OptList, sizeof(OptList) / sizeof(OptList[0]), 0)) {
 			case 0:
 				break;
