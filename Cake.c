@@ -15,7 +15,7 @@
 //| `https://www.gnu.org/licenses'.                                                                             |
 //+=============================================================================================================+
 
-#if !defined(_POSIX_C_SOURCE)
+#if !defined (_POSIX_C_SOURCE)
 	#define _POSIX_C_SOURCE (200809L)
 #endif
 
@@ -36,7 +36,7 @@
 	#error "Unsupported libApollo version detected."
 #endif
 
-#if (BIFROST_VERSION != 20261128L)
+#if (BIFROST_VERSION != 20261129L)
 	#error "Unsupported libBifrost version detected."
 #endif
 
@@ -44,7 +44,7 @@
 //| Program information.                                                                                        |
 //+=============================================================================================================+
 #define CAKE "Cake"
-#define CAKE_VERSION "v2026.11.28"
+#define CAKE_VERSION "2026.11.29"
 
 //+=============================================================================================================+
 //| Generic compiler flags.                                                                                     |
@@ -324,7 +324,7 @@ static struct CakeSource CakeBin[] = {
 //| Test include files -- The directories here will added to CakeInc[] when compiling tests.                    |
 //+=============================================================================================================+
 static char *CakeTestInc[] = {
-	"Test/Lib/Bifrost",
+	"Test/Lib/Bifrost/Include",
 	NULL,
 };
 
@@ -333,31 +333,31 @@ static char *CakeTestInc[] = {
 //+=============================================================================================================+
 static struct CakeSource CakeTestSrc[] = {
 	{
-		.Src = "Test/Lib/Bifrost/Memory.c",
+		.Src = "Test/Lib/Bifrost/Source/Memory.c",
 		.Bin = "Memory.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/ParseInt.c",
+		.Src = "Test/Lib/Bifrost/Source/ParseInt.c",
 		.Bin = "ParseInt.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Path.c",
+		.Src = "Test/Lib/Bifrost/Source/Path.c",
 		.Bin = "Path.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/Proc.c",
+		.Src = "Test/Lib/Bifrost/Source/Proc.c",
 		.Bin = "Proc.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/ReadWrite.c",
+		.Src = "Test/Lib/Bifrost/Source/ReadWrite.c",
 		.Bin = "ReadWrite.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/String.c",
+		.Src = "Test/Lib/Bifrost/Source/String.c",
 		.Bin = "String.o",
 	},
 	{
-		.Src = "Test/Lib/Bifrost/TestBin.c",
+		.Src = "Test/Lib/Bifrost/Source/TestBin.c",
 		.Bin = "TestBin.o",
 	},
 	{
