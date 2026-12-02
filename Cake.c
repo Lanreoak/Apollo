@@ -1,8 +1,6 @@
 //+=============================================================================================================+
 //| Copyright (C) 2025-2026 Kolade Ayomide                                                                      |
 //+=============================================================================================================+
-//| This file is part of Apollo: `https://codeberg.org/Lanre/Apollo'.                                           |
-//+=============================================================================================================+
 //| This program is free software: you can redistribute it and / or modify it under the terms of the GNU        |
 //| General Public License as published by the Free Software Foundation, either version 3 of the License,       |
 //| or (at your option) any later version.                                                                      |
@@ -32,11 +30,11 @@
 //+=============================================================================================================+
 //| Version guards.                                                                                             |
 //+=============================================================================================================+
-#if (APOLLO_VERSION != 20261128L)
+#if (APOLLO_VERSION != 20261202L)
 	#error "Unsupported libApollo version detected."
 #endif
 
-#if (BIFROST_VERSION != 20261130L)
+#if (BIFROST_VERSION != 20261205L)
 	#error "Unsupported libBifrost version detected."
 #endif
 
@@ -44,7 +42,7 @@
 //| Program information.                                                                                        |
 //+=============================================================================================================+
 #define CAKE "Cake"
-#define CAKE_VERSION "2026.11.30"
+#define CAKE_VERSION "2026.12.05"
 
 //+=============================================================================================================+
 //| Generic compiler flags.                                                                                     |
@@ -903,10 +901,10 @@ ResumeFunction:
 		return CAKE_EXIT_FAILURE;
 	}
 
-	struct CakeTarget Target = Targets[UserOpt.Target.Val]; Error = BifrostRemove(&Stack[0], Target.Path, BIFROST_PATH_REMOVEALL);
+	struct CakeTarget Target = Targets[UserOpt.Target.Val]; Error = BifrostDelete(&Stack[0], Target.Path, BIFROST_PATH_DELETEALL);
 
 	if (Error < 0 && Error != -ENOENT) {
-		(void)BifrostHeapWrite(&Stack[0], STDERR_FILENO, 0, "%s: Failed to remove build directory '%s': %s.\n", CAKE, Target.Path, strerror(-Error));
+		(void)BifrostHeapWrite(&Stack[0], STDERR_FILENO, 0, "%s: Failed to delete build directory '%s': %s.\n", CAKE, Target.Path, strerror(-Error));
 		return CAKE_EXIT_FAILURE;
 	}
 
